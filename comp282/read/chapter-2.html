@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 2: Optimization: from problems to gradient descent · Computational Optimization for AI</title>
+  <meta name="description" content="Chapter 2 of Computational Optimization for AI by Anastasios Kyrillidis (COMP 282, Rice University)." />
+  <meta property="og:title" content="Chapter 2: Optimization: from problems to gradient descent · Computational Optimization for AI" />
+  <meta property="og:description" content="Chapter 2 of Computational Optimization for AI by Anastasios Kyrillidis (COMP 282, Rice University)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#chapter-article">Skip to chapter text</a>
+
+  <header class="bp-bar">
+    <div class="bp-bar-inner">
+      <div class="bp-brand">
+        <a class="bp-tag" href="https://akyrillidis.github.io/" aria-label="Anastasios Kyrillidis, home page">AK</a>
+        <a href="../../index.html">Books</a>
+        <span>/</span>
+        <a href="../index.html">Computational Optimization for AI</a>
+      </div>
+      <nav class="bp-nav" aria-label="Chapter bar">
+        <a href="../index.html#chapters">Syllabus</a>
+        <a href="#sec-2-1" aria-current="page" data-current-section>Section 2.1</a>
+        <a href="https://github.com/akyrillidis/books/issues/new?template=errata.yml&amp;edition=Web+edition&amp;where=Section+2.1&amp;title=%5BErrata%5D+Section+2.1" data-errata-link>Report an error</a>
+        <button type="button" class="search-trigger" data-open-search aria-label="Search chapter items (Cmd+K or /)">
+          Search <kbd>⌘K</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="search-backdrop" id="chapter-search" data-search hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+    <div class="search-modal">
+      <div class="search-header">
+        <label id="search-dialog-title" class="search-label" for="search-input">Jump to section, definition, theorem, example, figure, table, or workbench</label>
+        <button type="button" class="search-close" data-close-search aria-label="Close search">Esc</button>
+      </div>
+      <input id="search-input" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Filter by number or title..." />
+      <ul class="search-results" data-search-results role="listbox" aria-label="Matching chapter items"></ul>
+    </div>
+  </div>
+
+  <div class="workbench-layout workbench-flow-layout">
+    <div class="wb-toc-rail">
+      <button type="button" class="wb-toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="wb-toc-nav">
+        <span>Contents</span>
+        <span class="wb-toc-caret" aria-hidden="true"></span>
+      </button>
+      <nav id="wb-toc-nav" class="wb-toc math-scope" aria-label="Chapter 2 sections">
+        <p class="wb-toc-title">Ch. 2 · Index</p>
+        <ul>
+          <li>
+            <a class="wb-toc-sec" href="#sec-2-1" aria-current="location">2.1 Framing Problems with Vectors and Cost Functions</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-2-1-1">2.1.1 Example 1: The Least-Squares Problem for Price Prediction</a></li>
+              <li><a href="#sec-2-1-2">2.1.2 Example 2: Finding the “Center” of a Data Cloud</a></li>
+              <li><a href="#sec-2-1-3">2.1.3 Example 3: Binary Classification</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-2-2">2.2 The Quest for the Minimum: An Intro to Optimization</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-2-2-1">2.2.1 A Pessimistic View</a></li>
+              <li><a href="#sec-2-2-2">2.2.2 When We Can Find Exact Solutions</a></li>
+              <li><a href="#sec-2-2-3">2.2.3 An Iterative Approach: The Intuition of Descent</a></li>
+              <li><a href="#sec-2-2-4">2.2.4 From Norms to Objectives: Why <span class="math-nowrap">\(\ell_1\),</span> <span class="math-nowrap">\(\ell_2\),</span> \(\ell_\infty\) Make Different Models</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-2-3">2.3 Formalizing Direction: The Gradient</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-2-3-1">2.3.1 Derivatives</a></li>
+              <li><a href="#sec-2-3-2">2.3.2 The Taylor Series Expansion</a></li>
+              <li><a href="#sec-2-3-3">2.3.3 The First-Order Taylor Approximation</a></li>
+              <li><a href="#sec-2-3-4">2.3.4 Bridging the Gap: From 1D to \(p\)-D One Dimension at a Time</a></li>
+              <li><a href="#sec-2-3-5">2.3.5 The Gradient for Multivariate Functions</a></li>
+              <li><a href="#sec-2-3-6">2.3.6 Computing Gradients via Partial Derivatives</a></li>
+              <li><a href="#sec-2-3-7">2.3.7 Gradients of Our Motivating Examples</a></li>
+              <li><a href="#sec-2-3-8">2.3.8 Rules for Gradient Calculation</a></li>
+              <li><a href="#sec-2-3-9">2.3.9 A Cookbook of Gradient Formulas</a></li>
+              <li><a href="#sec-2-3-10">2.3.10 Using the Rules: Composing Gradients</a></li>
+              <li><a href="#sec-2-3-11">2.3.11 The Taylor Approximation for Multivariate Functions</a></li>
+              <li><a href="#sec-2-3-12">2.3.12 The First-Order Multivariate Taylor Approximation</a></li>
+              <li><a href="#sec-2-3-13">2.3.13 Examples of First-Order Taylor Approximations</a></li>
+              <li><a href="#sec-2-3-14">2.3.14 From Local Approximation to an Algorithm</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-2-4">2.4 Solving Our Problems with Gradient Descent</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-2-4-1">2.4.1 Gradient Descent for Least-Squares</a></li>
+              <li><a href="#sec-2-4-2">2.4.2 Gradient Descent for Finding the Data Centroid</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-2-5">2.5 The Chain Rule and Automatic Differentiation</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-2-5-1">2.5.1 A Function Is a Sequence of Elementary Steps</a></li>
+              <li><a href="#sec-2-5-2">2.5.2 Step 1: A Number on Every Arrow</a></li>
+              <li><a href="#sec-2-5-3">2.5.3 Step 2: Multiply Along a Path, Add the Paths</a></li>
+              <li><a href="#sec-2-5-4">2.5.4 Step 3: Send Messages Back Along the Arrows</a></li>
+              <li><a href="#sec-2-5-5">2.5.5 Autodiff on Least Squares</a></li>
+              <li><a href="#sec-2-5-6">2.5.6 Why an Engine and Not Pen and Paper</a></li>
+              <li><a href="#sec-2-5-7">2.5.7 Connection to Gradient Descent</a></li>
+            </ul>
+          </li>
+          <li><a class="wb-toc-sec" href="#sec-2-exercises">Exercises</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="chapter-article" class="wb-flow-main">
+      <article class="book-text wb-flow-grid" data-katex-macros="{&quot;\\abs&quot;: &quot;\\lvert#1\\rvert&quot;, &quot;\\argmin&quot;: &quot;\\mathop{\\mathrm{argmin}}&quot;, &quot;\\horzbar&quot;: &quot;\\rule[.5ex]{2.5ex}{0.5pt}&quot;, &quot;\\inprod&quot;: &quot;\\langle#1\\rangle&quot;, &quot;\\norm&quot;: &quot;\\lVert#1\\rVert&quot;, &quot;\\tr&quot;: &quot;\\operatorname{tr}&quot;, &quot;\\vertbar&quot;: &quot;\\rule[-1ex]{0.5pt}{2.5ex}&quot;}">
+        <div class="flow-prose flow-prose-first" style="--prose-row: 1">
+<header class="wb-chap-header" data-ui>
+  <span class="bp-code-label">Chapter 2 · PDF Pages 34-74</span>
+  <h1>Optimization: from problems to gradient descent</h1>
+  <p class="wb-preview-note">The whole book is also in <a href="../computational-optimization-for-ai.pdf">the PDF</a>.</p>
+</header>
+
+<div class="book-abstract">
+<p>Having established the language of vectors, norms, and distances, this chapter pivots from description to action. We introduce the paradigm of optimization by framing real-world tasks as problems of finding the “best” vector. We begin by formulating several key problems, including linear regression and data clustering, using only the vector operations and norms from Chapter 1. This process naturally gives rise to the concepts of a model, a cost function, and the formal definition of an optimization problem. We then confront the fundamental question: how do we find the solution? After contrasting the rare cases of closed-form solutions with the necessity of iterative methods, we develop the intuition for gradient descent, our first optimization algorithm. This motivates a formal treatment of calculus for vector functions, including derivatives, gradients, and the powerful Taylor approximation. Armed with these tools, we formalize gradient descent and revisit our initial examples, demonstrating how to derive and apply the algorithm to solve concrete problems.</p>
+</div>
+
+<p class="book-keywords"><span class="kw-label" data-ui>Keywords.</span> Optimization | Cost Function | Least Squares | Linear Regression | Gradient Descent | Taylor Approximation | Derivatives | Gradients</p>
+
+<figure class="book-figure book-figure-group" id="fig-2-1" data-title="Visualizations of core optimization concepts.">
+  <div class="book-subfigures">
+    <figure class="book-figure book-subfigure" id="fig-2-1-a" data-badge="Figure 2.1(a)" data-title="The least-squares objective.">
+  <img src="../../assets/figures/ch2/fig-2-1-a.svg" alt="Figure 2.1(a): The least-squares objective." />
+  <figcaption><strong data-ui>(a)</strong> The least-squares objective.</figcaption>
+</figure>
+    <figure class="book-figure book-subfigure" id="fig-2-1-b" data-badge="Figure 2.1(b)" data-title="The data centroid objective.">
+  <img src="../../assets/figures/ch2/fig-2-1-b.svg" alt="Figure 2.1(b): The data centroid objective." />
+  <figcaption><strong data-ui>(b)</strong> The data centroid objective.</figcaption>
+</figure>
+    <figure class="book-figure book-subfigure" id="fig-2-1-c" data-badge="Figure 2.1(c)" data-title="A gradient descent step.">
+  <img src="../../assets/figures/ch2/fig-2-1-c.svg" alt="Figure 2.1(c): A gradient descent step." />
+  <figcaption><strong data-ui>(c)</strong> A gradient descent step.</figcaption>
+</figure>
+  </div>
+  <figcaption><strong data-ui>Figure 2.1:</strong> Visualizations of core optimization concepts. (a) Least-squares regression finds the model (line) that minimizes the sum of squared red residual lines. (b) The centroid problem finds the center point \(\mathbf{c}\) that minimizes the sum of squared distances to all data points. (c) An iterative step of gradient descent moves from the current point \(\mathbf{x}_t\) (upper red dot) in the direction of steepest descent (opposite the gradient) to a lower point \(\mathbf{x}_{t+1}\) (lower red dot); the teal arrow is the step between them.</figcaption>
+</figure>
+
+<h2 id="sec-2-1" data-title="Framing Problems with Vectors and Cost Functions"><span class="sec-num" data-ui>2.1</span> Framing Problems with Vectors and Cost Functions</h2>
+
+<p>In the previous chapter, we learned some grammar of linear algebra: how to define vectors and measure their properties. Now, we begin writing stories with this grammar. Many problems in AI/ML can be translated into a common narrative: <em>finding a specific vector that best accomplishes a certain goal</em>. To do this, we need three components:</p>
+
+<ol>
+  <li><strong>A Model:</strong> An assumption about how an output or decision can be computed from an input vector. In our vector-only world thus far, this model will often be a simple inner product, but as we proceed, more models will emerge.</li>
+  <li><strong>A Cost Function (or Loss Function):</strong> A function that takes our model’s prediction and a desired outcome and returns usually a scalar value measuring the “error” or “badness” of that prediction. Our tools from Chapter 1, norms and distances, are the perfect building blocks for this at this point.</li>
+  <li><strong>An Objective:</strong> The overall goal, which is to find the one model vector that minimizes the total cost. This usually translates into <em>“Find a set of parameters that minimizes the loss function over the data”</em>, but these matters (“<em>what is data? what is a training dataset and what a testing dataset? What is population and what empirical loss?</em>” etc) are subject of ML/AI courses.</li>
+</ol>
+
+<p>Let’s make these ideas concrete with a few motivating examples.</p>
+
+<h3 id="sec-2-1-1" data-title="Example 1: The Least-Squares Problem for Price Prediction"><span class="sec-num" data-ui>2.1.1</span> Example 1: The Least-Squares Problem for Price Prediction</h3>
+
+<p>Imagine we are tasked with building a simple model to predict house prices. We have collected information on \(n\) houses. For each house <span class="math-nowrap">\(i\),</span> we have a set of \(p\) features, such as, for instance, its area, number of bedrooms, and distance to the city center, among others. We represent these features as a vector \(\mathbf{a}_i \in \mathbb{R}^p\) for the <span class="math-nowrap">\(i\)-th</span> house in our database. We also know the actual price it sold for, a scalar <span class="math-nowrap">\(y_i \in \mathbb{R}\).</span></p>
+
+<p><em>The Model.</em> Our first step is to propose a model. Let’s assume a simple linear relationship: the predicted price, <span class="math-nowrap">\(\hat{y}_i\),</span> is a weighted sum of the features. This is a perfect use for the inner product. We introduce a vector of unknown weights, <span class="math-nowrap">\(\mathbf{w} \in \mathbb{R}^p\),</span> where each component \(w_j\) represents the importance of the <span class="math-nowrap">\(j\)-th</span> feature. Our model is then:</p>
+
+\[ \hat{y}_i = \langle \mathbf{a}_i, \mathbf{w} \rangle = \mathbf{a}_i^\top \mathbf{w}. \]
+
+<p>What do we mean as “our model”? We mean that if we know a good <span class="math-nowrap">\(\mathbf{w}\),</span> then if someone provides us with the features of a house that we do not know the price (say the <span class="math-nowrap">\(k\)-th</span> house that is not in our database), maybe our linear model (and there is a big IF here) will provide us a good approximation of the unknown price by computing <span class="math-nowrap">\(\hat{y}_k = \langle \mathbf{a}_k, \mathbf{w} \rangle\).</span> Thus, what we are looking for here is a collection of parameters \(w_j\) that predict well the prices of many houses at the same time: i.e., the set of parameters “learn” how to combine the features of any house to predict the final price. Our goal is to find this <em>best</em> possible weight vector, denoted as <span class="math-nowrap">\(\mathbf{w}^\star \in \mathbb{R}^p\).</span></p>
+
+<p><em>The Cost Function.</em> What does “best” mean? It means the predicted prices \(\hat{y}_i\) are close to the true prices <span class="math-nowrap">\(y_i\).</span> Here, we implicitly make the assumption that the true prices in our database, i.e., prices of houses we know their features AND their prices, are “generated by nature” as a linear model: I.e., we assume that really the prices are computed as a linear combination of the features we consider, and there are no hidden relationships and features not covered by this model. Under this assumption, we can safely say that the true prices are generated as:</p>
+
+\[ \begin{aligned}
+y_i = \langle \mathbf{a}_i, \mathbf{w}^\star \rangle = \mathbf{a}_i^\top \mathbf{w}^\star
+\end{aligned} \]
+
+<p>but \(\mathbf{w}^\star\) is unknown to us; this is the goal of finding a \(\mathbf{w}\) that is close to \(\mathbf{w}^\star\) by minimizing a cost function. Then, for a single house <span class="math-nowrap">\(i\),</span> the error is the difference <span class="math-nowrap">\(y_i - \hat{y}_i = y_i - \mathbf{a}_i^\top \mathbf{w}\),</span> where \(\mathbf{w}\) is our belief what \(\mathbf{w}^\star\) might look like. A natural way to measure the magnitude of this error is its square: <span class="math-nowrap">\((y_i - \hat{y}_i)^2 = (y_i - \mathbf{a}_i^\top \mathbf{w})^2\).</span> This is known as the <em>squared error</em>.</p>
+
+<p><em>The Objective.</em> We want to find the single vector \(\mathbf{w}\) that performs well across <em>all</em> the houses in our database. Why? Because assume we found a set of parameters \(\bar{\mathbf{w}}\) that works amazingly for the house with features <span class="math-nowrap">\(\mathbf{a}_{100}\),</span> but super underperforms for any other house in our database. This means that we just found a vector that works well on one house, but most probably is useless for our task: to predict the prices for houses we do not know their prices. Thus, it is reasonable to ask that if we find a set of parameters \(\mathbf{w}\) that collectively work well on our database, \(\mathbf{w}\) then MIGHT work well on more houses, outside this database. A standard approach is to minimize the <em>average</em> squared error over all \(n\) houses. This gives us our final objective function, which we want to minimize:</p>
+
+\[ f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n (y_i - \mathbf{a}_i^\top \mathbf{w})^2. \]
+
+<p>This is the celebrated <em>least-squares</em> problem. It is a function that takes a vector \(\mathbf{w}\) and tells us how bad our model is on average. The problem is now mathematically precise: find the vector \(\mathbf{w}\) that minimizes <span class="math-nowrap">\(f(\mathbf{w})\),</span> or</p>
+
+\[ \begin{aligned}
+\min_{\mathbf{w} \in \mathbb{R}^p} f(\mathbf{w}).
+\end{aligned} \]
+
+<p><strong>Complexity Analysis.</strong> Let’s perform a more detailed analysis of the computational cost, counting a more precise number of FLOPs required to evaluate the cost function \(f(\mathbf{w})\) for a given weight vector <span class="math-nowrap">\(\mathbf{w}\).</span> We can break down the computation by first analyzing the work required for a single term in the summation (for one data point <span class="math-nowrap">\(\mathbf{a}_i\))</span> and then aggregating:</p>
+
+<ol>
+  <li><em>Work for a Single Data Point <span class="math-nowrap">\(i\):</span></em> The core computation for each data point is calculating the squared error, <span class="math-nowrap">\((y_i - \mathbf{a}_i^\top \mathbf{w})^2\).</span> We follow the order of operations:
+<ul>
+  <li><em>Inner Product:</em> First, we compute the inner product <span class="math-nowrap">\(\mathbf{a}_i^\top \mathbf{w}\).</span> Since both \(\mathbf{a}_i\) and \(\mathbf{w}\) are vectors in <span class="math-nowrap">\(\mathbb{R}^p\),</span> this operation involves \(p\) multiplications <span class="math-nowrap">(\(a_{i1}w_1, a_{i2}w_2, \dots\))</span> and \(p-1\) additions to sum the results. <br /> <em>FLOP Count</em>: \(p + (p-1) = 2p - 1\) FLOPs.</li>
+  <li><em>Subtraction:</em> Next, we subtract this result from the true value <span class="math-nowrap">\(y_i\).</span> This is a single scalar subtraction. <br /> <em>FLOP Count</em>: \(1\) FLOP.</li>
+  <li><em>Squaring:</em> Finally, we square the resulting error. This is a single scalar multiplication. <br /> <em>FLOP Count</em>: \(1\) FLOP.</li>
+</ul>
+<p>The total cost to compute the squared error for one data point is the sum of these steps: \((2p - 1) + 1 + 1 = 2p + 1\) FLOPs.</p></li>
+  <li><em>Aggregating Over All Data Points:</em> Now, we account for the summation and the final division by <span class="math-nowrap">\(n\).</span>
+<ul>
+  <li><em>Summation:</em> The cost of \(2p+1\) FLOPs is incurred for each of the \(n\) data points. This gives a running total of \(n \times (2p+1) = 2np + n\) FLOPs to compute all \(n\) squared errors. These \(n\) scalar values must then be summed together, which requires an additional \(n-1\) additions. <br /><em>FLOP Count</em>: \((2np + n) + (n-1) = 2np + 2n - 1\) FLOPs.</li>
+  <li><em>Division:</em> The final step is to divide the total sum by \(n\) to get the average. This is one final division. <br /> <em>FLOP Count</em>: \(1\) FLOP.</li>
+</ul></li>
+</ol>
+
+<p>The exact total number of floating-point operations is therefore <span class="math-nowrap">\((2np + 2n - 1) + 1 = 2np + 2n\).</span> To translate this precise count into Big-O notation, we identify the dominant term as the problem size (both \(n\) and <span class="math-nowrap">\(p\))</span> grows large. The term \(2np\) grows faster than the term <span class="math-nowrap">\(2n\).</span> We ignore the constant factor of 2, giving us a final complexity of <span class="math-nowrap">\(O(np)\).</span> This tells us that the time to evaluate the cost function scales linearly with both the number of data points and the number of features.</p>
+
+<h3 id="sec-2-1-2" data-title="Example 2: Finding the “Center” of a Data Cloud"><span class="sec-num" data-ui>2.1.2</span> Example 2: Finding the “Center” of a Data Cloud</h3>
+
+<p>Suppose we have a collection of \(n\) data points, represented by vectors <span class="math-nowrap">\(\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_n\),</span> all in <span class="math-nowrap">\(\mathbb{R}^p\).</span> This could represent the locations of customers, the feature vectors of a set of images, or any other collection of data. We want to find a single vector \(\mathbf{c} \in \mathbb{R}^p\) that represents the “center” of this cloud of points.</p>
+
+<p><em>The Model.</em> In this case, our “model” is simply the candidate center vector, <span class="math-nowrap">\(\mathbf{c}\).</span></p>
+
+<p><em>The Cost Function.</em> A good center should be close to all the data points. We can define the cost as the sum of the squared Euclidean distances from our candidate center \(\mathbf{c}\) to each data point <span class="math-nowrap">\(\mathbf{a}_i\).</span> Recall that the squared distance between two vectors is <span class="math-nowrap">\(\|\mathbf{a}_i - \mathbf{c}\|_2^2\).</span></p>
+
+<p><em>The Objective.</em> The total cost to be minimized is the sum of these squared distances:</p>
+
+\[ \min_{\mathbf{c} \in \mathbb{R}^p} \left\{ f(\mathbf{c}) = \sum_{i=1}^n \|\mathbf{a}_i - \mathbf{c}\|_2^2.\right\} \]
+
+<p>This objective function takes a vector \(\mathbf{c}\) and returns a scalar measure of how “off-center” it is. Finding the vector \(\mathbf{c}^\star\) that minimizes this function gives us the arithmetic mean, or centroid, of the data points. This is the core calculation performed in every step of the K-Means clustering algorithm (not fully described here). More details about this objective below.</p>
+
+<p><strong>Complexity Analysis.</strong> To evaluate <span class="math-nowrap">\(f(\mathbf{c})\),</span> we must compute \(n\) distance norms. Each squared norm \(\|\mathbf{a}_i - \mathbf{c}\|_2^2\) involves a vector subtraction <span class="math-nowrap">(\(p\)</span> FLOPs) and an inner product with itself <span class="math-nowrap">(\(2p-1\)</span> FLOPs), for a total of \(O(p)\) work. The overall complexity is therefore <span class="math-nowrap">\(O(np)\).</span></p>
+
+<h3 id="sec-2-1-3" data-title="Example 3: Binary Classification"><span class="sec-num" data-ui>2.1.3</span> Example 3: Binary Classification</h3>
+
+<p>Let’s return to the data setting of Example 1, but with a different goal. Instead of predicting a price, we want to classify each item into one of two categories, which we will label as \(+1\) and <span class="math-nowrap">\(-1\).</span> For instance, based on a vector of medical measurements <span class="math-nowrap">\(\mathbf{a}_i\),</span> we want to predict whether a patient has a disease <span class="math-nowrap">(\(y_i = +1\))</span> or not <span class="math-nowrap">(\(y_i = -1\)).</span></p>
+
+<p><em>The Model.</em> As before, we can use a linear model, <span class="math-nowrap">\(\hat{y}_i = \langle \mathbf{a}_i, \mathbf{w} \rangle\).</span> However, we don’t interpret this scalar value directly. Instead, we use its <em>sign</em>. We predict class \(+1\) if \(\langle \mathbf{a}_i, \mathbf{w} \rangle &gt; 0\) and class \(-1\) if <span class="math-nowrap">\(\langle \mathbf{a}_i, \mathbf{w} \rangle &lt; 0\).</span> For more careful readers, the vector \(\mathbf{w}\) defines a hyperplane through the origin that separates the space into two half-spaces.</p>
+
+<p><em>The Cost Function.</em> A good classifier makes few mistakes. A mistake occurs if the true label is \(y_i = +1\) but our model predicts a negative score, or if \(y_i = -1\) and our model predicts a positive score. Notice that in both cases, the product between the scalars \(y_i \cdot \langle \mathbf{a}_i, \mathbf{w} \rangle\) will be negative. A correct classification results in a positive product.</p>
+
+<p>This suggests that we want to find a \(\mathbf{w}\) that makes \(y_i \cdot \langle \mathbf{a}_i, \mathbf{w} \rangle\) positive for all <span class="math-nowrap">\(i\).</span> We can define a cost function that penalizes negative values. A simple and powerful choice is the <strong>hinge loss</strong>:</p>
+
+\[ L(\mathbf{w}; \mathbf{a}_i, y_i) = \max(0, 1 - y_i \cdot \langle \mathbf{a}_i, \mathbf{w} \rangle). \]
+
+<p>This function is zero if the classification is “confidently correct” (i.e., <span class="math-nowrap">\(y_i \cdot \langle \mathbf{a}_i, \mathbf{w} \rangle \ge 1\)),</span> and it increases linearly the more “wrong” the prediction is.</p>
+
+<p><em>The Objective.</em> The overall objective is to minimize the average hinge loss over the dataset:</p>
+
+\[ \min_{\mathbf{w} \in \mathbb{R}^p} \left\{f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n \max(0, 1 - y_i \langle \mathbf{a}_i, \mathbf{w} \rangle) \right \}. \]
+
+<p>Finding the \(\mathbf{w}^\star\) that minimizes this function is the basis of the Support Vector Machine (SVM), a cornerstone algorithm in ML (to be taught or at least better understood in the following ML classes).</p>
+
+<h2 id="sec-2-2" data-title="The Quest for the Minimum: An Intro to Optimization"><span class="sec-num" data-ui>2.2</span> The Quest for the Minimum: An Intro to Optimization</h2>
+
+<p>The examples above share a common structure. They all culminate in an <em>optimization problem</em>:</p>
+
+\[ \underset{\mathbf{x} \in \mathbb{R}^p}{\text{min}} f(\mathbf{x}). \]
+
+<p>Here, \(\mathbf{x}\) is the vector we are searching for (e.g., \(\mathbf{w}\) or \(\mathbf{c}\) in the examples above; \(\mathbf{x}\) is used as notation for optimization parameters in the classical optimization community), and \(f(\mathbf{x})\) is the cost function that measures how good a given \(\mathbf{x}\) is. Finding the vector \(\mathbf{x}^\star\) that achieves the lowest possible value of \(f(\mathbf{x})\) is our task.</p>
+
+<h3 id="sec-2-2-1" data-title="A Pessimistic View"><span class="sec-num" data-ui>2.2.1</span> A Pessimistic View</h3>
+
+<p>At first glance, this seems daunting. In general, optimization problems are unsolvable. If \(f(\mathbf{x})\) is an arbitrary, complicated function, the only way to find its minimum would be to evaluate it at every possible point <span class="math-nowrap">\(\mathbf{x}\),</span> which is impossible. For an algorithm to have any hope of succeeding, the function \(f\) must have some structure.</p>
+
+<h3 id="sec-2-2-2" data-title="When We Can Find Exact Solutions"><span class="sec-num" data-ui>2.2.2</span> When We Can Find Exact Solutions</h3>
+
+<p>For a very small class of problems, we can find the exact, perfect solution using a closed-form formula. You have already mastered one such case. Consider a univariate quadratic function:</p>
+
+\[ f(x) = ax^2 + bx + c. \]
+
+<p>From basic calculus, we know that the minimum (or maximum) occurs where the derivative is zero: <span class="math-nowrap">\(f'(x) = 2ax + b = 0\).</span> This gives the exact solution:</p>
+
+\[ x^\star = -\frac{b}{2a}. \]
+
+<p>There is no need for approximation or iteration; there is no need of a recursive algorithm trying to improve an intermediate estimate. This is a closed-form solution.</p>
+
+<p>It turns out that another one of our motivating examples, finding the center of a data cloud, also has a beautiful closed-form solution. Recall the problem: given \(n\) data points \(\mathbf{a}_1, \dots, \mathbf{a}_n\) in <span class="math-nowrap">\(\mathbb{R}^p\),</span> we want to find the vector \(\mathbf{c} \in \mathbb{R}^p\) that minimizes the sum of squared Euclidean distances:</p>
+
+\[ f(\mathbf{c}) = \sum_{i=1}^n \|\mathbf{a}_i - \mathbf{c}\|_2^2. \]
+
+<p>Let’s build our intuition by first considering the simplest possible case: when all our data points lie on a line (i.e., <span class="math-nowrap">\(p=1\)).</span> In this case, each \(\mathbf{a}_i\) is just a scalar <span class="math-nowrap">\(a_i\),</span> and our candidate center \(\mathbf{c}\) is a scalar <span class="math-nowrap">\(c\).</span> The objective function becomes:</p>
+
+\[ f(c) = \sum_{i=1}^n (a_i - c)^2. \]
+
+<p>If we expand this expression, we get:</p>
+
+\[ \begin{aligned}
+f(c) &amp;= \sum_{i=1}^n (a_i^2 - 2a_ic + c^2) \\
+&amp;= \sum_{i=1}^n a_i^2 - \sum_{i=1}^n 2a_ic + \sum_{i=1}^n c^2 \\
+&amp;= \left(\sum_{i=1}^n a_i^2\right) - 2c\left(\sum_{i=1}^n a_i\right) + nc^2.
+\end{aligned} \]
+
+<p>This is a quadratic function of our variable <span class="math-nowrap">\(c\),</span> in the familiar form <span class="math-nowrap">\(Ac^2 + Bc + C\),</span> where <span class="math-nowrap">\(A=n\),</span> <span class="math-nowrap">\(B=-2\sum a_i\),</span> and <span class="math-nowrap">\(C=\sum a_i^2\).</span> Since <span class="math-nowrap">\(A=n&gt;0\),</span> this is an upward-opening parabola. The minimum of a parabola occurs at its vertex, which is located at <span class="math-nowrap">\(c = -B/(2A)\).</span> Plugging in our values for \(A\) and <span class="math-nowrap">\(B\):</span></p>
+
+\[ c^\star = -\frac{-2\sum_{i=1}^n a_i}{2n} = \frac{\sum_{i=1}^n a_i}{n}. \]
+
+<p>This is simply the arithmetic mean (the average) of the data points.</p>
+
+<p>Now, the key insight is that the multi-dimensional problem can be broken down into \(p\) independent one-dimensional problems. Let’s look at the objective function again, this time expanding the norm:</p>
+
+\[ f(\mathbf{c}) = \sum_{i=1}^n \|\mathbf{a}_i - \mathbf{c}\|_2^2 = \sum_{i=1}^n \sum_{j=1}^p (a_{ij} - c_j)^2. \]
+
+<p>where \(a_{ij}\) is the <span class="math-nowrap">\(j\)-th</span> component of vector \(\mathbf{a}_i\) and \(c_j\) is the <span class="math-nowrap">\(j\)-th</span> component of our candidate center <span class="math-nowrap">\(\mathbf{c}\).</span> We can swap the order of summation:</p>
+
+\[ f(\mathbf{c}) = \sum_{j=1}^p \left( \sum_{i=1}^n (a_{ij} - c_j)^2 \right). \]
+
+<p>Look closely at this expression. The total cost is a sum of \(p\) terms. The first term, <span class="math-nowrap">\(\sum_{i=1}^n (a_{i1} - c_1)^2\),</span> only depends on the first component of our center, <span class="math-nowrap">\(c_1\).</span> The second term only depends on <span class="math-nowrap">\(c_2\),</span> and so on. To minimize the total sum, we can therefore minimize each term independently.</p>
+
+<p>For each dimension <span class="math-nowrap">\(j\),</span> we must solve:</p>
+
+\[ \min_{c_j} \sum_{i=1}^n (a_{ij} - c_j)^2. \]
+
+<p>This is precisely the one-dimensional problem we just solved! The optimal solution for the <span class="math-nowrap">\(j\)-th</span> component of our center, <span class="math-nowrap">\(c_j^\star\),</span> must be the average of the <span class="math-nowrap">\(j\)-th</span> components of all the data vectors:</p>
+
+\[ c_j^\star = \frac{1}{n} \sum_{i=1}^n a_{ij}. \]
+
+<p>Since this holds for every dimension <span class="math-nowrap">\(j=1, \dots, p\),</span> the optimal center vector \(\mathbf{c}^\star\) is the vector whose components are these averages. This is nothing more than the vector average of all the data points:</p>
+
+\[ \mathbf{c}^\star = \frac{1}{n} \sum_{i=1}^n \mathbf{a}_i. \]
+
+<p>Thus, we have found a closed-form solution for the centroid problem without formally using multivariate calculus, by reducing it to a familiar single-variable problem.</p>
+
+<p>Unfortunately, such closed-form solutions are rare. For most interesting problems in AI, including the classifier example and most variants of least squares, no such simple formula exists. We need a different approach.</p>
+
+<h3 id="sec-2-2-3" data-title="An Iterative Approach: The Intuition of Descent"><span class="sec-num" data-ui>2.2.3</span> An Iterative Approach: The Intuition of Descent</h3>
+
+<p>If we cannot jump to the solution directly, perhaps we can walk there. This is the core idea of iterative methods. We start with an initial guess, <span class="math-nowrap">\(\mathbf{x}_0\),</span> and iteratively refine it to produce a sequence of better guesses, <span class="math-nowrap">\(\mathbf{x}_1, \mathbf{x}_2, \dots\),</span> that hopefully converge to the solution.</p>
+
+<p>The key question is: if we are at a point <span class="math-nowrap">\(\mathbf{x}_t\),</span> how do we choose the next point <span class="math-nowrap">\(\mathbf{x}_{t+1}\)?</span> Imagine you are standing on a hillside in a thick fog. Your goal is to reach the bottom of the valley. You cannot see the landscape, but you can feel the slope of the ground directly under your feet. The most rational strategy is to identify the direction of steepest descent and take a small step in that direction.</p>
+
+<p>This is the central intuition behind <em>gradient descent</em>. We will find a “promising direction” and update our current estimate:</p>
+
+\[ \mathbf{x}_{t+1} = \mathbf{x}_t + (\text{a small step in a promising direction}). \]
+
+<p>Let’s test this intuition on a problem where we already know the answer.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 2">
+<div class="book-env station-anchor book-example" id="ex-2-1" data-env-kind="Example" data-env-num="2.1" data-env-title="Iterative Solution to a Quadratic">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.1</span> (Iterative Solution to a Quadratic).</strong> Consider minimizing <span class="math-nowrap">\(f(x) = 3x^2 + 4x - 2\).</span> From the formula, we know the exact minimum is at <span class="math-nowrap">\(x^\star = -b/(2a) = -4/(2 \cdot 3) = -2/3 \approx -0.667\).</span></p>
+  <p>Let’s pretend we don’t know this. From Calculus 101, we know that the derivative of a univariate function provides information about the slope of the function. The derivative is <span class="math-nowrap">\(f'(x) = 6x + 4\).</span> The direction of steepest descent (i.e., of the direction where the slope points downwards and the function value decreases) is the opposite of the slope’s sign. So, a “promising direction” is proportional to <span class="math-nowrap">\(-(6x+4)\).</span> Let’s define our iterative update rule:</p>
+  \[ x_{t+1} = x_t - \eta (6x_t + 4), \]
+  <p>where \(\eta\) is a small positive number called the step size or learning rate. Remember above that our strategy is exactly to do:</p>
+  \[ \mathbf{x}_{t+1} = \mathbf{x}_t + (\text{a small step in a promising direction}). \]
+  <p>Thus, we just choose this small step in a promising direction to be: <span class="math-nowrap">\(- \eta (6x_t + 4)\).</span> Let’s choose \(\eta = 0.1\) and start with a random guess, say <span class="math-nowrap">\(x_0 = 2\).</span></p>
+  <ul>
+  <li><span class="math-nowrap">\(t=0\):</span> <span class="math-nowrap">\(x_1 = x_0 - 0.1(6x_0 + 4) = 2 - 0.1(12+4) = 2 - 1.6 = 0.4\).</span></li>
+  <li><span class="math-nowrap">\(t=1\):</span> <span class="math-nowrap">\(x_2 = x_1 - 0.1(6x_1 + 4) = 0.4 - 0.1(2.4+4) = 0.4 - 0.64 = -0.24\).</span></li>
+  <li><span class="math-nowrap">\(t=2\):</span> <span class="math-nowrap">\(x_3 = x_2 - 0.1(6x_2 + 4) = -0.24 - 0.1(-1.44+4) = -0.24 - 0.256 = -0.496\).</span></li>
+  <li><span class="math-nowrap">\(t=3\):</span> <span class="math-nowrap">\(x_4 = x_3 - 0.1(6x_3 + 4) = -0.496 - 0.1(-2.976+4) = -0.496 - 0.1024 = -0.5984\).</span></li>
+</ul>
+  <p>After just a few steps, our iterative method is getting very close to the true solution of <span class="math-nowrap">\(-0.667\).</span> This demonstrates a powerful principle: even when a closed-form solution exists, an iterative method can approximate it. For the vast majority of problems where no such formula exists, iterative methods are our only hope.</p>
+  <p>Let’s now analyze this behavior mathematically. First, rearrange the update rule to group the \(x_t\) terms:</p>
+  \[ x_{t+1} = x_t - 6\eta x_t - 4\eta = (1 - 6\eta)x_t - 4\eta. \]
+  <p>This is a linear recurrence relation (familiar from an algorithms course). To understand its behavior, it is helpful to analyze the distance from our iterate \(x_t\) to the true solution <span class="math-nowrap">\(x^\star = -2/3\).</span> Let’s define the error at step \(t\) as <span class="math-nowrap">\(\delta_t = x_t - x^\star\).</span> Then <span class="math-nowrap">\(x_t = \delta_t + x^\star\).</span> Substituting this into the recurrence gives:</p>
+  \[ \begin{aligned}
+\delta_{t+1} + x^\star &amp;= (1 - 6\eta)(\delta_t + x^\star) - 4\eta \\
+\delta_{t+1} &amp;= (1 - 6\eta)\delta_t + (1 - 6\eta)x^\star - x^\star - 4\eta \\
+\delta_{t+1} &amp;= (1 - 6\eta)\delta_t - 6\eta x^\star - 4\eta
+\end{aligned} \]
+  <p>Now, we substitute the value of our solution, <span class="math-nowrap">\(x^\star = -2/3\):</span></p>
+  \[ \begin{aligned}
+\delta_{t+1} &amp;= (1 - 6\eta)\delta_t - 6\eta(-2/3) - 4\eta \\
+                   &amp;= (1 - 6\eta)\delta_t + 4\eta - 4\eta \\ 
+                   &amp;= (1 - 6\eta)\delta_t.
+\end{aligned} \]
+  <p>This reveals a very simple geometric relationship: the error at step \(t+1\) is just the error at step \(t\) multiplied by a constant factor of <span class="math-nowrap">\((1-6\eta)\).</span></p>
+  <p>We can now easily unroll this recursion all the way back to our initial error, <span class="math-nowrap">\(\delta_0 = x_0 - x^\star\):</span></p>
+  \[ \begin{aligned}
+\delta_t &amp;= (1 - 6\eta) \delta_{t-1} \\
+&amp;= (1 - 6\eta) \cdot \left((1 - 6\eta) \delta_{t-2}\right) = (1 - 6\eta)^2 \delta_{t-2} \\
+&amp;= \dots \\
+&amp;= (1 - 6\eta)^t \delta_0.
+\end{aligned} \]
+  <p>Translating this back to our iterates <span class="math-nowrap">\(x_t\),</span> we have a closed-form solution for the entire sequence:</p>
+  \[ x_t - x^\star = (1 - 6\eta)^t (x_0 - x^\star), \quad \text{or} \quad x_t = x^\star + (1 - 6\eta)^t(x_0 - x^\star). \]
+  <p>This equation tells us everything about the convergence of the algorithm. The sequence \(\{x_t\}\) will get close to \(x^\star\) if and only if the term \((1 - 6\eta)^t\) goes to zero as <span class="math-nowrap">\(t \to \infty\).</span> This occurs when the base of the exponent has an absolute value less than 1:</p>
+  \[ |1 - 6\eta| &lt; 1. \]
+  <p>This inequality is satisfied if and only if <span class="math-nowrap">\(0 &lt; \eta &lt; 1/3\).</span> This is a crucial finding: our iterative method is only guaranteed to converge if the learning rate is chosen within a specific range.</p>
+  <p>In our numerical example, we chose <span class="math-nowrap">\(\eta=0.1\).</span> Since <span class="math-nowrap">\(0 &lt; 0.1 &lt; 1/3 \approx 0.333\),</span> our choice was valid and convergence was guaranteed. The contraction factor was <span class="math-nowrap">\(|1 - 6(0.1)| = |0.4| = 0.4\).</span> This means that with every step, the distance to the true solution is reduced by 60%.</p>
+  <p>Let’s check our formula. For <span class="math-nowrap">\(t=4\):</span></p>
+  \[ \begin{aligned}
+x_4 &amp;= -\frac{2}{3} + (0.4)^4 \left(2 - (-\frac{2}{3})\right) \\
+       &amp;= -\frac{2}{3} + (0.0256)\left(\frac{8}{3}\right) \\ 
+       &amp;\approx -0.6667 + 0.0683 = -0.5984.
+\end{aligned} \]
+  <p>This matches our step-by-step calculation perfectly. This analysis not only confirms our observation but provides a powerful predictive tool and a formal justification for why the iterative method works, all while highlighting the critical importance of the step size parameter <span class="math-nowrap">\(\eta\).</span></p>
+</div>
+</div>
+
+<aside id="station-gd-1d" class="wb-station" style="--wb-row: 2 / 3" data-station data-anchor="ex-2-1" data-station-label="Example 2.1" data-station-title="Gradient descent on a 1D quadratic" data-ui aria-label="Workbench · Example 2.1: 1D gradient descent">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-2-1">Example 2.1</a>
+    </div>
+    <div data-widget="gd-1d" aria-label="Interactive 1D gradient descent visualizer for Example 2.1"></div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 3">
+<h3 id="sec-2-2-4" data-title="From Norms to Objectives: Why ℓ₁, ℓ₂, ℓ∞ Make Different Models"><span class="sec-num" data-ui>2.2.4</span> From Norms to Objectives: Why <span class="math-nowrap">\(\ell_1\),</span> <span class="math-nowrap">\(\ell_2\),</span> \(\ell_\infty\) Make Different Models</h3>
+
+<p>We have now written down three cost functions and asked what it means to minimize them. Step back and notice a unifying pattern: <strong>choosing a loss is choosing a norm, and choosing a regularizer is choosing a second norm.</strong> Chapter 1 introduced norms as a way to measure the size of a vector. Most cost functions in &sect;<a class="book-ref" href="#sec-2-1">2.1</a> are built from a norm applied to a <em>residual</em> or <em>disagreement</em> vector: the vector of errors between what our model predicts and what we observe. This single observation unifies the dozen or so named methods that the next several chapters will introduce.</p>
+
+<p><em>Where norms enter an objective.</em> A typical learning problem has the shape</p>
+
+\[ \underset{\mathbf{x} \in \mathbb{R}^p}{\text{min}} \;\; \underbrace{\|\,\mathbf{r}(\mathbf{x})\,\|_\alpha}_{\text{data-fit (residual norm)}} \;+\; \lambda \cdot \underbrace{\|\mathbf{x}\|_\beta}_{\text{regularizer (parameter norm)}}, \]
+
+<p>where \(\mathbf{r}(\mathbf{x})\in\mathbb{R}^n\) is a vector of \(n\) residuals (one per data point), and \(\lambda \geq 0\) controls how much we penalize large parameter vectors. The <em>two</em> norm choices \((\alpha,\beta)\) are independent design decisions. Different \((\alpha,\beta)\) pairs produce very different estimators, with very different sensitivity to outliers, conditioning behavior, and sparsity patterns. <em>This entire chapter, and most of any subsequent machine-learning course, can be read as a guided tour of this \((\alpha,\beta)\) table.</em></p>
+
+<p><em>Three residual norms, three stories.</em> Suppose we are fitting a single constant \(w\) to a tiny dataset \(\mathbf{y}=[1,2,3,4,100]^\top\) (the \(100\) is an outlier). The optimal \(w^*\) depends entirely on which norm we minimize:</p>
+
+<ul>
+  <li><em>\(\ell_2^2\) residuals (least squares).</em> Minimizing \(\tfrac{1}{n}\sum_i (y_i - w)^2\) gives <span class="math-nowrap">\(w^* = \tfrac{1}{n}\sum_i y_i = 22.0\),</span> the <em>mean</em>. The squared loss grows quadratically with the size of any single residual, so the outlier \(100\) contributes about \(10^4\) to the sum of squares when \(w\) is near the other four points; the estimate is pulled toward it.</li>
+  <li><em>\(\ell_1\) residuals (least absolute deviations).</em> Minimizing \(\sum_i |y_i - w|\) gives <span class="math-nowrap">\(w^* = \mathrm{median}(\mathbf{y}) = 3.0\).</span> The absolute loss grows only linearly, so the outlier contributes <span class="math-nowrap">\(100\):</span> still large, but no longer dominant. The median is famously <strong>robust</strong> to outliers.</li>
+  <li><em>\(\ell_\infty\) residuals (Chebyshev / minimax).</em> Minimizing \(\max_i |y_i - w|\) gives <span class="math-nowrap">\(w^* = \tfrac{1}{2}(\min_i y_i + \max_i y_i) = 50.5\),</span> the <em>midrange</em>. This choice is appropriate when worst-case error is what matters, as with signal-processing tolerances rather than data analysis.</li>
+</ul>
+
+<p>The same five numbers produce three different “best constants” because the three norms ask three different questions about wrongness.</p>
+
+<p><em>Two parameter-norm regularizers, two stories.</em> The regularizer term \(\lambda \|\mathbf{x}\|_\beta\) exists to discourage large parameter vectors: it improves conditioning, prevents overfitting, and (depending on <span class="math-nowrap">\(\beta\))</span> may force coefficients to be exactly zero. The two dominant choices are</p>
+
+<ul>
+  <li><em>\(\ell_2^2\) on parameters (ridge / Tikhonov).</em> The penalty \(\lambda\|\mathbf{x}\|_2^2\) shrinks every coordinate smoothly toward zero in proportion to its magnitude; generically, no coordinate is set <em>exactly</em> to zero. The closed form is the trivial modification <span class="math-nowrap">\(\mathbf{x}^\star = (\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{I})^{-1}\mathbf{A}^\top \mathbf{y}\),</span> which is well-defined for \(\lambda &gt; 0\) even when \(\mathbf{A}^\top\mathbf{A}\) is rank-deficient, so ridge <em>always</em> produces a unique answer. (For an unregularized fix to rank-deficient <span class="math-nowrap">\(\mathbf{A}^\top \mathbf{A}\),</span> the Moore–Penrose pseudoinverse via the SVD of Chapter 5 is the principled alternative.)</li>
+  <li><em>\(\ell_1\) on parameters (LASSO).</em> The penalty \(\lambda\|\mathbf{x}\|_1\) also shrinks parameters, but for large enough \(\lambda\) it sets some of them <em>exactly to zero</em>. This is feature selection done by the optimizer rather than by hand. The geometric reason is sharp: the \(\ell_1\) unit ball is a <em>diamond</em> with corners on the coordinate axes (see the unit-ball figure in Chapter 1, &sect; Norms and Distances) and the level sets of the data-fit term generically first touch a diamond at a corner, that is, at a point where one or more coordinates vanish.</li>
+</ul>
+
+<p><em>The \((\alpha,\beta)\) table.</em> The table below summarizes the most-used combinations. Almost every named regression method you will encounter in a later machine-learning course is one of these cells.</p>
+
+<div class="book-table-scroll"><table class="book-table">
+  <tr><th style="text-align:left"><strong>Residual</strong></th><th style="text-align:left"><strong>Param. norm</strong></th><th style="text-align:left"><strong>Name</strong></th><th style="text-align:left"><strong>One-line bias</strong></th></tr>
+  <tr><td style="text-align:left">\(\ell_2^2\)</td><td style="text-align:left">none</td><td style="text-align:left">OLS / least squares</td><td style="text-align:left">smooth, sensitive to outliers</td></tr>
+  <tr><td style="text-align:left">\(\ell_2^2\)</td><td style="text-align:left">\(\ell_2^2\)</td><td style="text-align:left">ridge / Tikhonov</td><td style="text-align:left">smooth shrinkage, no sparsity</td></tr>
+  <tr><td style="text-align:left">\(\ell_2^2\)</td><td style="text-align:left">\(\ell_1\)</td><td style="text-align:left">LASSO</td><td style="text-align:left">sparse solution</td></tr>
+  <tr><td style="text-align:left">\(\ell_2^2\)</td><td style="text-align:left">\(\ell_1\!+\!\ell_2^2\)</td><td style="text-align:left">elastic net</td><td style="text-align:left">sparse with grouped features</td></tr>
+  <tr><td style="text-align:left">\(\ell_1\)</td><td style="text-align:left">none</td><td style="text-align:left">LAD / median regression</td><td style="text-align:left">robust to outliers</td></tr>
+  <tr><td style="text-align:left">\(\ell_1\)</td><td style="text-align:left">\(\ell_1\)</td><td style="text-align:left">robust + sparse</td><td style="text-align:left">both above</td></tr>
+  <tr><td style="text-align:left">\(\ell_\infty\)</td><td style="text-align:left">none</td><td style="text-align:left">Chebyshev / minimax fit</td><td style="text-align:left">worst-case bounded error</td></tr>
+</table></div>
+
+<p><em>Default for this chapter.</em> For most of the rest of this chapter we will keep the default \(\alpha=2\) (squared \(\ell_2\) residuals) without a regularizer, because its gradient is the simplest and the optimization landscape is the cleanest: it is a quadratic, which we already know how to minimize from Chapter 1’s discussion of quadratic functions. The choices \(\alpha=1\) and \(\alpha=\infty\) produce <em>non-smooth</em> objectives that require additional machinery (subgradients, proximal operators); we revisit them later in the course. <em>But keep the table above in mind:</em> every time we write down a least-squares problem in what follows, we are making a deliberate norm choice, and a different norm choice would lead to a different model.</p>
+</div>
+
+<section id="session-three-best-constants" class="code-session" style="--cs-row: 4" data-code-session="three-best-constants" data-ui aria-labelledby="cs-three-best-constants-title">
+  <div class="cs-inner">
+    <div class="cs-header">
+      <div class="cs-header-top">
+        <span class="cs-eyebrow">Code session · Section 2.2.4</span>
+        <a class="cs-skip-link" href="#sec-2-3">Skip to Section 2.3</a>
+      </div>
+      <h3 id="cs-three-best-constants-title" class="cs-title">Three norms, three best constants</h3>
+      <p class="cs-intro">We fit one constant w to the five numbers 1, 2, 3, 4 and 100 under the three residual norms of this section, trying every w from -10 to 110 in steps of 0.01.</p>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-code-pane">
+        <div class="cs-pane-bar">
+          <details class="cb-setup">
+            <summary>show setup</summary>
+            <pre class="cb-setup-code" data-code-setup="three-best-constants"><code>import numpy as np</code></pre>
+          </details>
+          <button type="button" class="cb-btn" data-copy-code="three-best-constants" aria-label="Copy three best constants code">Copy code</button>
+        </div>
+        <pre class="cb-pre cs-pre" data-code="three-best-constants"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>y = np.array([1.0, 2.0, 3.0, 4.0, 100.0])      # the 100 is an outlier</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>w = np.linspace(-10, 110, 12001)                # candidate constants, step 0.01</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>r = y[None, :] - w[:, None]                     # residuals of every candidate</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>l2 = np.sum(r**2, axis=1)                       # squared l2 norm of the residuals</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>l1 = np.sum(np.abs(r), axis=1)                  # l1 norm</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>linf = np.max(np.abs(r), axis=1)                # l-infinity norm</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>for name, loss in [("l2^2", l2), ("l1", l1), ("l_inf", linf)]:</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>    print(f"{name:6} best w = {w[np.argmin(loss)]:6.2f}")</span>
+<span class="cb-code-line" data-line="9"><span class="cb-ln" data-ln>9</span>print("mean", y.mean(), " median", np.median(y), " midrange", (y.min() + y.max()) / 2)</span></code></pre>
+      </div>
+
+      <div class="cs-output-box">
+        <span class="cs-pane-label">Recorded output</span>
+        <pre class="cs-stdout" data-code-output="three-best-constants">l2^2   best w =  22.00
+l1     best w =   3.00
+l_inf  best w =  50.50
+mean 22.0  median 3.0  midrange 50.5</pre>
+      </div>
+
+      <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="three-best-constants" viewBox="0 0 520 296" role="img" aria-label="Three small panels plotting squared l2, l1, and l-infinity residual losses against constant w from -10 to 110 with minima at 22, 3, and 50.5">
+  <rect x="64.0" y="14.0" width="432.0" height="70.0" class="cs-plot-bg" />
+  <line x1="64.0" y1="84.0" x2="496.0" y2="84.0" class="cs-axis" />
+  <text x="56.0" y="87.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="64.0" y1="49.0" x2="496.0" y2="49.0" class="cs-gridline" />
+  <text x="56.0" y="52.5" text-anchor="end" class="cs-tick">25k</text>
+  <line x1="64.0" y1="14.0" x2="496.0" y2="14.0" class="cs-axis" />
+  <text x="56.0" y="17.5" text-anchor="end" class="cs-tick">50k</text>
+  <line x1="100.0" y1="14.0" x2="100.0" y2="84.0" class="cs-gridline" />
+  <line x1="172.0" y1="14.0" x2="172.0" y2="84.0" class="cs-gridline" />
+  <line x1="244.0" y1="14.0" x2="244.0" y2="84.0" class="cs-gridline" />
+  <line x1="316.0" y1="14.0" x2="316.0" y2="84.0" class="cs-gridline" />
+  <line x1="388.0" y1="14.0" x2="388.0" y2="84.0" class="cs-gridline" />
+  <line x1="460.0" y1="14.0" x2="460.0" y2="84.0" class="cs-gridline" />
+  <polyline points="64.0,66.2 67.6,66.6 71.2,67.0 74.8,67.5 78.4,67.9 82.0,68.2 85.6,68.6 89.2,69.0 92.8,69.3 96.4,69.6 100.0,70.0 103.6,70.3 107.2,70.5 110.8,70.8 114.4,71.1 118.0,71.3 121.6,71.6 125.2,71.8 128.8,72.0 132.4,72.2 136.0,72.3 139.6,72.5 143.2,72.6 146.8,72.8 150.4,72.9 154.0,73.0 157.6,73.1 161.2,73.2 164.8,73.2 168.4,73.3 172.0,73.3 175.6,73.3 179.2,73.3 182.8,73.3 186.4,73.3 190.0,73.3 193.6,73.2 197.2,73.2 200.8,73.1 204.4,73.0 208.0,72.9 211.6,72.8 215.2,72.6 218.8,72.5 222.4,72.3 226.0,72.2 229.6,72.0 233.2,71.8 236.8,71.6 240.4,71.3 244.0,71.1 247.6,70.8 251.2,70.5 254.8,70.3 258.4,70.0 262.0,69.6 265.6,69.3 269.2,69.0 272.8,68.6 276.4,68.2 280.0,67.9 283.6,67.5 287.2,67.0 290.8,66.6 294.4,66.2 298.0,65.7 301.6,65.3 305.2,64.8 308.8,64.3 312.4,63.8 316.0,63.2 319.6,62.7 323.2,62.1 326.8,61.6 330.4,61.0 334.0,60.4 337.6,59.8 341.2,59.2 344.8,58.5 348.4,57.9 352.0,57.2 355.6,56.5 359.2,55.8 362.8,55.1 366.4,54.4 370.0,53.7 373.6,52.9 377.2,52.2 380.8,51.4 384.4,50.6 388.0,49.8 391.6,49.0 395.2,48.1 398.8,47.3 402.4,46.4 406.0,45.6 409.6,44.7 413.2,43.8 416.8,42.9 420.4,41.9 424.0,41.0 427.6,40.0 431.2,39.0 434.8,38.1 438.4,37.1 442.0,36.0 445.6,35.0 449.2,34.0 452.8,32.9 456.4,31.8 460.0,30.8 463.6,29.7 467.2,28.5 470.8,27.4 474.4,26.3 478.0,25.1 481.6,24.0 485.2,22.8 488.8,21.6 492.4,20.4 496.0,19.1" class="cs-line-numpy" fill="none" />
+  <line x1="179.2" y1="14.0" x2="179.2" y2="84.0" class="cs-gap-line" />
+  <circle cx="179.2" cy="73.3" r="4.0" class="cs-dot-top" />
+  <text x="185.7" y="30.0" text-anchor="start" class="cs-gap-label">best w = 22</text>
+  <text x="72.0" y="28.0" text-anchor="start" class="cs-series-label cs-series-numpy">ℓ₂² loss</text>
+  <rect x="64.0" y="100.0" width="432.0" height="70.0" class="cs-plot-bg" />
+  <line x1="64.0" y1="170.0" x2="496.0" y2="170.0" class="cs-axis" />
+  <text x="56.0" y="173.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="64.0" y1="135.0" x2="496.0" y2="135.0" class="cs-gridline" />
+  <text x="56.0" y="138.5" text-anchor="end" class="cs-tick">240</text>
+  <line x1="64.0" y1="100.0" x2="496.0" y2="100.0" class="cs-axis" />
+  <text x="56.0" y="103.5" text-anchor="end" class="cs-tick">480</text>
+  <line x1="100.0" y1="100.0" x2="100.0" y2="170.0" class="cs-gridline" />
+  <line x1="172.0" y1="100.0" x2="172.0" y2="170.0" class="cs-gridline" />
+  <line x1="244.0" y1="100.0" x2="244.0" y2="170.0" class="cs-gridline" />
+  <line x1="316.0" y1="100.0" x2="316.0" y2="170.0" class="cs-gridline" />
+  <line x1="388.0" y1="100.0" x2="388.0" y2="170.0" class="cs-gridline" />
+  <line x1="460.0" y1="100.0" x2="460.0" y2="170.0" class="cs-gridline" />
+  <polyline points="64.0,146.7 67.6,147.4 71.2,148.1 74.8,148.9 78.4,149.6 82.0,150.3 85.6,151.0 89.2,151.8 92.8,152.5 96.4,153.2 100.0,154.0 103.6,154.7 107.2,155.1 110.8,155.3 114.4,155.1 118.0,154.7 121.6,154.2 125.2,153.8 128.8,153.4 132.4,152.9 136.0,152.5 139.6,152.1 143.2,151.6 146.8,151.2 150.4,150.8 154.0,150.3 157.6,149.9 161.2,149.4 164.8,149.0 168.4,148.6 172.0,148.1 175.6,147.7 179.2,147.2 182.8,146.8 186.4,146.4 190.0,145.9 193.6,145.5 197.2,145.1 200.8,144.6 204.4,144.2 208.0,143.8 211.6,143.3 215.2,142.9 218.8,142.4 222.4,142.0 226.0,141.6 229.6,141.1 233.2,140.7 236.8,140.2 240.4,139.8 244.0,139.4 247.6,138.9 251.2,138.5 254.8,138.1 258.4,137.6 262.0,137.2 265.6,136.8 269.2,136.3 272.8,135.9 276.4,135.4 280.0,135.0 283.6,134.6 287.2,134.1 290.8,133.7 294.4,133.2 298.0,132.8 301.6,132.4 305.2,131.9 308.8,131.5 312.4,131.1 316.0,130.6 319.6,130.2 323.2,129.8 326.8,129.3 330.4,128.9 334.0,128.4 337.6,128.0 341.2,127.6 344.8,127.1 348.4,126.7 352.0,126.2 355.6,125.8 359.2,125.4 362.8,124.9 366.4,124.5 370.0,124.1 373.6,123.6 377.2,123.2 380.8,122.8 384.4,122.3 388.0,121.9 391.6,121.4 395.2,121.0 398.8,120.6 402.4,120.1 406.0,119.7 409.6,119.2 413.2,118.8 416.8,118.4 420.4,117.9 424.0,117.5 427.6,117.1 431.2,116.6 434.8,116.2 438.4,115.8 442.0,115.3 445.6,114.9 449.2,114.4 452.8,114.0 456.4,113.6 460.0,113.1 463.6,112.4 467.2,111.7 470.8,110.9 474.4,110.2 478.0,109.5 481.6,108.8 485.2,108.0 488.8,107.3 492.4,106.6 496.0,105.8" class="cs-line-loop" fill="none" />
+  <line x1="110.8" y1="100.0" x2="110.8" y2="170.0" class="cs-gap-line" />
+  <circle cx="110.8" cy="155.3" r="4.0" class="cs-dot-top" />
+  <text x="117.3" y="116.0" text-anchor="start" class="cs-gap-label">best w = 3</text>
+  <text x="488.0" y="162.0" text-anchor="end" class="cs-series-label cs-series-loop">ℓ₁ loss</text>
+  <rect x="64.0" y="186.0" width="432.0" height="70.0" class="cs-plot-bg" />
+  <line x1="64.0" y1="256.0" x2="496.0" y2="256.0" class="cs-axis" />
+  <text x="56.0" y="259.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="64.0" y1="221.0" x2="496.0" y2="221.0" class="cs-gridline" />
+  <text x="56.0" y="224.5" text-anchor="end" class="cs-tick">60</text>
+  <line x1="64.0" y1="186.0" x2="496.0" y2="186.0" class="cs-axis" />
+  <text x="56.0" y="189.5" text-anchor="end" class="cs-tick">120</text>
+  <line x1="100.0" y1="186.0" x2="100.0" y2="256.0" class="cs-gridline" />
+  <line x1="172.0" y1="186.0" x2="172.0" y2="256.0" class="cs-gridline" />
+  <line x1="244.0" y1="186.0" x2="244.0" y2="256.0" class="cs-gridline" />
+  <line x1="316.0" y1="186.0" x2="316.0" y2="256.0" class="cs-gridline" />
+  <line x1="388.0" y1="186.0" x2="388.0" y2="256.0" class="cs-gridline" />
+  <line x1="460.0" y1="186.0" x2="460.0" y2="256.0" class="cs-gridline" />
+  <polyline points="64.0,191.8 67.6,192.4 71.2,193.0 74.8,193.6 78.4,194.2 82.0,194.8 85.6,195.3 89.2,195.9 92.8,196.5 96.4,197.1 100.0,197.7 103.6,198.2 107.2,198.8 110.8,199.4 114.4,200.0 118.0,200.6 121.6,201.2 125.2,201.8 128.8,202.3 132.4,202.9 136.0,203.5 139.6,204.1 143.2,204.7 146.8,205.2 150.4,205.8 154.0,206.4 157.6,207.0 161.2,207.6 164.8,208.2 168.4,208.8 172.0,209.3 175.6,209.9 179.2,210.5 182.8,211.1 186.4,211.7 190.0,212.2 193.6,212.8 197.2,213.4 200.8,214.0 204.4,214.6 208.0,215.2 211.6,215.8 215.2,216.3 218.8,216.9 222.4,217.5 226.0,218.1 229.6,218.7 233.2,219.2 236.8,219.8 240.4,220.4 244.0,221.0 247.6,221.6 251.2,222.2 254.8,222.8 258.4,223.3 262.0,223.9 265.6,224.5 269.2,225.1 272.8,225.7 276.4,226.2 280.0,226.8 283.6,226.8 287.2,226.2 290.8,225.7 294.4,225.1 298.0,224.5 301.6,223.9 305.2,223.3 308.8,222.8 312.4,222.2 316.0,221.6 319.6,221.0 323.2,220.4 326.8,219.8 330.4,219.2 334.0,218.7 337.6,218.1 341.2,217.5 344.8,216.9 348.4,216.3 352.0,215.8 355.6,215.2 359.2,214.6 362.8,214.0 366.4,213.4 370.0,212.8 373.6,212.2 377.2,211.7 380.8,211.1 384.4,210.5 388.0,209.9 391.6,209.3 395.2,208.8 398.8,208.2 402.4,207.6 406.0,207.0 409.6,206.4 413.2,205.8 416.8,205.2 420.4,204.7 424.0,204.1 427.6,203.5 431.2,202.9 434.8,202.3 438.4,201.8 442.0,201.2 445.6,200.6 449.2,200.0 452.8,199.4 456.4,198.8 460.0,198.2 463.6,197.7 467.2,197.1 470.8,196.5 474.4,195.9 478.0,195.3 481.6,194.8 485.2,194.2 488.8,193.6 492.4,193.0 496.0,192.4" class="cs-line-alt" fill="none" />
+  <line x1="281.8" y1="186.0" x2="281.8" y2="256.0" class="cs-gap-line" />
+  <circle cx="281.8" cy="226.8" r="4.0" class="cs-dot-top" />
+  <text x="288.3" y="248.0" text-anchor="start" class="cs-gap-label">best w = 50.5</text>
+  <text x="72.0" y="248.0" text-anchor="start" class="cs-series-label cs-series-alt">ℓ∞ loss</text>
+  <text x="100.0" y="272.0" text-anchor="middle" class="cs-tick">0</text>
+  <text x="172.0" y="272.0" text-anchor="middle" class="cs-tick">20</text>
+  <text x="244.0" y="272.0" text-anchor="middle" class="cs-tick">40</text>
+  <text x="316.0" y="272.0" text-anchor="middle" class="cs-tick">60</text>
+  <text x="388.0" y="272.0" text-anchor="middle" class="cs-tick">80</text>
+  <text x="460.0" y="272.0" text-anchor="middle" class="cs-tick">100</text>
+  <text x="280.0" y="289" text-anchor="middle" class="cs-axis-title">candidate constant w</text>
+</svg>
+      </div>
+
+      <div class="cs-notes-pane">
+        <p class="cs-caption">Each panel is one loss against w, with its best w marked. Squared residuals pick the mean, 22: the outlier pulls the answer far from the other four numbers. Absolute residuals pick the median, 3. The largest residual picks the midrange, 50.5, halfway between 1 and 100.</p>
+        <p class="cs-provenance">Recorded on an Apple M1 Max laptop, macOS 26.6.2, Python 3.13.7, NumPy 2.4.6, 2026-11-30.</p>
+      </div>
+    </div>
+
+    <div class="cs-footer">
+      <a class="cs-continue-link" href="#sec-2-3">Continue reading: 2.3 Formalizing Direction: The Gradient</a>
+    </div>
+  </div>
+</section>
+
+<div class="flow-prose flow-prose-after-session" style="--prose-row: 5">
+<h2 id="sec-2-3" data-title="Formalizing Direction: The Gradient"><span class="sec-num" data-ui>2.3</span> Formalizing Direction: The Gradient</h2>
+
+<p>Our notion of “steepest descent” needs a rigorous, multi-dimensional definition. This is the role of the derivative and the gradient.</p>
+
+<h3 id="sec-2-3-1" data-title="Derivatives"><span class="sec-num" data-ui>2.3.1</span> Derivatives</h3>
+
+<p>For a single-variable function <span class="math-nowrap">\(f(x)\),</span> the derivative \(f'(x)\) gives the slope of the line tangent to the function at point <span class="math-nowrap">\(x\).</span> To compute these slopes for various functions without resorting to the limit definition every time, we rely on a set of fundamental differentiation rules. Mastering these rules is essential for calculating the gradients that will guide our optimization algorithms.</p>
+
+<p><em>Fundamental Rules of Differentiation.</em> Let \(c\) and \(n\) be constants, and let \(f(x)\) and \(g(x)\) be differentiable univariate functions.</p>
+
+<ul>
+  <li><em>Constant Rule:</em> The derivative of any constant is zero.
+\[ (c)' := \frac{\partial c}{\partial x} = 0 \]</li>
+  <li><em>Power Rule:</em> Used for polynomials and terms involving powers of <span class="math-nowrap">\(x\).</span>
+\[ (x^n)' := \frac{\partial x^n}{\partial x} = nx^{n-1} \]</li>
+  <li><em>Sum Rule:</em> The derivative of a sum is the sum of the derivatives.
+\[ (f(x) + g(x))' := \frac{\partial (f(x) + g(x))}{\partial x}  = f'(x) + g'(x) \]</li>
+  <li><em>Product Rule:</em> Used when two functions are multiplied together.
+\[ (f(x)g(x))' := \frac{\partial (f(x)g(x))}{\partial x} = f'(x)g(x) + f(x)g'(x) \]</li>
+  <li><em>Quotient Rule:</em> Used when one function is divided by another.
+\[ \left(\frac{f(x)}{g(x)}\right)' = \frac{f'(x)g(x) - f(x)g'(x)}{[g(x)]^2} \]</li>
+  <li><em>Chain Rule (Composition Rule):</em> Perhaps the most important rule, used for nested functions. It states that the derivative is the derivative of the “outside” function (evaluated at the “inside” function) multiplied by the derivative of the “inside” function.
+\[ (f(g(x)))' = f'(g(x)) \cdot g'(x) \]</li>
+</ul>
+
+<p>Additionally, it is useful to know the derivatives of common elementary functions, such as \((e^x)' = e^x\) and <span class="math-nowrap">\((\sin x)' = \cos x\).</span></p>
+
+<p><em>Examples of Derivative Computation.</em> Let’s apply these rules to a few examples of increasing difficulty.</p>
+
+<div class="book-env book-example" id="ex-2-2" data-env-kind="Example" data-env-num="2.2" data-env-title="Easy: A Simple Polynomial">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.2</span> (Easy: A Simple Polynomial).</strong> Find the derivative of <span class="math-nowrap">\(f(x) = 5x^3 - 7x + 2\).</span></p>
+  <ul>
+  <li>We use the Sum Rule to differentiate term by term: <span class="math-nowrap">\((5x^3)' - (7x)' + (2)'\).</span></li>
+  <li>For the first term, we use the Power Rule: <span class="math-nowrap">\((5x^3)' = 5 \cdot (3x^{3-1}) = 15x^2\).</span></li>
+  <li>For the second term, we again use the Power Rule (since <span class="math-nowrap">\(x = x^1\)):</span> <span class="math-nowrap">\((7x)' = 7 \cdot (1x^{1-1}) = 7x^0 = 7\).</span></li>
+  <li>For the third term, we use the Constant Rule: <span class="math-nowrap">\((2)' = 0\).</span></li>
+</ul>
+  <p>Combining these results gives the final derivative:</p>
+  \[ f'(x) = 15x^2 - 7. \]
+</div>
+
+<div class="book-env book-example" id="ex-2-3" data-env-kind="Example" data-env-num="2.3" data-env-title="Medium: Product of Functions">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.3</span> (Medium: Product of Functions).</strong> Find the derivative of <span class="math-nowrap">\(f(x) = x^2 e^x\).</span> This function is a product of two simpler functions, \(g(x) = x^2\) and <span class="math-nowrap">\(h(x) = e^x\).</span></p>
+  <ul>
+  <li>We apply the Product Rule: <span class="math-nowrap">\(f'(x) = g'(x)h(x) + g(x)h'(x)\).</span></li>
+  <li>First, we find the derivatives of the individual parts:
+<ul>
+  <li>\(g'(x) = (x^2)' = 2x\) (using the Power Rule).</li>
+  <li>\(h'(x) = (e^x)' = e^x\) (a standard derivative).</li>
+</ul></li>
+  <li>Now, we substitute these into the product rule formula:
+\[ f'(x) = (2x)(e^x) + (x^2)(e^x). \]</li>
+</ul>
+  <p>For a cleaner expression, we can factor out the common term <span class="math-nowrap">\(e^x\):</span></p>
+  \[ f'(x) = e^x(2x + x^2). \]
+</div>
+
+<div class="book-env book-example" id="ex-2-4" data-env-kind="Example" data-env-num="2.4" data-env-title="Hard: Combination of Quotient and Chain Rules">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.4</span> (Hard: Combination of Quotient and Chain Rules).</strong> Find the derivative of <span class="math-nowrap">\(f(x) = \frac{\sqrt{x^2+1}}{x}\).</span> This is a quotient, and the numerator is a composite function, requiring multiple rules.</p>
+  <ul>
+  <li>We apply the Quotient Rule first. Let the numerator be \(g(x) = \sqrt{x^2+1}\) and the denominator be <span class="math-nowrap">\(h(x) = x\).</span> The rule is <span class="math-nowrap">\(f'(x) = \frac{g'(x)h(x) - g(x)h'(x)}{[h(x)]^2}\).</span></li>
+  <li>We need the derivatives \(g'(x)\) and <span class="math-nowrap">\(h'(x)\).</span>
+<ul>
+  <li>The denominator is simple: <span class="math-nowrap">\(h'(x) = (x)' = 1\).</span></li>
+  <li>For the numerator, <span class="math-nowrap">\(g(x) = (x^2+1)^{1/2}\),</span> we must use the Chain Rule.
+<ul>
+  <li>The “outside” function is <span class="math-nowrap">\(u^{1/2}\),</span> whose derivative is <span class="math-nowrap">\(\frac{1}{2}u^{-1/2}\).</span></li>
+  <li>The “inside” function is <span class="math-nowrap">\(u(x) = x^2+1\),</span> whose derivative is <span class="math-nowrap">\(2x\).</span></li>
+  <li>Applying the chain rule: <span class="math-nowrap">\(g'(x) = \frac{1}{2}(x^2+1)^{-1/2} \cdot (2x) = \frac{x}{\sqrt{x^2+1}}\).</span></li>
+</ul></li>
+</ul></li>
+  <li>Now we substitute all the pieces into the quotient rule:
+\[ f'(x) = \frac{\left(\frac{x}{\sqrt{x^2+1}}\right) \cdot (x) - (\sqrt{x^2+1}) \cdot (1)}{x^2}. \]</li>
+  <li>To simplify, we clean up the numerator:
+\[ f'(x) = \frac{\frac{x^2}{\sqrt{x^2+1}} - \sqrt{x^2+1}}{x^2}. \]
+<p>To combine the terms in the numerator, we find a common denominator:</p>
+\[ f'(x) = \frac{\frac{x^2 - (x^2+1)}{\sqrt{x^2+1}}}{x^2} = \frac{\frac{-1}{\sqrt{x^2+1}}}{x^2}. \]</li>
+</ul>
+  <p>The final simplified derivative is:</p>
+  \[ f'(x) = -\frac{1}{x^2\sqrt{x^2+1}}. \]
+</div>
+
+<h3 id="sec-2-3-2" data-title="The Taylor Series Expansion"><span class="sec-num" data-ui>2.3.2</span> The Taylor Series Expansion</h3>
+
+<p>The Taylor series provides a way to represent a function as an infinite sum of terms, calculated from the values of the function’s derivatives at a single point. It is a powerful method for approximating complex functions with simpler polynomials.</p>
+
+<div class="book-env book-definition" id="def-2-1" data-env-kind="Definition" data-env-num="2.1" data-env-title="Taylor Series">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 2.1</span> (Taylor Series).</strong> If a function \(f(x)\) is infinitely differentiable at a point <span class="math-nowrap">\(x_0\),</span> its Taylor series centered at \(x_0\) is given by the power series:</p>
+  \[ \begin{aligned}
+T_{x_0}(x) &amp;= \sum_{k=0}^{\infty} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^{k} \\
+		     &amp;= f(x_0) + \frac{f'(x_0)}{1!}(x-x_0) + \frac{f''(x_0)}{2!}(x-x_0)^2 \\ &amp;\quad \quad \quad + \frac{f'''(x_0)}{3!}(x-x_0)^3 + \cdots
+\end{aligned} \]
+  <p>where \(f^{(k)}(x_0)\) denotes the <span class="math-nowrap">\(k\)-th</span> derivative of \(f\) evaluated at the point <span class="math-nowrap">\(x_0\),</span> and \(k!\) is the factorial of <span class="math-nowrap">\(k\).</span></p>
+</div>
+
+<p>For many functions (the analytic ones) and points \(x\) close enough to <span class="math-nowrap">\(x_0\),</span> it holds that <span class="math-nowrap">\(f(x) = T_{x_0}(x)\).</span> More importantly for our purposes, even if we cannot compute the entire infinite sum, we can truncate it after a few terms to get a very good polynomial approximation of \(f(x)\) for values of \(x\) near the center point <span class="math-nowrap">\(x_0\).</span></p>
+
+<h3 id="sec-2-3-3" data-title="The First-Order Taylor Approximation"><span class="sec-num" data-ui>2.3.3</span> The First-Order Taylor Approximation</h3>
+
+<p>The simplest and most fundamental approximation is the first-order Taylor approximation, obtained by truncating the series after the \(k=1\) term:</p>
+
+\[ f(x) \approx f(x_0) + f'(x_0)(x-x_0). \]
+
+<p>This approximation is the foundation for gradient-based optimization. It tells us that if we are at a point \(x_0\) and make a small change to a new point <span class="math-nowrap">\(x\),</span> the new function value \(f(x)\) will be approximately the old value \(f(x_0)\) plus a change proportional to the derivative at <span class="math-nowrap">\(x_0\).</span></p>
+
+<p>This expression is called a linear approximation because its graph is a line: it is an affine function of the variable <span class="math-nowrap">\(x\).</span> To see this, let’s rearrange the terms. At a fixed point <span class="math-nowrap">\(x_0\),</span> the values \(f(x_0)\) and \(f'(x_0)\) are just constants. If we let \(m = f'(x_0)\) (the slope) and \(b = f(x_0) - f'(x_0)x_0\) (the y-intercept), the approximation becomes <span class="math-nowrap">\(f(x) \approx mx + b\),</span> which is the familiar equation of a line. This line is precisely the tangent line to the graph of \(f(x)\) at the point <span class="math-nowrap">\((x_0, f(x_0))\),</span> as illustrated in Figure <a class="book-ref" href="#fig-2-2">2.2</a>.</p>
+
+<figure class="book-figure" id="fig-2-2" data-title="A function f(x) and its first-order Taylor approximation at the point x₀.">
+  <img src="../../assets/figures/ch2/fig-2-2.svg" alt="Figure 2.2: A function f(x) and its first-order Taylor approximation at the point x₀." />
+  <figcaption>
+    <strong data-ui>Figure 2.2:</strong> A function \(f(x)\) and its first-order Taylor approximation at the point <span class="math-nowrap">\(x_0\).</span> The approximation is the tangent line to the function at that point, sharing both the same value and the same slope. For values of \(x\) close to <span class="math-nowrap">\(x_0\),</span> the line is a very good approximation of the function.
+  </figcaption>
+</figure>
+
+<div class="book-env book-example" id="ex-2-5" data-env-kind="Example" data-env-num="2.5" data-env-title="Easy: A Polynomial">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.5</span> (Easy: A Polynomial).</strong> Find the Taylor series for \(f(x) = 2x^2 + 3x - 1\) centered at <span class="math-nowrap">\(x_0=1\).</span></p>
+  <ul>
+  <li><em>Derivatives:</em>
+<ul>
+  <li><span class="math-nowrap">\(f(x) = 2x^2 + 3x - 1 \implies f(1) = 2+3-1 = 4\).</span></li>
+  <li><span class="math-nowrap">\(f'(x) = 4x + 3 \implies f'(1) = 4+3 = 7\).</span></li>
+  <li><span class="math-nowrap">\(f''(x) = 4 \implies f''(1) = 4\).</span></li>
+  <li><span class="math-nowrap">\(f'''(x) = 0\),</span> and all higher derivatives are also zero.</li>
+</ul></li>
+  <li><em>Full Taylor Series:</em> Since all derivatives beyond the second are zero, the “infinite” series terminates.
+\[ \begin{aligned}
+T_1(x) &amp;= f(1) + \frac{f'(1)}{1!}(x-1) + \frac{f''(1)}{2!}(x-1)^2 \\
+    &amp;= 4 + 7(x-1) + \frac{4}{2}(x-1)^2 \\
+    &amp;= 4 + 7x - 7 + 2(x^2 - 2x + 1) = 2x^2 + 3x - 1.
+\end{aligned} \]
+<p>Observe that the Taylor series for a polynomial is just the polynomial itself.</p></li>
+  <li><em>First-Order Approximation:</em> Truncating the series gives:
+\[ f(x) \approx 4 + 7(x-1). \]</li>
+</ul>
+</div>
+
+<div class="book-env book-example" id="ex-2-6" data-env-kind="Example" data-env-num="2.6" data-env-title="Medium: An Exponential Function">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.6</span> (Medium: An Exponential Function).</strong> Find the Taylor series for \(f(x) = e^{2x}\) centered at <span class="math-nowrap">\(x_0=0\).</span></p>
+  <ul>
+  <li><em>Derivatives:</em> We observe a clear pattern.
+<ul>
+  <li><span class="math-nowrap">\(f(x) = e^{2x} \implies f(0) = e^0 = 1\).</span></li>
+  <li><span class="math-nowrap">\(f'(x) = 2e^{2x} \implies f'(0) = 2\).</span></li>
+  <li><span class="math-nowrap">\(f''(x) = 4e^{2x} \implies f''(0) = 4\).</span></li>
+  <li><span class="math-nowrap">\(f^{(k)}(x) = 2^k e^{2x} \implies f^{(k)}(0) = 2^k\).</span></li>
+</ul></li>
+  <li><em>Full Taylor Series:</em> We substitute the general <span class="math-nowrap">\(k\)-th</span> derivative into the series formula:
+\[ T_0(x) = \sum_{k=0}^{\infty} \frac{f^{(k)}(0)}{k!}x^k = \sum_{k=0}^{\infty} \frac{2^k}{k!}x^k = 1 + 2x + \frac{4}{2!}x^2 + \frac{8}{3!}x^3 + \cdots \]</li>
+  <li><em>First-Order Approximation:</em> The first two terms of the series give us the linear approximation:
+\[ f(x) \approx 1 + 2x. \]</li>
+</ul>
+</div>
+</div>
+
+<div class="flow-prose" style="--prose-row: 6">
+<div class="book-env station-anchor book-example" id="ex-2-7" data-env-kind="Example" data-env-num="2.7" data-env-title="Hard: A Logarithmic Function">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.7</span> (Hard: A Logarithmic Function).</strong> Find the Taylor series for \(f(x) = \ln(1+x)\) centered at <span class="math-nowrap">\(x_0=0\).</span></p>
+  <ul>
+  <li><em>Derivatives:</em> The derivatives follow a more complex, alternating pattern.
+<ul>
+  <li><span class="math-nowrap">\(f(x) = \ln(1+x) \implies f(0) = \ln(1) = 0\).</span></li>
+  <li><span class="math-nowrap">\(f'(x) = (1+x)^{-1} \implies f'(0) = 1\).</span></li>
+  <li><span class="math-nowrap">\(f''(x) = -1(1+x)^{-2} \implies f''(0) = -1\).</span></li>
+  <li><span class="math-nowrap">\(f'''(x) = 2(1+x)^{-3} \implies f'''(0) = 2\).</span></li>
+  <li>\(f^{(k)}(x) = (-1)^{k-1}(k-1)!(1+x)^{-k} \implies f^{(k)}(0) = (-1)^{k-1}(k-1)!\) for <span class="math-nowrap">\(k \ge 1\).</span></li>
+</ul></li>
+  <li><em>Full Taylor Series:</em> We substitute this pattern into the series formula. For <span class="math-nowrap">\(k \ge 1\):</span>
+\[ \frac{f^{(k)}(0)}{k!}x^k = \frac{(-1)^{k-1}(k-1)!}{k!}x^k = \frac{(-1)^{k-1}}{k}x^k. \]
+<p>The full series (starting from \(k=1\) since <span class="math-nowrap">\(f(0)=0\))</span> is:</p>
+\[ T_0(x) = \sum_{k=1}^{\infty} \frac{(-1)^{k-1}}{k}x^k = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots \]</li>
+  <li><em>First-Order Approximation:</em> Taking only the first non-zero term <span class="math-nowrap">(\(k=1\))</span> gives:
+\[ f(x) \approx x. \]</li>
+</ul>
+</div>
+</div>
+
+<aside id="station-taylor-1d" class="wb-station" style="--wb-row: 6 / 8" data-station data-anchor="ex-2-7" data-station-label="Example 2.7" data-station-title="Taylor polynomials of ln(1 + x)" data-ui aria-label="Workbench · Example 2.7: Taylor polynomials of ln(1 + x)">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-2-7">Example 2.7</a>
+    </div>
+    <div data-widget="taylor-1d" aria-label="Interactive Taylor polynomial visualizer for ln(1 + x)"></div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 7">
+<p>This approximation is the foundation for our optimization algorithms. It tells us that if we are at a point \(x_0\) and are considering moving to a nearby point <span class="math-nowrap">\(x\),</span> we can predict the new function value using a simple line. Let’s define the step we take as <span class="math-nowrap">\(\delta = x - x_0\).</span> The new point is then <span class="math-nowrap">\(x = x_0 + \delta\).</span> Substituting this into the Taylor approximation gives us an estimate of the function value after taking the step <span class="math-nowrap">\(\delta\):</span></p>
+
+\[ f(x_0 + \delta) \approx f(x_0) + f'(x_0)\delta. \]
+
+<p>Our goal is to choose a step \(\delta\) that causes the largest possible decrease in the function’s value. To minimize <span class="math-nowrap">\(f(x_0 + \delta)\),</span> we can instead minimize its linear approximation. Since \(f(x_0)\) is a constant value at our current position, this is equivalent to finding the step \(\delta\) that makes the term \(f'(x_0)\delta\) as negative as possible.</p>
+
+<p>This leads to the local optimization problem for finding the best step:</p>
+
+\[ \min_{\delta} \{ f'(x_0)\delta \}. \]
+
+<p>At first, this problem seems ill-posed. If \(f'(x_0)\) is positive, we can make \(\delta\) an arbitrarily large negative number and drive the expression to <span class="math-nowrap">\(-\infty\).</span> If \(f'(x_0)\) is negative, we can make \(\delta\) an arbitrarily large positive number. However, we must remember that the Taylor approximation is only accurate for a <em>small</em> step <span class="math-nowrap">\(\delta\).</span> This means we cannot let \(\delta\) be arbitrarily large. We are primarily interested in finding the best <em>direction</em> for a small step.</p>
+
+<p>To find the best direction, let’s constrain the size of our step. The direction of the step is simply its sign. So, what is the best direction \(\delta\) with a fixed small magnitude?</p>
+
+<ul>
+  <li>If \(f'(x_0) &gt; 0\) (the function is sloping upwards), we need to choose a negative \(\delta\) to make \(f'(x_0)\delta\) negative. The direction is negative.</li>
+  <li>If \(f'(x_0) &lt; 0\) (the function is sloping downwards), we need to choose a positive \(\delta\) to make \(f'(x_0)\delta\) negative. The direction is positive.</li>
+</ul>
+
+<p>In both cases, the optimal direction for the step \(\delta\) is the one opposite to the sign of the derivative, <span class="math-nowrap">\(f'(x_0)\).</span></p>
+
+<p>Furthermore, it is natural to take a larger step when the slope is very steep and a smaller step when the slope is nearly flat. The magnitude of the derivative, <span class="math-nowrap">\(|f'(x_0)|\),</span> measures this steepness. A simple and powerful choice for our step \(\delta\) is one that is proportional to both the optimal direction (opposite to the sign of <span class="math-nowrap">\(f'(x_0)\))</span> and the magnitude of the slope <span class="math-nowrap">(\(|f'(x_0)|\)).</span> Combining these, we want our step to be proportional to <span class="math-nowrap">\(-f'(x_0)\).</span></p>
+
+<p>Let’s introduce a small positive constant, <span class="math-nowrap">\(\eta &gt; 0\),</span> called the <em>learning rate</em> or <em>step size</em>, to be our constant of proportionality. This gives us the optimal local step:</p>
+
+\[ \delta = -\eta f'(x_0). \]
+
+<p>This choice of step moves us in the direction of steepest descent, with a magnitude scaled by both the learning rate and the steepness of the function at the current point.</p>
+
+<p>This logic directly gives rise to the <em>gradient descent</em> algorithm. If our current position is <span class="math-nowrap">\(x_t\),</span> we compute the derivative \(f'(x_t)\) and update our position using the step we just derived:</p>
+
+\[ x_{t+1} = x_t + \delta = x_t - \eta f'(x_t). \]
+
+<p>This formalizes the intuitive procedure we used earlier. For the example <span class="math-nowrap">\(f(x) = 3x^2 + 4x - 2\),</span> the derivative is <span class="math-nowrap">\(f'(x) = 6x+4\).</span> The gradient descent update rule derived from minimizing the first-order Taylor approximation is:</p>
+
+\[ x_{t+1} = x_t - \eta (6x_t + 4). \]
+
+<p>This is precisely the update rule we discovered through intuition. We now see that it has a solid mathematical foundation (or one of the many intuitions): <em>each step of gradient descent is an attempt to optimally minimize a local linear model of the function</em>.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 8">
+<h3 id="sec-2-3-4" data-title="Bridging the Gap: From 1D to p-D One Dimension at a Time"><span class="sec-num" data-ui>2.3.4</span> Bridging the Gap: From 1D to \(p\)-D One Dimension at a Time</h3>
+
+<p>We have mastered the concept of a derivative for a single-variable function, <span class="math-nowrap">\(f(x)\).</span> It tells us the slope and guides our descent. But how do we apply this knowledge to a multivariate function, <span class="math-nowrap">\(f(\mathbf{x}) = f(x_1, x_2, \dots, x_p)\)?</span> The landscape is now a high-dimensional surface, and we can move in infinitely many directions.</p>
+
+<p>A natural first thought is to simplify the problem: what if we restrict our movement to be only along the coordinate axes? Imagine you are at a point <span class="math-nowrap">\(\mathbf{x}_t = (x_{1,t}, x_{2,t}, \dots, x_{p,t})\).</span> Instead of trying to find the best direction in all \(p\) dimensions simultaneously, we could try to improve our position one coordinate at a time.</p>
+
+<ol>
+  <li><em>Optimize for <span class="math-nowrap">\(x_1\):</span></em> Freeze all other coordinates <span class="math-nowrap">(\(x_2, \dots, x_p\))</span> at their current values. The function now becomes a univariate function of just <span class="math-nowrap">\(x_1\):</span>
+\[ g(x_1) = f(x_1, x_{2,t}, x_{3,t}, \dots, x_{p,t}). \]
+<p>We know how to find a good step for this! The best direction is given by <span class="math-nowrap">\(-g'(x_1)\).</span> This derivative is precisely the partial derivative of \(f\) with respect to <span class="math-nowrap">\(x_1\).</span></p></li>
+  <li><em>Optimize for <span class="math-nowrap">\(x_2\):</span></em> After updating <span class="math-nowrap">\(x_1\),</span> we can freeze the new \(x_1\) and all other coordinates, and optimize the resulting univariate function of <span class="math-nowrap">\(x_2\).</span></li>
+  <li><em>Repeat:</em> We can cycle through all coordinates, performing a one-dimensional optimization at each step. This method is known as coordinate descent, but let’s skip this discussion for now.</li>
+</ol>
+
+<div class="book-env book-example" id="ex-2-8" data-env-kind="Example" data-env-num="2.8" data-env-title="Coordinate-wise Optimization">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.8</span> (Coordinate-wise Optimization).</strong> Consider the function <span class="math-nowrap">\(f(x_1, x_2) = x_1^2 + 2x_1x_2 + 3x_2^2 - 4x_1\).</span> Let’s start at the origin, <span class="math-nowrap">\(\mathbf{x}_0 = \begin{bmatrix} 0 \\ 0 \end{bmatrix}\).</span></p>
+  <p>Step 1: Optimize along <span class="math-nowrap">\(x_1\).</span> We fix <span class="math-nowrap">\(x_2=0\).</span> The function becomes a univariate function of <span class="math-nowrap">\(x_1\):</span></p>
+  \[ g(x_1) = f(x_1, 0) = x_1^2 - 4x_1. \]
+  <p>The derivative (which is the partial derivative of \(f\) with respect to <span class="math-nowrap">\(x_1\))</span> is <span class="math-nowrap">\(g'(x_1) = \frac{\partial f}{\partial x_1} = 2x_1 - 4\).</span> Setting this to zero gives the minimum of this slice: <span class="math-nowrap">\(2x_1 - 4 = 0 \implies x_1 = 2\).</span> Our new point is <span class="math-nowrap">\(\begin{bmatrix} 2 \\ 0 \end{bmatrix}\).</span></p>
+  <p>Step 2: Optimize along <span class="math-nowrap">\(x_2\).</span> Now we fix <span class="math-nowrap">\(x_1=2\).</span> The function becomes a univariate function of <span class="math-nowrap">\(x_2\):</span></p>
+  \[ \begin{aligned}
+h(x_2) &amp;= f(2, x_2) = (2)^2 + 2(2)x_2 + 3x_2^2 - 4(2) \\
+            &amp;= 4 + 4x_2 + 3x_2^2 - 8 \\
+            &amp;= 3x_2^2 + 4x_2 - 4.
+\end{aligned} \]
+  <p>The derivative (the partial derivative of \(f\) w.r.t <span class="math-nowrap">\(x_2\))</span> is <span class="math-nowrap">\(h'(x_2) = \frac{\partial f}{\partial x_2} = 6x_2 + 4\).</span> Setting this to zero gives the minimum of this slice: <span class="math-nowrap">\(6x_2+4=0 \implies x_2 = -2/3\).</span> Our new point is <span class="math-nowrap">\(\begin{bmatrix} 2 \\ -2/3 \end{bmatrix}\).</span></p>
+  <p>After just one cycle, we have moved from \((0,0)\) to <span class="math-nowrap">\((2, -2/3)\),</span> significantly decreasing the function value. Repeating this process would cause us to zig-zag towards the function’s true minimum.</p>
+</div>
+
+<p>This coordinate-wise approach is intuitive and sometimes practical, but it has a key limitation: it can be slow if the optimal path is diagonal to the axes. This begs the question: Can we do better? Instead of calculating the slope in each dimension separately and taking sequential steps, can we combine all this directional information into a single vector that points in the overall best direction of steepest descent?</p>
+
+<p>The answer is yes. This single vector, which packages all the partial derivatives together, is precisely the gradient. It gives us the direction to take one optimal, multi-dimensional step instead of many suboptimal, axis-aligned ones.</p>
+
+<h3 id="sec-2-3-5" data-title="The Gradient for Multivariate Functions"><span class="sec-num" data-ui>2.3.5</span> The Gradient for Multivariate Functions</h3>
+
+<p>For a multivariate function <span class="math-nowrap">\(f(\mathbf{x}): \mathbb{R}^p \to \mathbb{R}\),</span> we have a partial derivative for each dimension, which measures how the function changes if we move only along that one dimension, keeping all others fixed. The <em>gradient</em> is simply the vector that collects all these partial derivatives:</p>
+
+\[ \nabla f(\mathbf{x}) = \begin{bmatrix} \frac{\partial f}{\partial x_1} \\ \frac{\partial f}{\partial x_2} \\ \vdots \\ \frac{\partial f}{\partial x_p} \end{bmatrix}. \]
+
+<p>The gradient vector \(\nabla f(\mathbf{x})\) points in the direction of the steepest <em>ascent</em> of the function at point <span class="math-nowrap">\(\mathbf{x}\).</span> Consequently, the vector \(-\nabla f(\mathbf{x})\) points in the direction of steepest <em>descent</em>.</p>
+
+<h3 id="sec-2-3-6" data-title="Computing Gradients via Partial Derivatives"><span class="sec-num" data-ui>2.3.6</span> Computing Gradients via Partial Derivatives</h3>
+
+<p>The process of finding a gradient vector boils down to repeatedly applying the rules of single-variable calculus for each component of the input vector.</p>
+
+<div class="book-env book-example" id="ex-2-9" data-env-kind="Example" data-env-num="2.9" data-env-title="Easy: A Multivariate Polynomial">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.9</span> (Easy: A Multivariate Polynomial).</strong> Find the gradient of <span class="math-nowrap">\(f(x_1, x_2) = 2x_1^3 + 4x_1x_2^2 - 5x_2\).</span></p>
+  <ul>
+  <li><em>Partial derivative with respect to <span class="math-nowrap">\(x_1\):</span></em> Treat \(x_2\) as a constant.
+\[ \frac{\partial f}{\partial x_1} = \frac{\partial}{\partial x_1}(2x_1^3) + \frac{\partial}{\partial x_1}(4x_1x_2^2) - \frac{\partial}{\partial x_1}(5x_2) = 6x_1^2 + 4x_2^2 - 0. \]</li>
+  <li><em>Partial derivative with respect to <span class="math-nowrap">\(x_2\):</span></em> Treat \(x_1\) as a constant.
+\[ \begin{aligned}
+\frac{\partial f}{\partial x_2} &amp;= \frac{\partial}{\partial x_2}(2x_1^3) + \frac{\partial}{\partial x_2}(4x_1x_2^2) - \frac{\partial}{\partial x_2}(5x_2) \\ &amp;= 0 + 4x_1(2x_2) - 5 = 8x_1x_2 - 5.
+\end{aligned} \]</li>
+</ul>
+  <p>Assembling these components into a vector gives the gradient:</p>
+  \[ \nabla f(\mathbf{x}) = \begin{bmatrix} 6x_1^2 + 4x_2^2 \\ 8x_1x_2 - 5 \end{bmatrix}. \]
+</div>
+
+<div class="book-env book-example" id="ex-2-10" data-env-kind="Example" data-env-num="2.10" data-env-title="Medium: A Function with an Exponential">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.10</span> (Medium: A Function with an Exponential).</strong> Find the gradient of \(f(\mathbf{x}) = e^{\mathbf{a}^\top\mathbf{x}}\) for a constant vector <span class="math-nowrap">\(\mathbf{a} \in \mathbb{R}^p\).</span> First, let’s write out the function explicitly: <span class="math-nowrap">\(f(\mathbf{x}) = \exp\left(\sum_{k=1}^p a_k x_k\right)\).</span> To find the gradient, we compute the partial derivative with respect to an arbitrary component, say <span class="math-nowrap">\(x_j\).</span> We use the chain rule:</p>
+  <ul>
+  <li>The “outside” function is <span class="math-nowrap">\(e^u\),</span> whose derivative is <span class="math-nowrap">\(e^u\).</span></li>
+  <li>The “inside” function is <span class="math-nowrap">\(u(\mathbf{x}) = \sum_{k=1}^p a_k x_k\).</span></li>
+</ul>
+  <p>The partial derivative of the inside function with respect to \(x_j\) is:</p>
+  \[ \frac{\partial u}{\partial x_j} = \frac{\partial}{\partial x_j} (a_1x_1 + \dots + a_jx_j + \dots + a_px_p) = a_j. \]
+  <p>Applying the chain rule, the <span class="math-nowrap">\(j\)-th</span> component of the gradient is:</p>
+  \[ \frac{\partial f}{\partial x_j} = \exp\left(\sum_{k=1}^p a_k x_k\right) \cdot a_j = a_j e^{\mathbf{a}^\top\mathbf{x}}. \]
+  <p>Since this holds for every component <span class="math-nowrap">\(j=1, \dots, p\),</span> we can assemble the full gradient vector:</p>
+  \[ \nabla f(\mathbf{x}) = \begin{bmatrix} a_1 e^{\mathbf{a}^\top\mathbf{x}} \\ a_2 e^{\mathbf{a}^\top\mathbf{x}} \\ \vdots \\ a_p e^{\mathbf{a}^\top\mathbf{x}} \end{bmatrix} = e^{\mathbf{a}^\top\mathbf{x}} \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_p \end{bmatrix} = e^{\mathbf{a}^\top\mathbf{x}} \mathbf{a}. \]
+</div>
+
+<div class="book-env book-example" id="ex-2-11" data-env-kind="Example" data-env-num="2.11" data-env-title="Hard: The Euclidean Norm">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.11</span> (Hard: The Euclidean Norm).</strong> Find the gradient of <span class="math-nowrap">\(f(\mathbf{x}) = \|\mathbf{x}\|_2 = \sqrt{\sum_{k=1}^p x_k^2}\).</span> This is well-defined for all <span class="math-nowrap">\(\mathbf{x} \neq \mathbf{0}\).</span> Let’s write this as <span class="math-nowrap">\(f(\mathbf{x}) = (\sum_{k=1}^p x_k^2)^{1/2}\).</span> We find the partial derivative with respect to an arbitrary component \(x_j\) using the chain rule.</p>
+  <ul>
+  <li>The “outside” function is <span class="math-nowrap">\(u^{1/2}\),</span> whose derivative is <span class="math-nowrap">\(\frac{1}{2}u^{-1/2}\).</span></li>
+  <li>The “inside” function is <span class="math-nowrap">\(u(\mathbf{x}) = \sum_{k=1}^p x_k^2\).</span></li>
+</ul>
+  <p>The partial derivative of the inside function with respect to \(x_j\) is:</p>
+  \[ \frac{\partial u}{\partial x_j} = \frac{\partial}{\partial x_j} (x_1^2 + \dots + x_j^2 + \dots + x_p^2) = 2x_j. \]
+  <p>Applying the chain rule gives the <span class="math-nowrap">\(j\)-th</span> component of the gradient:</p>
+  \[ \frac{\partial f}{\partial x_j} = \frac{1}{2}\left(\sum_{k=1}^p x_k^2\right)^{-1/2} \cdot (2x_j) = \frac{x_j}{\sqrt{\sum_{k=1}^p x_k^2}} = \frac{x_j}{\|\mathbf{x}\|_2}. \]
+  <p>This holds for every component <span class="math-nowrap">\(j\).</span> Assembling the gradient vector, we get:</p>
+  \[ \nabla f(\mathbf{x}) = \begin{bmatrix} x_1/\|\mathbf{x}\|_2 \\ x_2/\|\mathbf{x}\|_2 \\ \vdots \\ x_p/\|\mathbf{x}\|_2 \end{bmatrix} = \frac{1}{\|\mathbf{x}\|_2} \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_p \end{bmatrix} = \frac{\mathbf{x}}{\|\mathbf{x}\|_2}. \]
+  <p>This is a beautiful result: the gradient of the Euclidean norm is the unit vector pointing in the same direction as the input vector.</p>
+</div>
+
+<h3 id="sec-2-3-7" data-title="Gradients of Our Motivating Examples"><span class="sec-num" data-ui>2.3.7</span> Gradients of Our Motivating Examples</h3>
+
+<p>Now we apply this component-wise technique to derive the gradients for the problems we formulated at the start of the chapter.</p>
+
+<p><strong class="book-paragraph">Gradient for Least-Squares.</strong> The objective is <span class="math-nowrap">\(f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n (y_i - \mathbf{a}_i^\top \mathbf{w})^2\).</span> To find the gradient <span class="math-nowrap">\(\nabla f(\mathbf{w})\),</span> we compute its <span class="math-nowrap">\(j\)-th</span> component, <span class="math-nowrap">\(\frac{\partial f}{\partial w_j}\).</span> The derivative of a sum is the sum of derivatives, so:</p>
+
+\[ \frac{\partial f}{\partial w_j} = \frac{1}{n} \sum_{i=1}^n \frac{\partial}{\partial w_j} (y_i - \mathbf{a}_i^\top \mathbf{w})^2. \]
+
+<p>We focus on the derivative of a single term inside the sum. Let’s write out the inner product: <span class="math-nowrap">\(\mathbf{a}_i^\top \mathbf{w} = \sum_{k=1}^p a_{ik}w_k\).</span></p>
+
+\[ \frac{\partial}{\partial w_j} (y_i - \sum_{k=1}^p a_{ik}w_k)^2. \]
+
+<p>Using the chain rule, this is:</p>
+
+\[ 2(y_i - \sum_{k=1}^p a_{ik}w_k) \cdot \frac{\partial}{\partial w_j}(y_i - \sum_{k=1}^p a_{ik}w_k) = 2(y_i - \mathbf{a}_i^\top\mathbf{w}) \cdot (-a_{ij}). \]
+
+<p>Plugging this back into the sum, the <span class="math-nowrap">\(j\)-th</span> component of the gradient is:</p>
+
+\[ \frac{\partial f}{\partial w_j} = \frac{1}{n} \sum_{i=1}^n -2(y_i - \mathbf{a}_i^\top\mathbf{w})a_{ij}. \]
+
+<p>To form the full gradient vector, we recognize that this expression is the <span class="math-nowrap">\(j\)-th</span> component of the vector sum <span class="math-nowrap">\(\frac{-2}{n}\sum_{i=1}^n (y_i - \mathbf{a}_i^\top\mathbf{w})\mathbf{a}_i\).</span> Therefore:</p>
+
+\[ \nabla f(\mathbf{w}) = \frac{-2}{n} \sum_{i=1}^n (y_i - \mathbf{a}_i^\top\mathbf{w})\mathbf{a}_i. \]
+
+<p><strong class="book-paragraph">Gradient for Finding the Data Centroid.</strong> The objective is <span class="math-nowrap">\(f(\mathbf{c}) = \sum_{i=1}^n \|\mathbf{a}_i - \mathbf{c}\|_2^2\).</span> Let’s expand the norm into its components:</p>
+
+\[ f(\mathbf{c}) = \sum_{i=1}^n \sum_{k=1}^p (a_{ik} - c_k)^2. \]
+
+<p>To find the gradient <span class="math-nowrap">\(\nabla f(\mathbf{c})\),</span> we compute its <span class="math-nowrap">\(j\)-th</span> component, <span class="math-nowrap">\(\frac{\partial f}{\partial c_j}\).</span> We can swap the summations:</p>
+
+\[ \frac{\partial f}{\partial c_j} = \frac{\partial}{\partial c_j} \sum_{k=1}^p \sum_{i=1}^n (a_{ik} - c_k)^2. \]
+
+<p>When taking the partial derivative with respect to <span class="math-nowrap">\(c_j\),</span> all terms in the outer sum where \(k \neq j\) are constant and their derivative is zero. We only need to consider the case where <span class="math-nowrap">\(k=j\):</span></p>
+
+\[ \frac{\partial f}{\partial c_j} = \frac{\partial}{\partial c_j} \sum_{i=1}^n (a_{ij} - c_j)^2 = \sum_{i=1}^n \frac{\partial}{\partial c_j} (a_{ij} - c_j)^2. \]
+
+<p>Using the chain rule on the term inside the sum gives <span class="math-nowrap">\(2(a_{ij} - c_j) \cdot (-1)\).</span> So:</p>
+
+\[ \frac{\partial f}{\partial c_j} = \sum_{i=1}^n -2(a_{ij} - c_j). \]
+
+<p>This is the <span class="math-nowrap">\(j\)-th</span> component of the gradient. Assembling all components from \(j=1\) to \(p\) gives the final gradient vector:</p>
+
+\[ \nabla f(\mathbf{c}) = \sum_{i=1}^n -2(\mathbf{a}_i - \mathbf{c}). \]
+
+<p><strong class="book-paragraph">Gradient for Classification with Hinge Loss.</strong> The objective is <span class="math-nowrap">\(f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n \max(0, 1 - y_i \langle \mathbf{a}_i, \mathbf{w} \rangle)\).</span> This function is not differentiable everywhere (specifically, when <span class="math-nowrap">\(1 - y_i \mathbf{a}_i^\top \mathbf{w} = 0\)).</span> However, we can compute its gradient where it exists. We find the partial derivative \(\frac{\partial f}{\partial w_j}\) by considering a single term \(L_i(\mathbf{w})\) in the sum. We have two cases:</p>
+
+<ol>
+  <li>If <span class="math-nowrap">\(1 - y_i \mathbf{a}_i^\top \mathbf{w} &lt; 0\):</span> Then <span class="math-nowrap">\(L_i(\mathbf{w}) = 0\).</span> The derivative is <span class="math-nowrap">\(\frac{\partial L_i}{\partial w_j} = 0\).</span></li>
+  <li>If <span class="math-nowrap">\(1 - y_i \mathbf{a}_i^\top \mathbf{w} &gt; 0\):</span> Then <span class="math-nowrap">\(L_i(\mathbf{w}) = 1 - y_i \mathbf{a}_i^\top \mathbf{w} = 1 - y_i\sum_{k=1}^p a_{ik}w_k\).</span> The derivative is:
+\[ \frac{\partial L_i}{\partial w_j} = \frac{\partial}{\partial w_j} (1 - y_i\sum_{k=1}^p a_{ik}w_k) = -y_i a_{ij}. \]</li>
+</ol>
+
+<p>We can express this using an indicator function \(\mathbb{I}(\cdot)\) which is 1 if its argument is true and 0 otherwise. The partial derivative for a single sample is:</p>
+
+\[ \frac{\partial L_i}{\partial w_j} = -y_i a_{ij} \cdot \mathbb{I}(1 - y_i \mathbf{a}_i^\top \mathbf{w} &gt; 0). \]
+
+<p>Averaging over all samples, the <span class="math-nowrap">\(j\)-th</span> component of the gradient is:</p>
+
+\[ \frac{\partial f}{\partial w_j} = \frac{1}{n}\sum_{i=1}^n -y_i a_{ij} \cdot \mathbb{I}(1 - y_i \mathbf{a}_i^\top \mathbf{w} &gt; 0). \]
+
+<p>Assembling these components gives the full gradient vector (more accurately, a subgradient):</p>
+
+\[ \nabla f(\mathbf{w}) = \frac{1}{n}\sum_{i=1}^n \left( -y_i \mathbf{a}_i \cdot \mathbb{I}(1 - y_i \mathbf{a}_i^\top \mathbf{w} &gt; 0) \right). \]
+
+<p>This shows that the gradient averages the feature vectors of the samples that violate the margin <span class="math-nowrap">(\(y_i \mathbf{a}_i^\top \mathbf{w} &lt; 1\):</span> the misclassified samples and the correctly classified ones too close to the boundary), weighted by <span class="math-nowrap">\(-y_i\).</span></p>
+
+<h3 id="sec-2-3-8" data-title="Rules for Gradient Calculation"><span class="sec-num" data-ui>2.3.8</span> Rules for Gradient Calculation</h3>
+
+<p>Computing gradients is a fundamental skill. Most gradients can be derived using a few key rules, many of which follow from their single-variable counterparts. Let <span class="math-nowrap">\(\mathbf{x} \in \mathbb{R}^p\),</span> \(\mathbf{a} \in \mathbb{R}^p\) be a constant vector.</p>
+
+<ul>
+  <li><strong>Linear Function:</strong> For <span class="math-nowrap">\(f(\mathbf{x}) = \mathbf{a}^\top\mathbf{x}\),</span> the gradient is <span class="math-nowrap">\(\nabla f(\mathbf{x}) = \mathbf{a}\).</span></li>
+  <li><strong>Quadratic Form (Squared Norm):</strong> For <span class="math-nowrap">\(f(\mathbf{x}) = \|\mathbf{x}\|_2^2 = \mathbf{x}^\top\mathbf{x}\),</span> the gradient is <span class="math-nowrap">\(\nabla f(\mathbf{x}) = 2\mathbf{x}\).</span></li>
+  <li><strong>Sum Rule:</strong> For <span class="math-nowrap">\(f(\mathbf{x}) = g(\mathbf{x}) + h(\mathbf{x})\),</span> the gradient is <span class="math-nowrap">\(\nabla f(\mathbf{x}) = \nabla g(\mathbf{x}) + \nabla h(\mathbf{x})\).</span></li>
+  <li><strong>Chain Rule (Simple Case):</strong> For <span class="math-nowrap">\(f(\mathbf{x}) = g(\mathbf{a}^\top\mathbf{x})\),</span> where <span class="math-nowrap">\(g: \mathbb{R} \to \mathbb{R}\),</span> the gradient is <span class="math-nowrap">\(\nabla f(\mathbf{x}) = g'(\mathbf{a}^\top\mathbf{x}) \cdot \mathbf{a}\).</span></li>
+</ul>
+
+<h3 id="sec-2-3-9" data-title="A Cookbook of Gradient Formulas"><span class="sec-num" data-ui>2.3.9</span> A Cookbook of Gradient Formulas</h3>
+
+<p>While computing gradients from first principles using partial derivatives is a fundamental skill, for many common functions this process is repetitive. In practice, we rely on a set of pre-derived formulas for basic vector operations, much like we use a multiplication table instead of re-deriving it each time. These rules, derived from the principles of partial differentiation and the chain rule, allow us to quickly assemble the gradients of complex functions.</p>
+
+<p>Table <a class="book-ref" href="#tab-2-1">2.1</a> lists common functions of a vector \(\mathbf{x} \in \mathbb{R}^p\) and their corresponding gradients. In this table, \(\mathbf{a}\) and \(\mathbf{a}_i\) are constant vectors in <span class="math-nowrap">\(\mathbb{R}^p\),</span> \(c\) and \(b_i\) are constant scalars, and \(g: \mathbb{R} \to \mathbb{R}\) is a differentiable scalar function.</p>
+
+<h3 id="sec-2-3-10" data-title="Using the Rules: Composing Gradients"><span class="sec-num" data-ui>2.3.10</span> Using the Rules: Composing Gradients</h3>
+
+<p>The true power of these rules is realized when we combine them to find gradients of more sophisticated functions without resorting to partial derivatives every time.</p>
+
+<div class="book-env book-example" id="ex-2-12" data-env-kind="Example" data-env-num="2.12" data-env-title="Easy: Ridge Regression Penalty">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.12</span> (Easy: Ridge Regression Penalty).</strong> Consider the function:</p>
+  \[ f(\mathbf{w}) = \frac{\lambda}{2} \|\mathbf{w}\|_2^2, \quad \text{for some constant } \lambda &gt; 0. \]
+  <p>This is a direct application of two rules from our table. It is a scalar multiple <span class="math-nowrap">(\(\lambda/2\))</span> of the squared <span class="math-nowrap">\(\ell_2\)-norm.</span></p>
+  <ul>
+  <li>From the table, the gradient of \(\|\mathbf{w}\|_2^2\) is <span class="math-nowrap">\(2\mathbf{w}\).</span></li>
+  <li>Using the scalar multiplication rule, we multiply this gradient by the constant <span class="math-nowrap">\(\lambda/2\).</span></li>
+</ul>
+  \[ \nabla f(\mathbf{w}) = \frac{\lambda}{2} \cdot (2\mathbf{w}) = \lambda\mathbf{w}. \]
+</div>
+</div>
+
+<div class="flow-prose" style="--prose-row: 9">
+<div class="book-env station-anchor book-example" id="ex-2-13" data-env-kind="Example" data-env-num="2.13" data-env-title="Medium: Logistic Loss Function">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.13</span> (Medium: Logistic Loss Function).</strong> In classification, a standard loss function is the logistic loss. For a single data point \((\mathbf{a}, y)\) where <span class="math-nowrap">\(y \in \{-1, +1\}\),</span> the loss is:</p>
+  \[ f(\mathbf{w}) = \log(1 + e^{-y(\mathbf{a}^\top\mathbf{w})}). \]
+  <p>This perfectly fits the “Scalar Composition” pattern, <span class="math-nowrap">\(g(\mathbf{c}^\top\mathbf{w})\),</span> if we set:</p>
+  <ul>
+  <li>The constant vector <span class="math-nowrap">\(\mathbf{c} = -y\mathbf{a}\).</span></li>
+  <li>The scalar function <span class="math-nowrap">\(g(u) = \log(1+e^u)\).</span> Its derivative is <span class="math-nowrap">\(g'(u) = \frac{e^u}{1+e^u} = \frac{1}{1+e^{-u}}\),</span> which is the sigmoid function, <span class="math-nowrap">\(\sigma(u)\).</span></li>
+</ul>
+  <p>Using the rule <span class="math-nowrap">\(\nabla f(\mathbf{w}) = g'(\mathbf{c}^\top\mathbf{w}) \cdot \mathbf{c}\),</span> we substitute our parts back in:</p>
+  \[ \nabla f(\mathbf{w}) = \sigma(-y(\mathbf{a}^\top\mathbf{w})) \cdot (-y\mathbf{a}). \]
+  <p>This result is central to training logistic regression models.</p>
+</div>
+</div>
+
+<aside id="station-logistic-grad-check" class="wb-station" style="--wb-row: 9 / 11" data-station data-anchor="ex-2-13" data-station-label="Example 2.13" data-station-title="Python · checking the gradient of Example 2.13" data-ui aria-label="Workbench · Example 2.13: logistic gradient check">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-2-13">Example 2.13</a>
+    </div>
+    <div data-codebox data-snippet-id="logistic-grad-check" aria-label="Logistic loss gradient check code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">Python · checking the gradient of Example 2.13</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="logistic-grad-check"><code>import numpy as np
+a = np.array([1.0, 2.0])
+y = -1.0
+w = np.array([0.5, -0.3])</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="logistic-grad-check" aria-label="Copy logistic gradient check code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="logistic-grad-check"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>f = lambda w: np.log(1 + np.exp(-y * (a @ w)))</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>sigma = lambda u: 1 / (1 + np.exp(-u))</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>grad = sigma(-y * (a @ w)) * (-y * a)</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>h = 1e-6</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>fd = [(f(w + h * e) - f(w - h * e)) / (2 * h)</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>      for e in np.eye(2)]</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>print(grad, np.allclose(fd, grad))</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="logistic-grad-check">[0.47502081 0.95004163] True</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 10">
+<div class="book-env book-example" id="ex-2-14" data-env-kind="Example" data-env-num="2.14" data-env-title="Hard: Least-Squares Revisited">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.14</span> (Hard: Least-Squares Revisited).</strong> Let’s re-derive the gradient for our full least-squares objective using these rules, confirming the result we found earlier with partial derivatives.</p>
+  \[ f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n (y_i - \mathbf{a}_i^\top \mathbf{w})^2. \]
+  <ol>
+  <li><em>Apply the Sum Rule:</em> The gradient of the sum is the sum of the gradients. We can also pull out the constant factor <span class="math-nowrap">\(\frac{1}{n}\).</span>
+\[ \nabla f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n \nabla \left( (y_i - \mathbf{a}_i^\top \mathbf{w})^2 \right). \]</li>
+  <li><em>Focus on a Single Term:</em> Let’s analyze the gradient of one term inside the summation, <span class="math-nowrap">\(L_i(\mathbf{w}) = (y_i - \mathbf{a}_i^\top \mathbf{w})^2\).</span> This is a composition of functions.
+<ul>
+  <li>The “outside” function is <span class="math-nowrap">\(g(u) = u^2\),</span> whose derivative is <span class="math-nowrap">\(g'(u) = 2u\).</span></li>
+  <li>The “inside” function is <span class="math-nowrap">\(u(\mathbf{w}) = y_i - \mathbf{a}_i^\top \mathbf{w}\).</span></li>
+</ul></li>
+  <li><em>Apply the Chain Rule:</em> The general chain rule states that <span class="math-nowrap">\(\nabla(g(u(\mathbf{w}))) = g'(u(\mathbf{w})) \cdot \nabla u(\mathbf{w})\).</span>
+<ul>
+  <li>The gradient of the inside function, <span class="math-nowrap">\(\nabla u(\mathbf{w}) = \nabla(y_i - \mathbf{a}_i^\top\mathbf{w})\),</span> is simply \(-\mathbf{a}_i\) (using the sum rule and the linear function rule).</li>
+  <li>Now, we assemble the pieces:
+\[ \nabla L_i(\mathbf{w}) = \underbrace{2(y_i - \mathbf{a}_i^\top\mathbf{w})}_{g'(u(\mathbf{w}))} \cdot \underbrace{(-\mathbf{a}_i)}_{\nabla u(\mathbf{w})} = -2(y_i - \mathbf{a}_i^\top\mathbf{w})\mathbf{a}_i. \]</li>
+</ul></li>
+  <li><em>Substitute Back into the Sum:</em> Finally, we place this result back into our sum from step 1.
+\[ \nabla f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n -2(y_i - \mathbf{a}_i^\top\mathbf{w})\mathbf{a}_i. \]</li>
+</ol>
+  <p>This confirms our previous result, but this time we arrived at the answer by systematically applying a sequence of known rules, demonstrating the power of the cookbook approach.</p>
+</div>
+
+<figure class="book-table-wrap" id="tab-2-1" data-title="A Cookbook of Common Gradient Formulas for Vector Functions.">
+  <figcaption><strong data-ui>Table 2.1:</strong> A Cookbook of Common Gradient Formulas for Vector Functions.</figcaption>
+  <div class="book-table-scroll"><table class="book-table">
+  <tr><th style="text-align:left"><strong>Function Name</strong></th><th style="text-align:left"><strong>Function \(f(\mathbf{x})\)</strong></th><th style="text-align:left"><strong>Gradient \(\nabla f(\mathbf{x})\)</strong></th></tr>
+  <tr><td style="text-align:left">Constant</td><td style="text-align:left">\(c\)</td><td style="text-align:left">\(\mathbf{0}\)</td></tr>
+  <tr><td style="text-align:left">Linear (’Inner Product’)</td><td style="text-align:left">\(\mathbf{a}^\top \mathbf{x}\)</td><td style="text-align:left">\(\mathbf{a}\)</td></tr>
+  <tr><td style="text-align:left">Squared \(\ell_2\)-Norm</td><td style="text-align:left">\(\|\mathbf{x}\|_2^2 = \mathbf{x}^\top\mathbf{x}\)</td><td style="text-align:left">\(2\mathbf{x}\)</td></tr>
+  <tr><td style="text-align:left">\(\ell_2\)-Norm</td><td style="text-align:left">\(\|\mathbf{x}\|_2\)</td><td style="text-align:left">\(\frac{\mathbf{x}}{\|\mathbf{x}\|_2}\)   (for <span class="math-nowrap">\(\mathbf{x} \neq \mathbf{0}\))</span></td></tr>
+  <tr><td style="text-align:left">Scalar Composition</td><td style="text-align:left">\(g(\mathbf{a}^\top\mathbf{x})\)</td><td style="text-align:left">\(g'(\mathbf{a}^\top\mathbf{x}) \cdot \mathbf{a}\)</td></tr>
+  <tr><td style="text-align:left">Exponential</td><td style="text-align:left">\(e^{\mathbf{a}^\top \mathbf{x}}\)</td><td style="text-align:left">\(e^{\mathbf{a}^\top \mathbf{x}} \mathbf{a}\)</td></tr>
+  <tr><td style="text-align:left">Logistic / Softplus</td><td style="text-align:left">\(\log(1 + e^{\mathbf{a}^\top\mathbf{x}})\)</td><td style="text-align:left">\(\frac{1}{1+e^{-\mathbf{a}^\top\mathbf{x}}} \mathbf{a}\)   (or <span class="math-nowrap">\(\sigma(\mathbf{a}^\top\mathbf{x})\mathbf{a}\))</span></td></tr>
+  <tr><td style="text-align:left">Log-Sum-Exp</td><td style="text-align:left">\(\log \left(\sum_{i=1}^m e^{\mathbf{a}_i^\top \mathbf{x} + b_i}\right)\)</td><td style="text-align:left"><span class="math-nowrap">\(\sum_{i=1}^m p_i \mathbf{a}_i\),</span> where \(p_i = \frac{e^{\mathbf{a}_i^\top \mathbf{x} + b_i}}{\sum_{j=1}^m e^{\mathbf{a}_j^\top \mathbf{x} + b_j}}\)</td></tr>
+  <tr><td colspan="3" style="text-align:left">General Rules: \(\nabla(g(\mathbf{x})+h(\mathbf{x})) = \nabla g(\mathbf{x}) + \nabla h(\mathbf{x})\) (Sum Rule)</td></tr>
+  <tr><td colspan="3" style="text-align:left">\(\nabla(c \cdot g(\mathbf{x})) = c \cdot \nabla g(\mathbf{x})\) (Scalar Multiplication Rule)</td></tr>
+</table></div>
+</figure>
+</div>
+
+<div class="flow-prose" style="--prose-row: 11">
+<h3 id="sec-2-3-11" data-title="The Taylor Approximation for Multivariate Functions"><span class="sec-num" data-ui>2.3.11</span> The Taylor Approximation for Multivariate Functions</h3>
+
+<p>Just as we used the derivative to build a linear approximation for a single-variable function, we can use the gradient to build a linear approximation for a multivariate function. This is achieved through the multivariate Taylor series, which is a direct generalization of the univariate case.</p>
+
+<p>Representing a multivariate function as an infinite polynomial series is more complex, as it involves higher-order derivatives in the form of <em>tensors</em> (multi-dimensional arrays of numbers; see Chapter 3, &sect; Beyond Matrices: A Glimpse at Tensors). The first few terms, however, have a clean and intuitive structure built from the gradient and the Hessian matrix (the matrix of second partial derivatives; to be defined in future chapters of this class).</p>
+
+<div class="book-env book-definition" id="def-2-2" data-env-kind="Definition" data-env-num="2.2" data-env-title="Multivariate Taylor Series">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 2.2</span> (Multivariate Taylor Series).</strong> If a function \(f(\mathbf{x}): \mathbb{R}^p \to \mathbb{R}\) is infinitely differentiable at a point <span class="math-nowrap">\(\mathbf{x}_0\),</span> its Taylor series centered at \(\mathbf{x}_0\) can be written as:</p>
+  \[ \begin{aligned}
+f(\mathbf{x}) = f(\mathbf{x}_0) &amp;+ \langle \nabla f(\mathbf{x}_0), \mathbf{x}-\mathbf{x}_0 \rangle \\
+&amp;+ \frac{1}{2!}(\mathbf{x}-\mathbf{x}_0)^\top \nabla^2 f(\mathbf{x}_0) (\mathbf{x}-\mathbf{x}_0) + \dots
+\end{aligned} \]
+  <p>where \(\nabla f(\mathbf{x}_0) \in \mathbb{R}^p\) is the gradient at <span class="math-nowrap">\(\mathbf{x}_0\),</span> and \(\nabla^2 f(\mathbf{x}_0) \in \mathbb{R}^{p \times p}\) is the Hessian matrix evaluated at <span class="math-nowrap">\(\mathbf{x}_0\).</span> The "\(\dots\)" represents higher-order terms involving third and higher derivatives, which are more complex to write.</p>
+</div>
+
+<p>As in the univariate case, we can truncate this series to create powerful polynomial approximations of the function \(f(\mathbf{x})\) for vectors \(\mathbf{x}\) near the center point <span class="math-nowrap">\(\mathbf{x}_0\).</span></p>
+
+<h3 id="sec-2-3-12" data-title="The First-Order Multivariate Taylor Approximation"><span class="sec-num" data-ui>2.3.12</span> The First-Order Multivariate Taylor Approximation</h3>
+
+<p>By truncating the series after the gradient term, we obtain the multivariate first-order Taylor approximation. This is the cornerstone of all first-order optimization methods.</p>
+
+\[ f(\mathbf{x}) \approx f(\mathbf{x}_0) + \langle \nabla f(\mathbf{x}_0), \mathbf{x}-\mathbf{x}_0 \rangle. \]
+
+<p>This approximation represents the <em>tangent hyperplane</em> to the surface of the function at the point <span class="math-nowrap">\(\mathbf{x}_0\).</span> It provides a local linear model of our function. The expression is an affine function of \(\mathbf{x}\) because, for a fixed point <span class="math-nowrap">\(\mathbf{x}_0\),</span> the terms \(f(\mathbf{x}_0) \in \mathbb{R}\) and the gradient vector \(\nabla f(\mathbf{x}_0) \in \mathbb{R}^p\) are constants. If we let \(\mathbf{a} = \nabla f(\mathbf{x}_0)\) and <span class="math-nowrap">\(b = f(\mathbf{x}_0) - \langle \nabla f(\mathbf{x}_0), \mathbf{x}_0 \rangle \in \mathbb{R}\),</span> the approximation takes the form <span class="math-nowrap">\(f(\mathbf{x}) \approx \langle \mathbf{a}, \mathbf{x} \rangle + b\),</span> which defines a hyperplane.</p>
+
+<p>This geometric relationship is the multi-dimensional analogue of the tangent line. While in 2D we have a line touching a curve, in 3D we have a plane touching a surface at a single point, sharing the same “tilt” in all directions at that point.</p>
+
+<figure class="book-figure" id="fig-2-3" data-title="A multivariate function f(x) depicted as a surface (in blue).">
+  <img src="../../assets/figures/ch2/fig-2-3.svg" alt="Figure 2.3: A multivariate function f(x) depicted as a surface (in blue)." />
+  <figcaption>
+    <strong data-ui>Figure 2.3:</strong> A multivariate function \(f(\mathbf{x})\) depicted as a surface (in blue). At the point <span class="math-nowrap">\(\mathbf{x}_0\),</span> the first-order Taylor approximation forms a tangent hyperplane (in teal) that touches the surface at a single point and shares its local slope in all directions.
+  </figcaption>
+</figure>
+
+<h3 id="sec-2-3-13" data-title="Examples of First-Order Taylor Approximations"><span class="sec-num" data-ui>2.3.13</span> Examples of First-Order Taylor Approximations</h3>
+
+<div class="book-env book-example" id="ex-2-15" data-env-kind="Example" data-env-num="2.15" data-env-title="Easy: An Affine Function">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.15</span> (Easy: An Affine Function).</strong> Find the first-order Taylor approximation for \(f(\mathbf{x}) = \mathbf{a}^\top\mathbf{x} + b\) centered at an arbitrary point <span class="math-nowrap">\(\mathbf{x}_0\).</span></p>
+  <ul>
+  <li><em>Function Value:</em> <span class="math-nowrap">\(f(\mathbf{x}_0) = \mathbf{a}^\top\mathbf{x}_0 + b\).</span></li>
+  <li><em>Gradient:</em> We know that \(\nabla f(\mathbf{x}) = \mathbf{a}\) for all <span class="math-nowrap">\(\mathbf{x}\).</span> So, <span class="math-nowrap">\(\nabla f(\mathbf{x}_0) = \mathbf{a}\).</span></li>
+  <li><em>Approximation:</em>
+\[ f(\mathbf{x}) \approx f(\mathbf{x}_0) + \langle \nabla f(\mathbf{x}_0), \mathbf{x}-\mathbf{x}_0 \rangle = (\mathbf{a}^\top\mathbf{x}_0 + b) + \langle \mathbf{a}, \mathbf{x}-\mathbf{x}_0 \rangle. \]
+<p>Distributing the inner product gives:</p>
+\[ f(\mathbf{x}) \approx \mathbf{a}^\top\mathbf{x}_0 + b + \mathbf{a}^\top\mathbf{x} - \mathbf{a}^\top\mathbf{x}_0 = \mathbf{a}^\top\mathbf{x} + b. \]
+<p>As expected, the first-order approximation of an affine function is the function itself, so the approximation is exact.</p></li>
+</ul>
+</div>
+
+<div class="book-env book-example" id="ex-2-16" data-env-kind="Example" data-env-num="2.16" data-env-title="Easy: A Simple Quadratic">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.16</span> (Easy: A Simple Quadratic).</strong> Find the first-order Taylor approximation for \(f(\mathbf{x}) = \|\mathbf{x}\|_2^2\) centered at <span class="math-nowrap">\(\mathbf{x}_0 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}\).</span></p>
+  <ul>
+  <li><em>Function Value:</em> First, we evaluate the function at the center point <span class="math-nowrap">\(\mathbf{x}_0\).</span>
+\[ f(\mathbf{x}_0) = f(1, 2) = 1^2 + 2^2 = 5. \]</li>
+  <li><em>Gradient via Partial Derivatives:</em> Next, we compute the gradient by finding each partial derivative individually (of course we could use the rules before, but we do that again to practice). The function in component form is <span class="math-nowrap">\(f(x_1, x_2) = x_1^2 + x_2^2\).</span>
+<ul>
+  <li>To find the partial derivative with respect to <span class="math-nowrap">\(x_1\),</span> we treat \(x_2\) as a constant:
+\[ \frac{\partial f}{\partial x_1} = \frac{\partial}{\partial x_1}(x_1^2 + x_2^2) = 2x_1 + 0 = 2x_1. \]</li>
+  <li>To find the partial derivative with respect to <span class="math-nowrap">\(x_2\),</span> we treat \(x_1\) as a constant:
+\[ \frac{\partial f}{\partial x_2} = \frac{\partial}{\partial x_2}(x_1^2 + x_2^2) = 0 + 2x_2 = 2x_2. \]</li>
+</ul>
+<p>The gradient vector is therefore <span class="math-nowrap">\(\nabla f(\mathbf{x}) = \begin{bmatrix} 2x_1 \\ 2x_2 \end{bmatrix} = 2\mathbf{x}\).</span> Evaluating this at our specific point <span class="math-nowrap">\(\mathbf{x}_0\):</span></p>
+\[ \nabla f(\mathbf{x}_0) = \nabla f(1, 2) = \begin{bmatrix} 2(1) \\ 2(2) \end{bmatrix} = \begin{bmatrix} 2 \\ 4 \end{bmatrix}. \]</li>
+  <li><em>Approximation:</em> We now plug these values into the first-order Taylor approximation formula:
+\[ f(\mathbf{x}) \approx f(\mathbf{x}_0) + \langle \nabla f(\mathbf{x}_0), \mathbf{x}-\mathbf{x}_0 \rangle = 5 + \left\langle \begin{bmatrix} 2 \\ 4 \end{bmatrix}, \begin{bmatrix} x_1-1 \\ x_2-2 \end{bmatrix} \right\rangle. \]
+<p>Expanding this gives the equation of the tangent plane at the point <span class="math-nowrap">\((1, 2)\):</span></p>
+\[ \begin{aligned}
+f(\mathbf{x}) &amp;\approx 5 + 2(x_1-1) + 4(x_2-2) \\ &amp;= 5 + 2x_1 - 2 + 4x_2 - 8 = 2x_1 + 4x_2 - 5.
+\end{aligned} \]</li>
+</ul>
+  <p>The figure visualizes the function \(f(\mathbf{x}) = x_1^2 + x_2^2\) (a paraboloid) and its linear approximation, which is the plane tangent to the surface at the point where \(\mathbf{x}_0 = (1,2)\) and <span class="math-nowrap">\(f(\mathbf{x}_0)=5\).</span></p>
+  <figure class="book-figure" id="fig-2-4" data-title="The function f(x) = ‖x‖₂² (blue paraboloid) and its first-order Taylor approximation (teal plane) at the point x₀=(1,2).">
+  <img src="../../assets/figures/ch2/fig-2-4.svg" alt="Figure 2.4: The function f(x) = ‖x‖₂² (blue paraboloid) and its first-order Taylor approximation (teal plane) at the point x₀=(1,2)." />
+  <figcaption>
+    <strong data-ui>Figure 2.4:</strong> The function \(f(\mathbf{x}) = \|\mathbf{x}\|_2^2\) (blue paraboloid) and its first-order Taylor approximation (teal plane) at the point <span class="math-nowrap">\(\mathbf{x}_0=(1,2)\).</span> The plane is tangent to the surface at the point <span class="math-nowrap">\((1,2,5)\).</span>
+  </figcaption>
+</figure>
+</div>
+
+<div class="book-env book-example" id="ex-2-17" data-env-kind="Example" data-env-num="2.17" data-env-title="Medium: A Non-linear Function">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.17</span> (Medium: A Non-linear Function).</strong> Find the first-order Taylor approximation for \(f(x_1, x_2) = x_1 e^{x_2}\) centered at <span class="math-nowrap">\(\mathbf{x}_0 = \begin{bmatrix} 2 \\ 0 \end{bmatrix}\).</span></p>
+  <ul>
+  <li><em>Function Value:</em> <span class="math-nowrap">\(f(\mathbf{x}_0) = 2 \cdot e^0 = 2\).</span></li>
+  <li><em>Gradient:</em> We compute the partial derivatives.
+<ul>
+  <li><span class="math-nowrap">\(\frac{\partial f}{\partial x_1} = e^{x_2}\).</span> At <span class="math-nowrap">\(\mathbf{x}_0\),</span> this is <span class="math-nowrap">\(e^0 = 1\).</span></li>
+  <li><span class="math-nowrap">\(\frac{\partial f}{\partial x_2} = x_1 e^{x_2}\).</span> At <span class="math-nowrap">\(\mathbf{x}_0\),</span> this is <span class="math-nowrap">\(2e^0 = 2\).</span></li>
+</ul>
+<p>So, <span class="math-nowrap">\(\nabla f(\mathbf{x}_0) = \begin{bmatrix} 1 \\ 2 \end{bmatrix}\).</span></p></li>
+  <li><em>Approximation:</em>
+\[ f(\mathbf{x}) \approx f(\mathbf{x}_0) + \langle \nabla f(\mathbf{x}_0), \mathbf{x}-\mathbf{x}_0 \rangle = 2 + \left\langle \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} x_1-2 \\ x_2-0 \end{bmatrix} \right\rangle. \]
+<p>Expanding gives the tangent plane:</p>
+\[ f(\mathbf{x}) \approx 2 + 1(x_1-2) + 2(x_2) = x_1 + 2x_2. \]</li>
+</ul>
+</div>
+</div>
+
+<div class="flow-prose" style="--prose-row: 12">
+<h3 class="station-anchor" id="sec-2-3-14" data-title="From Local Approximation to an Algorithm"><span class="sec-num" data-ui>2.3.14</span> From Local Approximation to an Algorithm</h3>
+
+<p>The first-order Taylor approximation is the foundation for our primary optimization algorithm. If we are at a point \(\mathbf{x}_t\) and want to find a better point <span class="math-nowrap">\(\mathbf{x}_{t+1}\),</span> we can model the function locally and find the best direction to step.</p>
+
+<p>Let our step be a vector <span class="math-nowrap">\(\boldsymbol{\delta}\).</span> The new point is <span class="math-nowrap">\(\mathbf{x}_{t+1} = \mathbf{x}_t + \boldsymbol{\delta}\).</span> Using the Taylor approximation, the new function value is:</p>
+
+\[ f(\mathbf{x}_t + \boldsymbol{\delta}) \approx f(\mathbf{x}_t) + \langle \nabla f(\mathbf{x}_t), \boldsymbol{\delta} \rangle. \]
+
+<p>Our goal is to choose a step \(\boldsymbol{\delta}\) that makes the function value decrease as much as possible. Since \(f(\mathbf{x}_t)\) is a fixed constant, we need to choose \(\boldsymbol{\delta}\) to make the inner product \(\langle \nabla f(\mathbf{x}_t), \boldsymbol{\delta} \rangle\) as negative as possible.</p>
+
+<p>From the geometric definition of the inner product (Chapter 1), we know:</p>
+
+\[ \langle \nabla f(\mathbf{x}_t), \boldsymbol{\delta} \rangle = \|\nabla f(\mathbf{x}_t)\|_2 \|\boldsymbol{\delta}\|_2 \cos\theta, \]
+
+<p>where \(\theta\) is the angle between the gradient vector and our step vector. To make this inner product most negative, we need to make \(\cos\theta\) as negative as possible. The minimum value of \(\cos\theta\) is <span class="math-nowrap">\(-1\),</span> which occurs when <span class="math-nowrap">\(\theta = 180^\circ\).</span> This means the optimal direction for the step vector \(\boldsymbol{\delta}\) is exactly opposite to the direction of the gradient vector <span class="math-nowrap">\(\nabla f(\mathbf{x}_t)\).</span></p>
+
+<p>Therefore, the direction of steepest descent is given by the negative gradient:</p>
+
+\[ \text{Optimal Direction} \propto -\nabla f(\mathbf{x}_t). \]
+
+<p>We define our step vector \(\boldsymbol{\delta}\) to be a small step in this direction, scaled by a learning rate <span class="math-nowrap">\(\eta &gt; 0\):</span></p>
+
+\[ \boldsymbol{\delta} = -\eta \nabla f(\mathbf{x}_t). \]
+
+<p>This leads directly to the multivariate gradient descent update rule. If our current estimate is <span class="math-nowrap">\(\mathbf{x}_t\),</span> our next, improved estimate is:</p>
+
+\[ \mathbf{x}_{t+1} = \mathbf{x}_t + \boldsymbol{\delta} = \mathbf{x}_t - \eta \nabla f(\mathbf{x}_t). \]
+
+<p>This is the workhorse algorithm of modern AI. Each step is an attempt to achieve the maximum possible decrease in the objective, based on a local linear approximation of the function’s landscape.</p>
+
+<div class="book-env book-definition" id="def-2-3" data-env-kind="Definition" data-env-num="2.3" data-env-title="Gradient Descent">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 2.3</span> (Gradient Descent).</strong> Given a differentiable function \(f(\mathbf{x})\) and a starting point <span class="math-nowrap">\(\mathbf{x}_0\),</span> the gradient descent algorithm generates a sequence of vectors via the update rule:</p>
+  \[ \mathbf{x}_{t+1} = \mathbf{x}_t - \eta \nabla f(\mathbf{x}_t), \]
+  <p>for <span class="math-nowrap">\(t = 0, 1, 2, \dots\).</span> The scalar \(\eta &gt; 0\) is the learning rate.</p>
+</div>
+
+<p>The algorithm’s behavior is critically dependent on the choice of <span class="math-nowrap">\(\eta\).</span> If \(\eta\) is too small, the algorithm will be very slow to find a good solution. If \(\eta\) is too large, the updates will be too aggressive, causing the algorithm to “overshoot” the minimum and potentially diverge to random points and directions. A discussion about details on how we choose \(\eta\) will be provided later in the class.</p>
+</div>
+
+<aside id="station-gd-2d" class="wb-station" style="--wb-row: 12 / 13" data-station data-anchor="sec-2-3-14" data-station-label="Section 2.3.14" data-station-title="Gradient descent on 2D contours" data-ui aria-label="Workbench · Section 2.3.14: 2D gradient descent">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#sec-2-3-14">Section 2.3.14</a>
+    </div>
+    <div data-widget="gd-2d" data-preset-set="quadratic" aria-label="Interactive 2D quadratic gradient descent visualizer"></div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 13">
+<h2 id="sec-2-4" data-title="Solving Our Problems with Gradient Descent"><span class="sec-num" data-ui>2.4</span> Solving Our Problems with Gradient Descent</h2>
+
+<p>Let’s now apply this algorithm to the problems we formulated at the start of the chapter.</p>
+
+<h3 id="sec-2-4-1" data-title="Gradient Descent for Least-Squares"><span class="sec-num" data-ui>2.4.1</span> Gradient Descent for Least-Squares</h3>
+
+<p>Our objective was <span class="math-nowrap">\(f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n (y_i - \mathbf{a}_i^\top \mathbf{w})^2\).</span> We need its gradient with respect to <span class="math-nowrap">\(\mathbf{w}\).</span> This is already calculated in the discussion above, so we will provide directly the answer:</p>
+
+\[ \nabla f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n -2(y_i - \mathbf{a}_i^\top \mathbf{w})\mathbf{a}_i. \]
+
+<p>The gradient descent update rule for least-squares is therefore:</p>
+
+\[ \mathbf{w}_{t+1} = \mathbf{w}_t + \frac{2\eta}{n} \sum_{i=1}^n (y_i - \mathbf{a}_i^\top \mathbf{w}_t)\mathbf{a}_i. \]
+
+<p><strong>Complexity Analysis:</strong> Each gradient computation requires summing \(n\) vectors of size <span class="math-nowrap">\(p\),</span> where each term’s scalar multiple costs <span class="math-nowrap">\(O(p)\).</span> The total complexity of one gradient descent step is <span class="math-nowrap">\(O(np)\).</span> If we were to run gradient descent for \(T\) iterations, we would have to “pay” \(O(Tnp)\) total complexity.</p>
+</div>
+
+<section id="session-ls-gd" class="code-session" style="--cs-row: 14" data-code-session="ls-gd" data-ui aria-labelledby="cs-ls-gd-title">
+  <div class="cs-inner">
+    <div class="cs-header">
+      <div class="cs-header-top">
+        <span class="cs-eyebrow">Code session · Section 2.4.1</span>
+        <a class="cs-skip-link" href="#sec-2-4-2">Skip to Section 2.4.2</a>
+      </div>
+      <h3 id="cs-ls-gd-title" class="cs-title">Gradient descent on least squares: three step sizes</h3>
+      <p class="cs-intro">The same 40 gradient steps on a small least-squares problem (50 data points, 3 features), with three step sizes.</p>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-code-pane">
+        <div class="cs-pane-bar">
+          <details class="cb-setup">
+            <summary>show setup</summary>
+            <pre class="cb-setup-code" data-code-setup="ls-gd"><code>import numpy as np</code></pre>
+          </details>
+          <button type="button" class="cb-btn" data-copy-code="ls-gd" aria-label="Copy least-squares gradient descent code">Copy code</button>
+        </div>
+        <pre class="cb-pre cs-pre" data-code="ls-gd"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>rng = np.random.default_rng(1)</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>A = rng.normal(size=(50, 3))                    # 50 data points, 3 features</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>y = A @ np.array([2.0, -1.0, 0.5]) + 0.1 * rng.normal(size=50)</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>curves = {}</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>for eta in [0.02, 0.3, 1.2]:</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>    w = np.zeros(3)</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>    curves[eta] = [np.mean((A @ w - y) ** 2)]   # the loss at the start</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>    for t in range(40):</span>
+<span class="cb-code-line" data-line="9"><span class="cb-ln" data-ln>9</span>        w = w - eta * (2 / 50) * A.T @ (A @ w - y)   # the gradient step</span>
+<span class="cb-code-line" data-line="10"><span class="cb-ln" data-ln>10</span>        curves[eta].append(np.mean((A @ w - y) ** 2))</span>
+<span class="cb-code-line" data-line="11"><span class="cb-ln" data-ln>11</span>    print(f"eta = {eta:&lt;5} loss after 40 steps = {curves[eta][-1]:.4g}")</span></code></pre>
+      </div>
+
+      <div class="cs-output-box">
+        <span class="cs-pane-label">Recorded output</span>
+        <pre class="cs-stdout" data-code-output="ls-gd">eta = 0.02  loss after 40 steps = 0.385
+eta = 0.3   loss after 40 steps = 0.009004
+eta = 1.2   loss after 40 steps = 2.976e+05</pre>
+      </div>
+
+      <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="ls-gd" viewBox="0 0 520 276" role="img" aria-label="Log-scale chart of least-squares loss over 40 gradient descent steps for step sizes 0.02, 0.3, and 1.2">
+  <rect x="68.0" y="20.0" width="424.0" height="203.0" class="cs-plot-bg" />
+  <line x1="68.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <line x1="68.0" y1="200.4" x2="492.0" y2="200.4" class="cs-gridline" />
+  <text x="60.0" y="203.9" text-anchor="end" class="cs-tick">10⁻²</text>
+  <line x1="68.0" y1="177.9" x2="492.0" y2="177.9" class="cs-gridline" />
+  <line x1="68.0" y1="155.3" x2="492.0" y2="155.3" class="cs-gridline" />
+  <text x="60.0" y="158.8" text-anchor="end" class="cs-tick">1</text>
+  <line x1="68.0" y1="132.8" x2="492.0" y2="132.8" class="cs-gridline" />
+  <line x1="68.0" y1="110.2" x2="492.0" y2="110.2" class="cs-gridline" />
+  <text x="60.0" y="113.7" text-anchor="end" class="cs-tick">10²</text>
+  <line x1="68.0" y1="87.7" x2="492.0" y2="87.7" class="cs-gridline" />
+  <line x1="68.0" y1="65.1" x2="492.0" y2="65.1" class="cs-gridline" />
+  <text x="60.0" y="68.6" text-anchor="end" class="cs-tick">10⁴</text>
+  <line x1="68.0" y1="42.6" x2="492.0" y2="42.6" class="cs-gridline" />
+  <line x1="68.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="60.0" y="23.5" text-anchor="end" class="cs-tick">10⁶</text>
+  <line x1="68.0" y1="20.0" x2="68.0" y2="223.0" class="cs-gridline" />
+  <text x="68.0" y="241.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="174.0" y1="20.0" x2="174.0" y2="223.0" class="cs-gridline" />
+  <text x="174.0" y="241.0" text-anchor="middle" class="cs-tick">10</text>
+  <line x1="280.0" y1="20.0" x2="280.0" y2="223.0" class="cs-gridline" />
+  <text x="280.0" y="241.0" text-anchor="middle" class="cs-tick">20</text>
+  <line x1="386.0" y1="20.0" x2="386.0" y2="223.0" class="cs-gridline" />
+  <text x="386.0" y="241.0" text-anchor="middle" class="cs-tick">30</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">40</text>
+  <text x="18" y="121.5" text-anchor="middle" transform="rotate(-90 18 121.5)" class="cs-axis-title">loss (log scale)</text>
+  <text x="280.0" y="264" text-anchor="middle" class="cs-axis-title">step t</text>
+  <polyline points="68.0,142.0 78.6,142.6 89.2,143.2 99.8,143.8 110.4,144.3 121.0,144.9 131.6,145.5 142.2,146.1 152.8,146.7 163.4,147.2 174.0,147.8 184.6,148.4 195.2,149.0 205.8,149.6 216.4,150.1 227.0,150.7 237.6,151.3 248.2,151.8 258.8,152.4 269.4,153.0 280.0,153.5 290.6,154.1 301.2,154.7 311.8,155.2 322.4,155.8 333.0,156.4 343.6,156.9 354.2,157.5 364.8,158.1 375.4,158.6 386.0,159.2 396.6,159.7 407.2,160.3 417.8,160.8 428.4,161.4 439.0,161.9 449.6,162.5 460.2,163.0 470.8,163.6 481.4,164.1 492.0,164.7" class="cs-line-alt" fill="none" />
+  <circle cx="68.0" cy="142.0" r="3.4" class="cs-dot-alt" />
+  <circle cx="174.0" cy="147.8" r="3.4" class="cs-dot-alt" />
+  <circle cx="280.0" cy="153.5" r="3.4" class="cs-dot-alt" />
+  <circle cx="386.0" cy="159.2" r="3.4" class="cs-dot-alt" />
+  <circle cx="492.0" cy="164.7" r="3.4" class="cs-dot-alt" />
+  <text x="347.6" y="146.9" text-anchor="start" class="cs-series-label cs-series-alt">η = 0.02</text>
+  <polyline points="68.0,142.0 78.6,153.3 89.2,163.9 99.8,174.0 110.4,183.2 121.0,190.9 131.6,196.2 142.2,199.2 152.8,200.6 163.4,201.1 174.0,201.4 184.6,201.4 195.2,201.5 205.8,201.5 216.4,201.5 227.0,201.5 237.6,201.5 248.2,201.5 258.8,201.5 269.4,201.5 280.0,201.5 290.6,201.5 301.2,201.5 311.8,201.5 322.4,201.5 333.0,201.5 343.6,201.5 354.2,201.5 364.8,201.5 375.4,201.5 386.0,201.5 396.6,201.5 407.2,201.5 417.8,201.5 428.4,201.5 439.0,201.5 449.6,201.5 460.2,201.5 470.8,201.5 481.4,201.5 492.0,201.5" class="cs-line-numpy" fill="none" />
+  <circle cx="68.0" cy="142.0" r="3.4" class="cs-dot-numpy" />
+  <circle cx="174.0" cy="201.4" r="3.4" class="cs-dot-numpy" />
+  <circle cx="280.0" cy="201.5" r="3.4" class="cs-dot-numpy" />
+  <circle cx="386.0" cy="201.5" r="3.4" class="cs-dot-numpy" />
+  <circle cx="492.0" cy="201.5" r="3.4" class="cs-dot-numpy" />
+  <text x="284.0" y="191.5" text-anchor="start" class="cs-series-label cs-series-numpy">η = 0.3</text>
+  <polyline points="68.0,142.0 78.6,145.9 89.2,145.9 99.8,143.8 110.4,141.1 121.0,138.1 131.6,135.1 142.2,132.1 152.8,129.1 163.4,126.1 174.0,123.0 184.6,120.0 195.2,116.9 205.8,113.9 216.4,110.9 227.0,107.8 237.6,104.8 248.2,101.8 258.8,98.7 269.4,95.7 280.0,92.6 290.6,89.6 301.2,86.6 311.8,83.5 322.4,80.5 333.0,77.4 343.6,74.4 354.2,71.4 364.8,68.3 375.4,65.3 386.0,62.3 396.6,59.2 407.2,56.2 417.8,53.1 428.4,50.1 439.0,47.1 449.6,44.0 460.2,41.0 470.8,37.9 481.4,34.9 492.0,31.9" class="cs-line-loop" fill="none" />
+  <circle cx="68.0" cy="142.0" r="3.4" class="cs-dot-loop" />
+  <circle cx="174.0" cy="123.0" r="3.4" class="cs-dot-loop" />
+  <circle cx="280.0" cy="92.6" r="3.4" class="cs-dot-loop" />
+  <circle cx="386.0" cy="62.3" r="3.4" class="cs-dot-loop" />
+  <circle cx="492.0" cy="31.9" r="3.4" class="cs-dot-loop" />
+  <text x="293.2" y="80.6" text-anchor="end" class="cs-series-label cs-series-loop">η = 1.2</text>
+</svg>
+      </div>
+
+      <div class="cs-notes-pane">
+        <p class="cs-caption">Loss against step, on a log scale. With a step of 0.02 the loss falls slowly, from 3.9 at the start to 0.39 after 40 steps. With 0.3 it reaches the best possible loss for this data, about 0.009, within 40 steps. With 1.2 each step overshoots by more than the last, and the loss explodes to about 300,000. Steps above about 1.1 diverge on this problem; Chapter 6 shows where that limit comes from.</p>
+        <p class="cs-provenance">Recorded on an Apple M1 Max laptop, macOS 26.6.2, Python 3.13.7, NumPy 2.4.6, 2026-11-30.</p>
+      </div>
+    </div>
+
+    <div class="cs-footer">
+      <a class="cs-continue-link" href="#sec-2-4-2">Continue reading: 2.4.2 Gradient Descent for Finding the Data Centroid</a>
+    </div>
+  </div>
+</section>
+
+<div class="flow-prose flow-prose-after-session" style="--prose-row: 15">
+<h3 id="sec-2-4-2" data-title="Gradient Descent for Finding the Data Centroid"><span class="sec-num" data-ui>2.4.2</span> Gradient Descent for Finding the Data Centroid</h3>
+
+<p>Our objective was <span class="math-nowrap">\(f(\mathbf{c}) = \sum_{i=1}^n \|\mathbf{a}_i - \mathbf{c}\|_2^2\).</span> We know the total gradient is the sum:</p>
+
+\[ \nabla f(\mathbf{c}) = \sum_{i=1}^n -2(\mathbf{a}_i - \mathbf{c}). \]
+
+<p>The gradient descent update rule is:</p>
+
+\[ \mathbf{c}_{t+1} = \mathbf{c}_t + 2\eta \sum_{i=1}^n (\mathbf{a}_i - \mathbf{c}_t). \]
+
+<p>As noted before, setting the gradient to zero yields the exact solution <span class="math-nowrap">\(\mathbf{c}^\star = \frac{1}{n}\sum \mathbf{a}_i\).</span> Gradient descent will iteratively converge to this exact mean.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 16">
+<div class="book-env station-anchor book-example" id="ex-2-18" data-env-kind="Example" data-env-num="2.18" data-env-title="On-Paper Gradient Descent Step">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.18</span> (On-Paper Gradient Descent Step).</strong> Let’s find the center of three 2D points: <span class="math-nowrap">\(\mathbf{a}_1=\begin{bmatrix}1 \\ 1\end{bmatrix}, \mathbf{a}_2=\begin{bmatrix}2 \\ 3\end{bmatrix}, \mathbf{a}_3=\begin{bmatrix}3 \\ 2\end{bmatrix}\).</span> By the analysis above, the true center is <span class="math-nowrap">\(\mathbf{c}^\star = \frac{1}{3}(\mathbf{a}_1+\mathbf{a}_2+\mathbf{a}_3) = \frac{1}{3}\begin{bmatrix}6 \\ 6\end{bmatrix} = \begin{bmatrix}2 \\ 2\end{bmatrix}\).</span></p>
+  <p>Let’s perform one step of gradient descent. Start with \(\mathbf{c}_0 = \begin{bmatrix}0 \\ 0\end{bmatrix}\) and let <span class="math-nowrap">\(\eta = 0.1\).</span></p>
+  <ol>
+  <li><em>Calculate the Gradient at <span class="math-nowrap">\(\mathbf{c}_0\):</span></em>
+\[ \begin{aligned}
+\nabla f(\mathbf{c}_0) &amp;= -2(\mathbf{a}_1 - \mathbf{c}_0) -2(\mathbf{a}_2 - \mathbf{c}_0) -2(\mathbf{a}_3 - \mathbf{c}_0) \\
+    &amp;= -2\mathbf{a}_1 -2\mathbf{a}_2 -2\mathbf{a}_3 \\
+    &amp;= -2 \begin{bmatrix}1 \\ 1\end{bmatrix} -2 \begin{bmatrix}2 \\ 3\end{bmatrix} -2 \begin{bmatrix}3 \\ 2\end{bmatrix} \\ &amp;= \begin{bmatrix}-2 \\ -2\end{bmatrix} + \begin{bmatrix}-4 \\ -6\end{bmatrix} + \begin{bmatrix}-6 \\ -4\end{bmatrix} \\ &amp;= \begin{bmatrix}-12 \\ -12\end{bmatrix}.
+\end{aligned} \]</li>
+  <li><em>Perform the Update:</em>
+\[ \begin{aligned}
+\mathbf{c}_1 &amp;= \mathbf{c}_0 - \eta \nabla f(\mathbf{c}_0) \\
+    &amp;= \begin{bmatrix}0 \\ 0\end{bmatrix} - 0.1 \begin{bmatrix}-12 \\ -12\end{bmatrix} = \begin{bmatrix}1.2 \\ 1.2\end{bmatrix}.
+\end{aligned} \]</li>
+</ol>
+  <p>After just one step, our estimate has moved from the origin to <span class="math-nowrap">\((1.2, 1.2)\),</span> which is significantly closer to the true center at <span class="math-nowrap">\((2, 2)\).</span> Subsequent iterations would continue this process, refining the estimate until it converges.</p>
+</div>
+</div>
+
+<aside id="station-gd-centroid-step" class="wb-station" style="--wb-row: 16 / 17" data-station data-anchor="ex-2-18" data-station-label="Example 2.18" data-station-title="Python · one gradient step for the centroid" data-ui aria-label="Workbench · Example 2.18: centroid gradient step">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-2-18">Example 2.18</a>
+    </div>
+    <div data-codebox data-snippet-id="gd-centroid-step" aria-label="Centroid gradient descent step code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">Python · one gradient step for the centroid</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="gd-centroid-step"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="gd-centroid-step" aria-label="Copy centroid gradient step code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="gd-centroid-step"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>A = np.array([[1, 1], [2, 3], [3, 2]])</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>c = np.zeros(2)                  # c_0</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>eta = 0.1</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>grad = -2 * np.sum(A - c, axis=0)</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>c = c - eta * grad               # c_1</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>print(grad, c)</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="gd-centroid-step">[-12. -12.] [1.2 1.2]</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 17">
+<h2 id="sec-2-5" data-title="The Chain Rule and Automatic Differentiation"><span class="sec-num" data-ui>2.5</span> The Chain Rule and Automatic Differentiation</h2>
+
+<p>Every gradient in this chapter was computed by hand: write the function down, apply the rules of calculus, simplify. That works for a function that fits on a page. A neural network is a function of millions of parameters built from dozens of operations, and nobody differentiates it by hand. A program does, and the program is short: it applies the chain rule to the function one elementary operation at a time. This is called <em>automatic differentiation</em>, or <em>autodiff</em>. It is what runs when you type <code>loss.backward()</code> in PyTorch.</p>
+
+<h3 id="sec-2-5-1" data-title="A Function Is a Sequence of Elementary Steps"><span class="sec-num" data-ui>2.5.1</span> A Function Is a Sequence of Elementary Steps</h3>
+
+<p>Take</p>
+
+\[ \begin{aligned}
+y = (x_1 + x_2) \cdot x_1 \qquad \text{at } (x_1, x_2) = (3, 4).
+\end{aligned} \]
+
+<p>A computer does not evaluate this in one go. It evaluates it in two steps, each an elementary operation whose derivative we know:</p>
+
+\[ \begin{aligned}
+v = x_1 + x_2 = 7, \qquad y = v \cdot x_1 = 21.
+\end{aligned} \]
+
+<p>Figure <a class="book-ref" href="#fig-2-5">2.5</a> draws these steps as a <em>computation graph</em>. There is one rule for building it, and it is the order of evaluation you would follow on a calculator, innermost operation first.</p>
+
+<div class="book-env book-definition" id="def-2-4" data-env-kind="Definition" data-env-num="2.4" data-env-title="Computation graph">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 2.4</span> (Computation graph).</strong> Evaluate the expression one elementary operation at a time and:</p>
+  <ol>
+  <li>Make one box for every input, and one box for the result of every elementary operation. Write the value in it.</li>
+  <li>Draw an arrow into that box from each box whose value the operation used. An arrow from \(u\) to \(w\) means one thing only: <em>the value of \(u\) was used to compute \(w\)</em>.</li>
+  <li>Stop when the output has its box.</li>
+</ol>
+</div>
+
+<p>There is nothing else to decide. A box with several arrows going out is a quantity that is used several times; a box with several arrows coming in is an operation with several inputs. The graph is nothing but the record of the forward pass, and that is how the code builds it: every operation creates a box that remembers which boxes it was computed from. Reading the black entries of Figure <a class="book-ref" href="#fig-2-5">2.5</a> left to right is the <em>forward pass</em>. The picture already shows the one thing that will matter: \(x_1\) has two arrows going out, because it is used twice, once inside \(v\) and once as the multiplier of <span class="math-nowrap">\(v\).</span> Every function you can program, however large, is such a graph of additions, multiplications, exponentials and a handful of other elementary operations.</p>
+
+<h3 id="sec-2-5-2" data-title="Step 1: A Number on Every Arrow"><span class="sec-num" data-ui>2.5.2</span> Step 1: A Number on Every Arrow</h3>
+
+<p>One fact makes everything that follows mechanical: <em>a box only sees the numbers that arrive at it</em>. The multiplication box computes \(a \cdot b\) from whatever two numbers arrive, here \(a = v = 7\) and <span class="math-nowrap">\(b = x_1 = 3\).</span> It does not know, and does not need to know, where they came from.</p>
+
+<p>The <strong>edge number</strong> of an arrow into a box is the derivative of that box’s operation with respect to the number arriving along that arrow, evaluated at the stored values. One calculus rule per arrow, nothing else:</p>
+
+<div class="book-center"><div class="book-table-scroll"><table class="book-table">
+  <tr><th style="text-align:left">arrow</th><th style="text-align:left">the box computes</th><th style="text-align:left">derivative with respect to the arriving number</th><th style="text-align:center">edge number</th></tr>
+  <tr><td style="text-align:left">\(x_1 \to v\)</td><td style="text-align:left"><span class="math-nowrap">\(v = a + b\),</span>   <span class="math-nowrap">\(a = x_1\),</span> \(b = x_2\)</td><td style="text-align:left">\(\partial(a + b)/\partial a = 1\)</td><td style="text-align:center">\(1\)</td></tr>
+  <tr><td style="text-align:left">\(x_2 \to v\)</td><td style="text-align:left"><span class="math-nowrap">\(v = a + b\),</span>   <span class="math-nowrap">\(a = x_1\),</span> \(b = x_2\)</td><td style="text-align:left">\(\partial(a + b)/\partial b = 1\)</td><td style="text-align:center">\(1\)</td></tr>
+  <tr><td style="text-align:left">\(v \to y\)</td><td style="text-align:left"><span class="math-nowrap">\(y = a \cdot b\),</span>   <span class="math-nowrap">\(a = v\),</span> \(b = x_1\)</td><td style="text-align:left">\(\partial(a b)/\partial a = b = x_1\)</td><td style="text-align:center">\(3\)</td></tr>
+  <tr><td style="text-align:left">\(x_1 \to y\)</td><td style="text-align:left"><span class="math-nowrap">\(y = a \cdot b\),</span>   <span class="math-nowrap">\(a = v\),</span> \(b = x_1\)</td><td style="text-align:left">\(\partial(a b)/\partial b = a = v\)</td><td style="text-align:center">\(7\)</td></tr>
+</table></div></div>
+
+<figure class="book-figure" id="fig-2-5" data-title="The graph of y = (x₁ + x₂)· x₁ at (3, 4) after Step 1.">
+  <img src="../../assets/figures/ch2/fig-2-5.svg" alt="Figure 2.5: The graph of y = (x₁ + x₂)· x₁ at (3, 4) after Step 1." />
+  <figcaption>
+    <strong data-ui>Figure 2.5:</strong> The graph of \(y = (x_1 + x_2)\cdot x_1\) at \((3, 4)\) after Step 1. Black, in the boxes: the values of the forward pass. Blue, on the arrows: the edge numbers of the table above.
+  </figcaption>
+</figure>
+
+<p>The last row deserves a second look. The \(7\) answers a narrow question: if the number arriving along the arrow \(x_1 \to y\) changes by one unit <em>and the other input \(a = v\) stays put</em>, then \(y\) changes by <span class="math-nowrap">\(7\).</span> That \(x_1\) also changes \(v\) is not this arrow’s business. That effect travels along the other arrow, <span class="math-nowrap">\(x_1 \to v\),</span> and then along <span class="math-nowrap">\(v \to y\),</span> and Step 2 adds it in as a second path. Every arrow carries one local fact, and that is exactly how the code works: the multiplication’s backward rule is “send \(b\) to \(a\) and \(a\) to <span class="math-nowrap">\(b\)”,</span> with no idea what \(a\) and \(b\) are made of.</p>
+
+<h3 id="sec-2-5-3" data-title="Step 2: Multiply Along a Path, Add the Paths"><span class="sec-num" data-ui>2.5.3</span> Step 2: Multiply Along a Path, Add the Paths</h3>
+
+<p>The chain rule of &sect; Rules for Gradient Calculation, extended to several paths and read on the graph, says: the derivative of \(y\) with respect to an input is the sum, over all paths from that input to <span class="math-nowrap">\(y\),</span> of the product of the edge numbers along the path.</p>
+
+<ul>
+  <li>From \(x_2\) there is one path, <span class="math-nowrap">\(x_2 \to v \to y\):</span>
+\[ \begin{aligned}
+\frac{\partial y}{\partial x_2} = \underbrace{1}_{\text{edge } x_2 \to v} \cdot \underbrace{3}_{\text{edge } v \to y} = 3.
+\end{aligned} \]</li>
+  <li>From \(x_1\) there are two paths, the direct arrow \(x_1 \to y\) and the detour <span class="math-nowrap">\(x_1 \to v \to y\),</span> and they <em>add</em>:
+\[ \begin{aligned}
+\frac{\partial y}{\partial x_1} = \underbrace{7}_{\text{edge } x_1 \to y} + \underbrace{1}_{\text{edge } x_1 \to v} \cdot \underbrace{3}_{\text{edge } v \to y} = 7 + 3 = 10.
+\end{aligned} \]</li>
+</ul>
+
+<p>Check by hand: <span class="math-nowrap">\(y = x_1^2 + x_1 x_2\),</span> so \(\partial y / \partial x_1 = 2x_1 + x_2 = 10\) and <span class="math-nowrap">\(\partial y / \partial x_2 = x_1 = 3\).</span> Everything here is trivial except one thing: an input with two arrows leaving it gets two contributions, and they add. That addition is the only idea in this section beyond the single-variable chain rule.</p>
+
+<h3 id="sec-2-5-4" data-title="Step 3: Send Messages Back Along the Arrows"><span class="sec-num" data-ui>2.5.4</span> Step 3: Send Messages Back Along the Arrows</h3>
+
+<p>Adding up paths is fine for a graph with two paths. A deep network has more paths from an input to the output than a program could ever enumerate, so no program adds up paths. Instead, every box gets a <strong>box number</strong>,</p>
+
+\[ \begin{aligned}
+\frac{\partial y}{\partial(\text{box})},
+\end{aligned} \]
+
+<p>how much \(y\) changes per unit change of that box, with everything downstream adjusting. The box numbers of the input boxes are the partial derivatives we want. They are computed from the output backwards by two rules:</p>
+
+<ul>
+  <li><strong>Message.</strong> Every arrow sends, backwards from its head to its tail, the product (box number at its head) \(\times\) (its edge number).</li>
+  <li><strong>Box.</strong> A box’s number is the <strong>sum</strong> of the messages on the arrows leaving it. The output box starts with the number <span class="math-nowrap">\(1\).</span></li>
+</ul>
+
+<figure class="book-figure" id="fig-2-6" data-title="The same graph after Step 3.">
+  <img src="../../assets/figures/ch2/fig-2-6.svg" alt="Figure 2.6: The same graph after Step 3." />
+  <figcaption>
+    <strong data-ui>Figure 2.6:</strong> The same graph after Step 3. Red, below each arrow: its message, the box number at the arrow’s head times the edge number. Red, in each box: the box number, the sum of the messages on the arrows leaving the box. The box \(x_1\) receives two messages, \(7\) and <span class="math-nowrap">\(3\),</span> and adds them.
+  </figcaption>
+</figure>
+
+<p>Walked through on Figure <a class="book-ref" href="#fig-2-6">2.6</a>:</p>
+
+<ol>
+  <li>Box \(y\) gets <span class="math-nowrap">\(1\).</span></li>
+  <li>The two arrows into \(y\) send messages back: \(v \to y\) sends \(1 \times 3 = 3\) to <span class="math-nowrap">\(v\),</span> and \(x_1 \to y\) sends \(1 \times 7 = 7\) to <span class="math-nowrap">\(x_1\).</span></li>
+  <li>Box \(v\) has one arrow leaving it, so its number is <span class="math-nowrap">\(3\).</span> Its two incoming arrows now send: \(x_1 \to v\) sends \(3 \times 1 = 3\) to <span class="math-nowrap">\(x_1\),</span> and \(x_2 \to v\) sends \(3 \times 1 = 3\) to <span class="math-nowrap">\(x_2\).</span></li>
+  <li>Box \(x_2\) receives one message, so its number is <span class="math-nowrap">\(3\).</span> Box \(x_1\) receives two and adds them: <span class="math-nowrap">\(7 + 3 = 10\).</span></li>
+</ol>
+
+<p>The same \(10\) and \(3\) as in Step 2, but each arrow carried exactly one message. The work is the size of the graph, not the number of paths. Written as a formula, the two rules say that if the arrows leaving a box \(v\) go to the boxes <span class="math-nowrap">\(c_1, \dots, c_k\),</span> then</p>
+
+\[ \begin{aligned}
+\frac{\partial y}{\partial v} = \sum_{j=1}^{k} \frac{\partial y}{\partial c_j} \cdot \frac{\partial c_j}{\partial v},
+\end{aligned} \]
+
+<p>which is the chain rule taken one step at a time.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 18">
+<div class="book-env station-anchor book-example" id="ex-2-19" data-env-kind="Example" data-env-num="2.19" data-env-title="A worked exercise: the diamond">
+  <p><strong class="ex-label env-label"><span data-ui>Example 2.19</span> (A worked exercise: the diamond).</strong> Take \(y = (x_1 x_2 + 1)\cdot(x_1 - x_2)\) at <span class="math-nowrap">\((x_1, x_2) = (3, 2)\),</span> so that both inputs have two arrows leaving them. Forward pass: <span class="math-nowrap">\(v_1 = x_1 x_2 = 6\),</span> <span class="math-nowrap">\(v_3 = x_1 - x_2 = 1\),</span> <span class="math-nowrap">\(v_2 = v_1 + 1 = 7\),</span> \(y = v_2 v_3 = 7\) (Figure <a class="book-ref" href="#fig-2-7">2.7</a>).</p>
+  <p><em>Step 1, edge numbers.</em> The box \(v_1 = a \cdot b\) with <span class="math-nowrap">\(a = x_1\),</span> \(b = x_2\) gives \(b = 2\) on \(x_1 \to v_1\) and \(a = 3\) on <span class="math-nowrap">\(x_2 \to v_1\).</span> The box \(v_3 = a - b\) gives \(1\) on \(x_1 \to v_3\) and \(-1\) on <span class="math-nowrap">\(x_2 \to v_3\).</span> The box \(v_2 = a + 1\) gives \(1\) on <span class="math-nowrap">\(v_1 \to v_2\).</span> The box \(y = a \cdot b\) with <span class="math-nowrap">\(a = v_2\),</span> \(b = v_3\) gives \(b = v_3 = 1\) on \(v_2 \to y\) and \(a = v_2 = 7\) on <span class="math-nowrap">\(v_3 \to y\).</span></p>
+  <p><em>Step 3, messages and box numbers.</em> Box \(y\) gets <span class="math-nowrap">\(1\).</span> From <span class="math-nowrap">\(y\):</span> \(v_2 \to y\) sends <span class="math-nowrap">\(1 \times 1 = 1\),</span> so box <span class="math-nowrap">\(v_2 = 1\);</span> \(v_3 \to y\) sends <span class="math-nowrap">\(1 \times 7 = 7\),</span> so box <span class="math-nowrap">\(v_3 = 7\).</span> From <span class="math-nowrap">\(v_2\):</span> \(v_1 \to v_2\) sends <span class="math-nowrap">\(1 \times 1 = 1\),</span> so box <span class="math-nowrap">\(v_1 = 1\).</span> From <span class="math-nowrap">\(v_1\):</span> \(x_1 \to v_1\) sends \(1 \times 2 = 2\) and \(x_2 \to v_1\) sends <span class="math-nowrap">\(1 \times 3 = 3\).</span> From <span class="math-nowrap">\(v_3\):</span> \(x_1 \to v_3\) sends \(7 \times 1 = 7\) and \(x_2 \to v_3\) sends <span class="math-nowrap">\(7 \times (-1) = -7\).</span> Each input adds its two messages: box \(x_1 = 2 + 7 = 9\) and box <span class="math-nowrap">\(x_2 = 3 - 7 = -4\).</span></p>
+  <p><em>Check by hand.</em> <span class="math-nowrap">\(y = x_1^2 x_2 - x_1 x_2^2 + x_1 - x_2\),</span> so \(\partial y/\partial x_1 = 2 x_1 x_2 - x_2^2 + 1 = 9\) and <span class="math-nowrap">\(\partial y/\partial x_2 = x_1^2 - 2 x_1 x_2 - 1 = -4\).</span></p>
+</div>
+</div>
+
+<aside id="station-autodiff-diamond" class="wb-station" style="--wb-row: 18 / 20" data-station data-anchor="ex-2-19" data-station-label="Example 2.19" data-station-title="Sending messages back along the arrows" data-ui aria-label="Workbench · Example 2.19: autodiff diamond">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-2-19">Example 2.19</a>
+    </div>
+    <div data-widget="autodiff-diamond" aria-label="Interactive computation graph stepper for Example 2.19"></div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 19">
+<figure class="book-figure" id="fig-2-7" data-title="The diamond y = (x₁ x₂ + 1)(x₁ - x₂) at (3, 2) with all four kinds of numbers: values in black, edge numbers in blue above the arrows, messages in...">
+  <img src="../../assets/figures/ch2/fig-2-7.svg" alt="Figure 2.7: The diamond y = (x₁ x₂ + 1)(x₁ - x₂) at (3, 2) with all four kinds of numbers: values in black, edge numbers in blue above the arrows, messages in..." />
+  <figcaption>
+    <strong data-ui>Figure 2.7:</strong> The diamond \(y = (x_1 x_2 + 1)(x_1 - x_2)\) at \((3, 2)\) with all four kinds of numbers: values in black, edge numbers in blue above the arrows, messages in red below the arrows, box numbers in red in the boxes. Both inputs receive two messages.
+  </figcaption>
+</figure>
+
+<p>Three details turn the two rules into an algorithm.</p>
+
+<ol>
+  <li><em>Order.</em> A box can send its messages only once its own number is complete, that is, once every arrow leaving it has delivered. Visiting the boxes in the reverse of the order in which the forward pass created them guarantees this. Such an order, in which every quantity comes after the quantities it was computed from, is called a <em>topological order</em>.</li>
+  <li><em>Storage.</em> Each box keeps its value from the forward pass, because the edge numbers need it, plus its box number, which the code calls <code>grad</code>. Each message is <em>added</em> into the <code>grad</code> of the box it arrives at. Adding, not overwriting, is the branch sum. Overwriting is the most common bug in every implementation of this idea.</li>
+  <li><em>Cost.</em> Every arrow carries one message, so the backward pass costs a small constant multiple of one evaluation of <span class="math-nowrap">\(y\),</span> whatever the number of inputs. A loss over \(10^9\) parameters gets all \(10^9\) partial derivatives from one forward pass and one backward pass. This is the reason training a neural network is computationally possible at all.</li>
+</ol>
+
+<p>The technical name of the procedure is <em>reverse-mode automatic differentiation</em>. Everything in it is the chain rule plus bookkeeping.</p>
+</div>
+
+<div class="flow-prose flow-prose-last" style="--prose-row: 20">
+<h3 id="sec-2-5-5" data-title="Autodiff on Least Squares"><span class="sec-num" data-ui>2.5.5</span> Autodiff on Least Squares</h3>
+
+<p>Our three problems are built from a few elementary operations, so the engine handles them; it is worth seeing where the branching is. For least squares, one house contributes <span class="math-nowrap">\(\ell_i = (y_i - \mathbf{a}_i^\top \mathbf{w})^2\),</span> a chain of three steps: inner product, subtraction, square. Nothing branches inside the chain. The branching is across houses: the same \(\mathbf{w}\) feeds all \(n\) chains (Figure <a class="book-ref" href="#fig-2-8">2.8</a>). Sending messages back along one chain from \(f = \frac{1}{n}\sum_i \ell_i\) gives box <span class="math-nowrap">\(\ell_i = \frac{1}{n}\),</span> then box \(r_i = \frac{2 r_i}{n}\) with <span class="math-nowrap">\(r_i = y_i - \mathbf{a}_i^\top \mathbf{w}\),</span> then box \(u_i = -\frac{2 r_i}{n}\) for the inner product <span class="math-nowrap">\(u_i = \mathbf{a}_i^\top \mathbf{w}\).</span> The arrow \(\mathbf{w} \to u_i\) has the vector edge number <span class="math-nowrap">\(\mathbf{a}_i\),</span> the cookbook entry <span class="math-nowrap">\(\nabla_{\mathbf{w}} (\mathbf{a}_i^\top \mathbf{w}) = \mathbf{a}_i\),</span> so its message is <span class="math-nowrap">\(-\frac{2 r_i}{n}\,\mathbf{a}_i\),</span> and since \(n\) arrows leave <span class="math-nowrap">\(\mathbf{w}\),</span> its box collects \(n\) messages:</p>
+
+\[ \begin{aligned}
+\nabla f(\mathbf{w}) = \sum_{i=1}^n \frac{\partial f}{\partial u_i}\,\mathbf{a}_i = -\frac{2}{n}\sum_{i=1}^n (y_i - \mathbf{a}_i^\top \mathbf{w})\,\mathbf{a}_i,
+\end{aligned} \]
+
+<p>the formula of &sect; Gradients of Our Motivating Examples. The \(\sum_i\) we wrote there by hand is the sum of messages at <span class="math-nowrap">\(\mathbf{w}\).</span> The centroid and the hinge loss are the same story with a different three-step chain; run the engine on the three points of the on-paper gradient descent step in &sect; Gradient Descent for Finding the Data Centroid and it returns <span class="math-nowrap">\((-12, -12)\),</span> the gradient computed there by hand.</p>
+
+<figure class="book-figure" id="fig-2-8" data-title="Least squares as a graph.">
+  <img src="../../assets/figures/ch2/fig-2-8.svg" alt="Figure 2.8: Least squares as a graph." />
+  <figcaption>
+    <strong data-ui>Figure 2.8:</strong> Least squares as a graph. Each house has its own three-step chain, and the chains meet only at the two ends: the parameter \(\mathbf{w}\) on the left, which every chain uses, and the average \(f\) on the right. Blue: edge numbers, each a cookbook entry. Red: box numbers, filled in by the backward pass from right to left; the \(n\) arrows out of \(\mathbf{w}\) carry the \(n\) terms of the hand-derived gradient.
+  </figcaption>
+</figure>
+
+<h3 id="sec-2-5-6" data-title="Why an Engine and Not Pen and Paper"><span class="sec-num" data-ui>2.5.6</span> Why an Engine and Not Pen and Paper</h3>
+
+<p>For the three problems of this chapter, pen and paper was fine. Each objective is a short chain per data point, and &sect; Gradients of Our Motivating Examples derived all three gradients in a page. So a fair question is: who cares? Three answers.</p>
+
+<ol>
+  <li><em>Every change to the objective restarts the derivation on paper, and changes one box on the graph.</em> Add a penalty \(\lambda \|\mathbf{w}\|_2^2\) to least squares: on paper, a new derivation; on the graph, one more arrow leaving <span class="math-nowrap">\(\mathbf{w}\),</span> carrying the message <span class="math-nowrap">\(2\lambda\mathbf{w}\),</span> which the engine adds to the rest. Swap the square for the hinge: the same chain with one box replaced, and the engine already knows that box’s rule. The engine knows nothing about least squares or hinge losses. It knows a dozen elementary operations and their backward rules, written once and tested once.</li>
+  <li><em>Composition creates branching, and branching is where pen and paper breaks.</em> A model with one hidden layer feeds every input into every hidden unit and every hidden unit into every output. Its graph is a mesh, not a chain, and the number of paths from a parameter to the loss grows exponentially with the depth. The by-hand chain rule is a sum over those paths. The backward pass sends one message per arrow.</li>
+  <li><em>The by-hand derivation is where the bugs live.</em> Numerical gradient checkers exist because hand-derived gradients are wrong often enough to need a test. A backward rule written once per elementary operation is checked once and is correct forever, and every gradient the engine produces is exact.</li>
+</ol>
+
+<p>From this point on, deriving a gradient by hand is a check, not a prerequisite. You write the forward pass and ask for the gradient.</p>
+
+<h3 id="sec-2-5-7" data-title="Connection to Gradient Descent"><span class="sec-num" data-ui>2.5.7</span> Connection to Gradient Descent</h3>
+
+<p>Gradient descent, <span class="math-nowrap">\(\mathbf{x}_{t+1} = \mathbf{x}_t - \eta \nabla f(\mathbf{x}_t)\),</span> needs one gradient per step, and until now we supplied it by hand. With autodiff, any function we can program is differentiable: build the forward pass, run the backward pass, read the box numbers of the inputs. Every optimizer in the rest of this book, gradient descent here, Newton’s method and its adaptive variants in Chapter 6, is a recipe applied on top of the gradient the engine provides. The engine itself is about a hundred lines of Python.</p>
+
+<h2 id="sec-2-exercises" class="sec-unnumbered" data-title="Exercises">Exercises</h2>
+
+<p>Below is a set of exercises related to the content of Chapter 2. The exercises assume knowledge from Chapter 1 (vectors, norms, inner products) and basic Python programming.</p>
+
+<p><strong>EASY EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E1.</strong></span><div class="book-item-body"><strong>Conceptual Understanding.</strong> In your own words, define the three core components required to frame a problem as an optimization task, as described in this chapter.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E2.</strong></span><div class="book-item-body"><strong>Univariate Derivative.</strong> Compute the derivative \(f'(x)\) for the function <span class="math-nowrap">\(f(x) = 4x^5 - \frac{1}{2}x^2 + 10\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E3.</strong></span><div class="book-item-body"><strong>Simple Partial Derivatives.</strong> For the function <span class="math-nowrap">\(f(x_1, x_2) = 3x_1^2 + 5x_1x_2 - x_2^4\),</span> compute the partial derivatives \(\frac{\partial f}{\partial x_1}\) and <span class="math-nowrap">\(\frac{\partial f}{\partial x_2}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E4.</strong></span><div class="book-item-body"><strong>Gradient Descent by Hand.</strong> Perform two steps of gradient descent for the function \(f(x) = x^2\) starting at \(x_0=4\) with a learning rate of <span class="math-nowrap">\(\eta=0.2\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E5.</strong></span><div class="book-item-body"><strong>Direction of Descent.</strong> If the gradient of a function \(f(\mathbf{x})\) at a point \(\mathbf{x}_t\) is <span class="math-nowrap">\(\nabla f(\mathbf{x}_t) = \begin{bmatrix} -2 \\ 3 \end{bmatrix}\),</span> what is the vector direction of steepest descent?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E6.</strong></span><div class="book-item-body"><strong>First-Order Taylor Approximation (1D).</strong> Write down the first-order Taylor approximation for the function \(f(x) = \sin(x)\) centered at the point <span class="math-nowrap">\(x_0 = 0\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E7.</strong></span><div class="book-item-body"><strong>Cost Function Vocabulary.</strong> In the least-squares objective <span class="math-nowrap">\(f(\mathbf{w}) = \frac{1}{n}\sum_{i=1}^n (y_i - \mathbf{a}_i^\top\mathbf{w})^2\),</span> what is the mathematical term for the quantity <span class="math-nowrap">\(r_i = y_i - \mathbf{a}_i^\top\mathbf{w}\)?</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E8.</strong></span><div class="book-item-body"><strong>Gradient of an Affine Function.</strong> Using the “Cookbook” rules, what is the gradient of the function \(f(\mathbf{x}) = 5 + \mathbf{c}^\top\mathbf{x}\) for a constant vector <span class="math-nowrap">\(\mathbf{c}\)?</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E9.</strong></span><div class="book-item-body"><strong>Closed-Form vs. Iterative.</strong> Briefly explain the difference between a closed-form solution and an iterative solution to an optimization problem. Give one example of each from the chapter.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E10.</strong></span><div class="book-item-body"><strong>Python: Single Prediction.</strong> Write a Python function <code>predict(a, w)</code> that takes a feature vector <code>a</code> (as a NumPy array) and a weight vector <code>w</code> (as a NumPy array) and computes the linear model prediction <span class="math-nowrap">\(\hat{y} = \mathbf{a}^\top\mathbf{w}\).</span></div></li>
+</ol>
+
+<p><strong>MEDIUM EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M1.</strong></span><div class="book-item-body"><strong>Gradient Calculation.</strong> Compute the gradient of the function \(f(x_1, x_2) = \log(x_1^2 + x_2^2 + 1)\) with respect to <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M2.</strong></span><div class="book-item-body"><strong>First-Order Taylor Approximation (2D).</strong> Find the first-order Taylor approximation for the function \(f(x_1, x_2) = x_1^2 x_2\) around the point <span class="math-nowrap">\(\mathbf{x}_0 = \begin{bmatrix} 2 \\ 3 \end{bmatrix}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M3.</strong></span><div class="book-item-body"><strong>Role of the Learning Rate.</strong> The update rule for finding the minimum of \(f(x) = 5x^2\) is <span class="math-nowrap">\(x_{t+1} = x_t - \eta(10x_t) = (1-10\eta)x_t\).</span>
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">For what range of \(\eta &gt; 0\) is the algorithm guaranteed to converge to the minimum at <span class="math-nowrap">\(x=0\)?</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Describe what happens to the sequence \(x_t\) if you choose <span class="math-nowrap">\(\eta=0.25\).</span></div></li>
+</ol></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M4.</strong></span><div class="book-item-body"><strong>FLOPs Calculation.</strong> For the data centroid objective <span class="math-nowrap">\(f(\mathbf{c}) = \sum_{i=1}^n \|\mathbf{a}_i - \mathbf{c}\|_2^2\),</span> what is the exact number of FLOPs required to compute the gradient, <span class="math-nowrap">\(\nabla f(\mathbf{c}) = \sum_{i=1}^n -2(\mathbf{a}_i - \mathbf{c})\)?</span> Express your answer in terms of \(n\) and <span class="math-nowrap">\(p\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M5.</strong></span><div class="book-item-body"><strong>Gradient Descent Step for Least-Squares.</strong> You have a single data point \((p=2)\) with features \(\mathbf{a}_1 = \begin{bmatrix} 3 \\ 1 \end{bmatrix}\) and true value <span class="math-nowrap">\(y_1=5\).</span> Your current model weights are <span class="math-nowrap">\(\mathbf{w}_0 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\).</span> Using a learning rate <span class="math-nowrap">\(\eta=0.1\),</span> compute the next weight vector, <span class="math-nowrap">\(\mathbf{w}_1\),</span> using the gradient descent update for the least-squares objective (with <span class="math-nowrap">\(n=1\)).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M6.</strong></span><div class="book-item-body"><strong>Geometric Interpretation of Gradient.</strong> Consider the function <span class="math-nowrap">\(f(x_1, x_2) = x_1^2 + x_2^2\).</span> The level sets of this function are circles centered at the origin. Compute the gradient at the point <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\).</span> Show that this gradient vector is orthogonal to the tangent line of the level set at that point.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M7.</strong></span><div class="book-item-body"><strong>Finding Stationary Points.</strong> Find all points \((x_1, x_2)\) where the gradient of the function \(f(x_1, x_2) = x_1^2 - 4x_1 + x_2^2 + 2x_2\) is the zero vector.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M8.</strong></span><div class="book-item-body"><strong>Python: Centroid GD Path.</strong> Given the data points <span class="math-nowrap">\(\mathbf{a}_1=\begin{bmatrix}1 \\ 5\end{bmatrix}, \mathbf{a}_2=\begin{bmatrix}2 \\ 1\end{bmatrix}, \mathbf{a}_3=\begin{bmatrix}6 \\ 3\end{bmatrix}\),</span> write a Python script that:
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">Calculates the true centroid <span class="math-nowrap">\(\mathbf{c}^*\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Runs 10 iterations of gradient descent for the centroid problem, starting from \(\mathbf{c}_0=\begin{bmatrix}0\\0\end{bmatrix}\) with <span class="math-nowrap">\(\eta=0.1\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">c)</span><div class="book-item-body">Prints the final estimate \(\mathbf{c}_{10}\) and the true centroid <span class="math-nowrap">\(\mathbf{c}^*\).</span></div></li>
+</ol></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M9.</strong></span><div class="book-item-body"><strong>Deriving a Gradient from Rules.</strong> Using the rules from the “Cookbook” table, derive the gradient of the function <span class="math-nowrap">\(f(\mathbf{w}) = \frac{1}{2}\|\mathbf{w}\|_2^2 - \mathbf{b}^\top\mathbf{w}\),</span> where \(\mathbf{b}\) is a constant vector.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M10.</strong></span><div class="book-item-body"><strong>Big-O Complexity.</strong> You are running gradient descent for the least-squares problem for \(T=1000\) iterations. You have \(n=5000\) data points and \(p=200\) features. In Big-O notation, what is the overall computational complexity of the entire training process?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M11.</strong></span><div class="book-item-body"><strong>The Diamond at a New Point.</strong> Section 2.5 works the diamond \(y = (x_1 x_2 + 1)\cdot(x_1 - x_2)\) at <span class="math-nowrap">\((3, 2)\).</span> Redo it at <span class="math-nowrap">\((x_1, x_2) = (1, 3)\):</span> (a) forward pass and graph; (b) the edge number on every arrow, stating for each the operation and the arriving number it differentiates with respect to; (c) the messages and box numbers, from \(y\) back to \(x_1\) and <span class="math-nowrap">\(x_2\);</span> (d) check against \(\partial y/\partial x_1 = 2 x_1 x_2 - x_2^2 + 1\) and <span class="math-nowrap">\(\partial y/\partial x_2 = x_1^2 - 2 x_1 x_2 - 1\).</span></div></li>
+</ol>
+
+<p><strong>HARD EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H1.</strong></span><div class="book-item-body"><strong>Gradient of Softmax Loss.</strong> In multi-class classification, a common function is the cross-entropy loss with a softmax model. For a single data point <span class="math-nowrap">\((\mathbf{a}, \mathbf{y})\),</span> where \(\mathbf{y}\) is a one-hot vector (e.g., <span class="math-nowrap">\(\begin{bmatrix}0 &amp; 1 &amp; 0\end{bmatrix}^\top\)),</span> the model’s prediction is a vector \(\hat{\mathbf{y}}\) where each component is <span class="math-nowrap">\(\hat{y}_k = \frac{e^{\mathbf{w}_k^\top\mathbf{a}}}{\sum_j e^{\mathbf{w}_j^\top\mathbf{a}}}\).</span> The objective is <span class="math-nowrap">\(f(\mathbf{W}) = -\sum_k y_k \log(\hat{y}_k)\).</span> Show that the gradient with respect to one of the weight vectors, <span class="math-nowrap">\(\mathbf{w}_j\),</span> is given by <span class="math-nowrap">\((\hat{y}_j - y_j)\mathbf{a}\).</span> (This is a challenging chain rule application).</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H2.</strong></span><div class="book-item-body"><strong>Convergence Analysis of GD for Centroid.</strong> The update rule for the centroid problem is <span class="math-nowrap">\(\mathbf{c}_{t+1} = \mathbf{c}_t + 2\eta \sum_{i=1}^n (\mathbf{a}_i - \mathbf{c}_t)\).</span> Let \(\mathbf{c}^* = \frac{1}{n}\sum_i \mathbf{a}_i\) be the true solution. Show that the error vector \(\boldsymbol{\delta}_t = \mathbf{c}_t - \mathbf{c}^*\) follows the recursion <span class="math-nowrap">\(\boldsymbol{\delta}_{t+1} = (1 - 2\eta n)\boldsymbol{\delta}_t\).</span> For what range of \(\eta\) does this algorithm converge?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H3.</strong></span><div class="book-item-body"><strong>Python: Full Least-Squares Solver.</strong> Write a Python function <code>solve_ls_gd(A, y, eta, num_iterations)</code> that implements gradient descent for the full least-squares problem.
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">The inputs are <code>A</code> (a list of NumPy feature vectors), <code>y</code> (a list of outcomes), <code>eta</code>, and <code>num_iterations</code>.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Initialize the weight vector <code>w</code> to zeros.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">c)</span><div class="book-item-body">In a loop, compute the full gradient over all data points and update <code>w</code>.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">d)</span><div class="book-item-body">Return the final weight vector.</div></li>
+</ol>
+<p>Test your function on a small, randomly generated dataset.</p></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H4.</strong></span><div class="book-item-body"><strong>Derivation of Optimal Learning Rate.</strong> For the quadratic function \(f(x)=ax^2+bx+c\) (with <span class="math-nowrap">\(a&gt;0\)),</span> the gradient descent update is <span class="math-nowrap">\(x_{t+1} = x_t - \eta(2ax_t+b)\).</span> By analyzing the error recursion <span class="math-nowrap">\(x_{t+1}-x^\star = (1-2a\eta)(x_t-x^\star)\),</span> show that the absolute value of the contraction factor \(|1-2a\eta|\) is minimized when <span class="math-nowrap">\(\eta = 1/(2a)\).</span> What is the significance of this value in relation to the function’s second derivative?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H5.</strong></span><div class="book-item-body"><strong>Alternative Cost Function.</strong> Instead of minimizing the sum of squared distances for the centroid problem, suppose we want to minimize the sum of distances: <span class="math-nowrap">\(f(\mathbf{c}) = \sum_{i=1}^n \|\mathbf{a}_i - \mathbf{c}\|_2\).</span> This point is called the geometric median.
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">Derive the gradient <span class="math-nowrap">\(\nabla f(\mathbf{c})\).</span> (Hint: Use the chain rule and the gradient of the <span class="math-nowrap">\(\ell_2\)-norm).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Set the gradient to zero. Can you find a simple closed-form solution for \(\mathbf{c}^*\) like you could for the squared-distance case? Explain why or why not.</div></li>
+</ol></div></li>
+</ol>
+
+<nav class="book-chap-nav" aria-label="Chapter navigation" data-ui>
+  <a class="chap-nav-card chap-nav-prev" href="chapter-1.html">
+    <span class="chap-nav-dir">Previous chapter</span>
+    <span class="chap-nav-title">Chapter 1: Vectors, Norms, and the Cost of Doing AI</span>
+  </a>
+  <a class="chap-nav-card chap-nav-next" href="chapter-3.html">
+    <span class="chap-nav-dir">Next chapter</span>
+    <span class="chap-nav-title">Chapter 3: Matrices: operations, norms, and geometry</span>
+  </a>
+</nav>
+</div>
+      </article>
+    </main>
+  </div>
+
+  <script type="module" src="../../assets/app.mjs"></script>
+</body>
+</html>

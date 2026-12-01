@@ -1,0 +1,31 @@
+{
+  "_about": "Chapter 2 code of Computational Optimization for AI, as the pages show it (code and setup). The book's tests run every snippet.",
+  "logistic-grad-check": {
+    "title": "Python · checking the gradient of Example 2.13",
+    "anchor": "ex-2-13",
+    "setup": "import numpy as np\na = np.array([1.0, 2.0])\ny = -1.0\nw = np.array([0.5, -0.3])",
+    "code": "f = lambda w: np.log(1 + np.exp(-y * (a @ w)))\nsigma = lambda u: 1 / (1 + np.exp(-u))\ngrad = sigma(-y * (a @ w)) * (-y * a)\nh = 1e-6\nfd = [(f(w + h * e) - f(w - h * e)) / (2 * h)\n      for e in np.eye(2)]\nprint(grad, np.allclose(fd, grad))",
+    "output": "[0.47502081 0.95004163] True"
+  },
+  "gd-centroid-step": {
+    "title": "Python · one gradient step for the centroid",
+    "anchor": "ex-2-18",
+    "setup": "import numpy as np",
+    "code": "A = np.array([[1, 1], [2, 3], [3, 2]])\nc = np.zeros(2)                  # c_0\neta = 0.1\ngrad = -2 * np.sum(A - c, axis=0)\nc = c - eta * grad               # c_1\nprint(grad, c)",
+    "output": "[-12. -12.] [1.2 1.2]"
+  },
+  "three-best-constants": {
+    "title": "Three norms, three best constants",
+    "after": "sec-2-2-4",
+    "setup": "import numpy as np",
+    "code": "y = np.array([1.0, 2.0, 3.0, 4.0, 100.0])      # the 100 is an outlier\nw = np.linspace(-10, 110, 12001)                # candidate constants, step 0.01\nr = y[None, :] - w[:, None]                     # residuals of every candidate\nl2 = np.sum(r**2, axis=1)                       # squared l2 norm of the residuals\nl1 = np.sum(np.abs(r), axis=1)                  # l1 norm\nlinf = np.max(np.abs(r), axis=1)                # l-infinity norm\nfor name, loss in [(\"l2^2\", l2), (\"l1\", l1), (\"l_inf\", linf)]:\n    print(f\"{name:6} best w = {w[np.argmin(loss)]:6.2f}\")\nprint(\"mean\", y.mean(), \" median\", np.median(y), \" midrange\", (y.min() + y.max()) / 2)",
+    "output": "recorded: see ../recorded/three_best_constants.json"
+  },
+  "ls-gd": {
+    "title": "Gradient descent on least squares: three step sizes",
+    "after": "sec-2-4-1",
+    "setup": "import numpy as np",
+    "code": "rng = np.random.default_rng(1)\nA = rng.normal(size=(50, 3))                    # 50 data points, 3 features\ny = A @ np.array([2.0, -1.0, 0.5]) + 0.1 * rng.normal(size=50)\ncurves = {}\nfor eta in [0.02, 0.3, 1.2]:\n    w = np.zeros(3)\n    curves[eta] = [np.mean((A @ w - y) ** 2)]   # the loss at the start\n    for t in range(40):\n        w = w - eta * (2 / 50) * A.T @ (A @ w - y)   # the gradient step\n        curves[eta].append(np.mean((A @ w - y) ** 2))\n    print(f\"eta = {eta:<5} loss after 40 steps = {curves[eta][-1]:.4g}\")",
+    "output": "recorded: see ../recorded/ls_gd.json"
+  }
+}

@@ -1,0 +1,52 @@
+{
+ "_about": "Recorded run of the code 'small-p' in Chapter 1 of Computational Optimization for AI.",
+ "code": "def inner_product_loop(x, y):\n    result = x[0] * y[0]\n    for i in range(1, len(x)):\n        result += x[i] * y[i]\n    return result\n\nfor p in [1, 2, 4, 8, 16, 32, 64, 128]:\n    x_list = [float(i) for i in range(p)]\n    y_list = [float(i) for i in range(p)]\n    x_np, y_np = np.array(x_list), np.array(y_list)\n    t_loop = min(timeit.repeat(lambda: inner_product_loop(x_list, y_list), number=10000, repeat=5)) / 10000\n    t_numpy = min(timeit.repeat(lambda: np.dot(x_np, y_np), number=10000, repeat=5)) / 10000\n    print(f\"p = {p:>4}   loop {t_loop * 1e9:6.0f} ns   NumPy {t_numpy * 1e9:6.0f} ns\")",
+ "setup": "import timeit\nimport numpy as np",
+ "stdout": "p =    1   loop    118 ns   NumPy    390 ns\np =    2   loop    144 ns   NumPy    399 ns\np =    4   loop    196 ns   NumPy    397 ns\np =    8   loop    304 ns   NumPy    401 ns\np =   16   loop    507 ns   NumPy    403 ns\np =   32   loop    935 ns   NumPy    405 ns\np =   64   loop   1805 ns   NumPy    408 ns\np =  128   loop   3466 ns   NumPy    410 ns\n",
+ "rows": [
+  {
+   "p": 1,
+   "loop_ns": 118,
+   "numpy_ns": 390
+  },
+  {
+   "p": 2,
+   "loop_ns": 144,
+   "numpy_ns": 399
+  },
+  {
+   "p": 4,
+   "loop_ns": 196,
+   "numpy_ns": 397
+  },
+  {
+   "p": 8,
+   "loop_ns": 304,
+   "numpy_ns": 401
+  },
+  {
+   "p": 16,
+   "loop_ns": 507,
+   "numpy_ns": 403
+  },
+  {
+   "p": 32,
+   "loop_ns": 935,
+   "numpy_ns": 405
+  },
+  {
+   "p": 64,
+   "loop_ns": 1805,
+   "numpy_ns": 408
+  },
+  {
+   "p": 128,
+   "loop_ns": 3466,
+   "numpy_ns": 410
+  }
+ ],
+ "machine": "Apple M1 Max laptop, macOS 26.6.2",
+ "python": "3.13.7",
+ "numpy": "2.4.6",
+ "date": "2026-11-30"
+}

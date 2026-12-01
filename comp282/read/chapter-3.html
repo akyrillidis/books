@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 3: Matrices: operations, norms, and geometry · Computational Optimization for AI</title>
+  <meta name="description" content="Chapter 3 of Computational Optimization for AI by Anastasios Kyrillidis (COMP 282, Rice University)." />
+  <meta property="og:title" content="Chapter 3: Matrices: operations, norms, and geometry · Computational Optimization for AI" />
+  <meta property="og:description" content="Chapter 3 of Computational Optimization for AI by Anastasios Kyrillidis (COMP 282, Rice University)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#chapter-article">Skip to chapter text</a>
+
+  <header class="bp-bar">
+    <div class="bp-bar-inner">
+      <div class="bp-brand">
+        <a class="bp-tag" href="https://akyrillidis.github.io/" aria-label="Anastasios Kyrillidis, home page">AK</a>
+        <a href="../../index.html">Books</a>
+        <span>/</span>
+        <a href="../index.html">Computational Optimization for AI</a>
+      </div>
+      <nav class="bp-nav" aria-label="Chapter bar">
+        <a href="../index.html#chapters">Syllabus</a>
+        <a href="#sec-3-1" aria-current="page" data-current-section>Section 3.1</a>
+        <a href="https://github.com/akyrillidis/books/issues/new?template=errata.yml&amp;edition=Web+edition&amp;where=Section+3.1&amp;title=%5BErrata%5D+Section+3.1" data-errata-link>Report an error</a>
+        <button type="button" class="search-trigger" data-open-search aria-label="Search chapter items (Cmd+K or /)">
+          Search <kbd>⌘K</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="search-backdrop" id="chapter-search" data-search hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+    <div class="search-modal">
+      <div class="search-header">
+        <label id="search-dialog-title" class="search-label" for="search-input">Jump to section, definition, theorem, example, figure, table, or workbench</label>
+        <button type="button" class="search-close" data-close-search aria-label="Close search">Esc</button>
+      </div>
+      <input id="search-input" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Filter by number or title..." />
+      <ul class="search-results" data-search-results role="listbox" aria-label="Matching chapter items"></ul>
+    </div>
+  </div>
+
+  <div class="workbench-layout workbench-flow-layout">
+    <div class="wb-toc-rail">
+      <button type="button" class="wb-toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="wb-toc-nav">
+        <span>Contents</span>
+        <span class="wb-toc-caret" aria-hidden="true"></span>
+      </button>
+      <nav id="wb-toc-nav" class="wb-toc math-scope" aria-label="Chapter 3 sections">
+        <p class="wb-toc-title">Ch. 3 · Index</p>
+        <ul>
+          <li>
+            <a class="wb-toc-sec" href="#sec-3-1" aria-current="location">3.1 The Matrix</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-3-1-1">3.1.1 Definition and Notation</a></li>
+              <li><a href="#sec-3-1-2">3.1.2 Examples</a></li>
+              <li><a href="#sec-3-1-3">3.1.3 Special Matrices</a></li>
+              <li><a href="#sec-3-1-4">3.1.4 Storage Complexity</a></li>
+              <li><a href="#sec-3-1-5">3.1.5 Fundamental Matrix Operations and Their Complexity</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-3-2">3.2 Matrix Products: The Engine of Transformation</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-3-2-1">3.2.1 Matrix-Vector Multiplication</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-3-3">3.3 Revisiting Key Concepts with Matrix Notation</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-3-3-1">3.3.1 Revisiting 1: Linear Combinations as a Matrix-Vector Product</a></li>
+              <li><a href="#sec-3-3-2">3.3.2 Revisiting 2: The Least-Squares Problem in Matrix Form</a></li>
+              <li><a href="#sec-3-3-3">3.3.3 Revisiting 3: Generalizing Quadratic Functions</a></li>
+              <li><a href="#sec-3-3-4">3.3.4 Revisiting 4: The Second-Order Taylor Approximation</a></li>
+            </ul>
+          </li>
+          <li><a class="wb-toc-sec" href="#sec-3-4">3.4 Matrix-Matrix Multiplication</a></li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-3-5">3.5 Interlude: A Deeper Look at Matrix Multiplication</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-3-5-1">3.5.1 The Divide-and-Conquer View: Block Matrix Multiplication</a></li>
+              <li><a href="#sec-3-5-2">3.5.2 Complexity Analysis via the Master Theorem</a></li>
+              <li><a href="#sec-3-5-3">3.5.3 Matrix-Matrix Multiplication at the Heart of Modern AI</a></li>
+              <li><a href="#sec-3-5-4">3.5.4 The Inner Product of Matrices</a></li>
+              <li><a href="#sec-3-5-5">3.5.5 The Outer Product of Vectors</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-3-6">3.6 Functions of Matrices</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-3-6-1">3.6.1 Example: Multivariate Linear Regression</a></li>
+              <li><a href="#sec-3-6-2">3.6.2 Taylor Approximation for Matrix Functions</a></li>
+              <li><a href="#sec-3-6-3">3.6.3 The Gradient of a Matrix Function</a></li>
+              <li><a href="#sec-3-6-4">3.6.4 Gradient Descent for Matrix Functions</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-3-7">3.7 Norms and Distances for Matrices</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-3-7-1">3.7.1 The Frobenius Norm (Matrix <span class="math-nowrap">\(\ell_2\)-norm</span> but use \(\|\cdot\|_F\) to denote it)</a></li>
+              <li><a href="#sec-3-7-2">3.7.2 The Element-wise <span class="math-nowrap">\(\ell_1\)-norm</span></a></li>
+              <li><a href="#sec-3-7-3">3.7.3 The Max Norm (Element-wise <span class="math-nowrap">\(\ell_\infty\)-norm)</span></a></li>
+              <li><a href="#sec-3-7-4">3.7.4 Algebraic Properties of the Frobenius Norm</a></li>
+              <li><a href="#sec-3-7-5">3.7.5 Revisiting the Quadratic Example: Multivariate Regression</a></li>
+              <li><a href="#sec-3-7-6">3.7.6 Fundamental Inequalities for Matrices</a></li>
+              <li><a href="#sec-3-7-7">3.7.7 Distance and Angle Between Matrices</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-3-8">3.8 Beyond Matrices: A Glimpse at Tensors</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-3-8-1">3.8.1 Definitions: Rank, Axis, Shape</a></li>
+              <li><a href="#sec-3-8-2">3.8.2 The Three Operations that Matter</a></li>
+              <li><a href="#sec-3-8-3">3.8.3 Why This Matters</a></li>
+            </ul>
+          </li>
+          <li><a class="wb-toc-sec" href="#sec-3-exercises">Exercises</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="chapter-article" class="wb-flow-main">
+      <article class="book-text wb-flow-grid" data-katex-macros="{&quot;\\abs&quot;: &quot;\\lvert#1\\rvert&quot;, &quot;\\argmin&quot;: &quot;\\mathop{\\mathrm{argmin}}&quot;, &quot;\\horzbar&quot;: &quot;\\rule[.5ex]{2.5ex}{0.5pt}&quot;, &quot;\\inprod&quot;: &quot;\\langle#1\\rangle&quot;, &quot;\\norm&quot;: &quot;\\lVert#1\\rVert&quot;, &quot;\\tr&quot;: &quot;\\operatorname{tr}&quot;, &quot;\\vertbar&quot;: &quot;\\rule[-1ex]{0.5pt}{2.5ex}&quot;}">
+        <div class="flow-prose flow-prose-first" style="--prose-row: 1">
+<header class="wb-chap-header" data-ui>
+  <span class="bp-code-label">Chapter 3 · PDF Pages 75-116</span>
+  <h1>Matrices: operations, norms, and geometry</h1>
+  <p class="wb-preview-note">The whole book is also in <a href="../computational-optimization-for-ai.pdf">the PDF</a>.</p>
+</header>
+
+<div class="book-abstract">
+<p>This chapter moves from one-dimensional vectors to two-dimensional matrices, the fundamental structures for representing datasets, transformations, and the very architecture of neural networks. We begin by defining matrices and their basic properties, establishing notational foundations and introducing special matrices that serve as building blocks in AI algorithms. We then conduct an exploration of matrix operations –addition, multiplication, and inner products– with a persistent focus on their computational complexity using Big-O notation. The chapter delves into the generalization of geometric concepts from vectors to matrices, defining matrix norms, distances, and the inequalities that govern them. Through this process, we build not just an algebraic understanding, but a geometric intuition for how matrices operate in high-dimensional spaces.</p>
+</div>
+
+<p class="book-keywords"><span class="kw-label" data-ui>Keywords.</span> Matrices | Matrix Operations | Computational Complexity | Matrix-Vector Multiplication | Matrix-Matrix Multiplication | Matrix Norms | Frobenius Norm</p>
+
+<h2 id="sec-3-1" data-title="The Matrix"><span class="sec-num" data-ui>3.1</span> The Matrix</h2>
+
+<p>If vectors are the atoms of AI, representing single data points or feature sets, then matrices are the molecules and materials built from them. A matrix arranges vectors into a structured, two-dimensional grid, providing a natural way to represent entire collections of data, the relationships between different data points, and the linear transformations that are central to AI algorithms.</p>
+
+<h3 id="sec-3-1-1" data-title="Definition and Notation"><span class="sec-num" data-ui>3.1.1</span> Definition and Notation</h3>
+
+<p>A <em>matrix</em> is a rectangular array of numbers, arranged in rows and columns. A matrix with \(m\) rows and \(p\) columns is called an \(m \times p\) matrix and is an element of the vector space <span class="math-nowrap">\(\mathbb{R}^{m \times p}\).</span> We denote a matrix with a bold uppercase letter:</p>
+
+\[ \mathbf{A} = \begin{bmatrix}
+A_{11} &amp; A_{12} &amp; \cdots &amp; A_{1p} \\
+A_{21} &amp; A_{22} &amp; \cdots &amp; A_{2p} \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+A_{m1} &amp; A_{m2} &amp; \cdots &amp; A_{mp}
+\end{bmatrix} \in \mathbb{R}^{m \times p}. \]
+
+<p>The scalar entry in the <span class="math-nowrap">\(i\)-th</span> row and <span class="math-nowrap">\(j\)-th</span> column of \(\mathbf{A}\) is denoted by \(A_{ij}\) or <span class="math-nowrap">\((\mathbf{A})_{ij}\).</span> It is often useful to view an \(m \times p\) matrix as a collection of \(p\) column vectors, each belonging to <span class="math-nowrap">\(\mathbb{R}^m\),</span> or as a collection of \(m\) row vectors, each belonging to <span class="math-nowrap">\(\mathbb{R}^p\).</span> E.g.,</p>
+
+\[ \mathbf{A} = \begin{bmatrix} | &amp; | &amp; &amp; | \\ \mathbf{a}_1 &amp; \mathbf{a}_2 &amp; \cdots &amp; \mathbf{a}_p \\ | &amp; | &amp; &amp; | \end{bmatrix}. \]
+
+<div class="book-env book-example" id="ex-3-1" data-env-kind="Example" data-env-num="3.1" data-env-title="The matrix align* B = bmatrix 1.3 &amp; 4.0 &amp; -0.1 \\ 0.0 &amp; 1.0 &amp; -2.3 bmatrix align* is a...">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.1.</span></strong> The matrix</p>
+  \[ \begin{aligned}
+\mathbf{B} = \begin{bmatrix} 1.3 &amp; 4.0 &amp; -0.1 \\ 0.0 &amp; 1.0 &amp; -2.3 \end{bmatrix}
+\end{aligned} \]
+  <p>is a \(2 \times 3\) matrix, so <span class="math-nowrap">\(\mathbf{B} \in \mathbb{R}^{2 \times 3}\).</span> Its dimensions are \(m=2\) rows and \(p=3\) columns. The element \(B_{23}\) is <span class="math-nowrap">\(-2.3\).</span></p>
+</div>
+
+<h3 id="sec-3-1-2" data-title="Examples"><span class="sec-num" data-ui>3.1.2</span> Examples</h3>
+
+<p><em>The Data Matrix: The Foundation of Supervised Learning.</em> In virtually any learning task, from simple linear regression to training complex classifiers (more about these, in the ML/AI courses to follow), the entire dataset is often organized into a data matrix, often denoted as \(\mathbf{A}\) or <span class="math-nowrap">\(\mathbf{X}\).</span></p>
+
+<p>In this matrix, each row represents a single data point or observation (e.g., a patient in a medical study, a house for sale, a customer). Each column corresponds to a specific feature or attribute of that observation (e.g., a patient’s age, the square footage of a house, a customer’s total spending). Therefore, the element \(A_{ij}\) represents the value of the <span class="math-nowrap">\(j\)-th</span> feature for the <span class="math-nowrap">\(i\)-th</span> data point.</p>
+
+<p>This structure is fundamental because it allows us to perform operations on the entire dataset simultaneously using efficient, vectorized computations. For example, in linear systems of equations, if we have a vector of model weights <span class="math-nowrap">\(\mathbf{w}\),</span> the matrix-vector product \(\mathbf{y}_{\text{pred}} = \mathbf{A}\mathbf{w}\) computes the predicted output for every single data point in one shot.</p>
+
+<p><em>The Image Matrix: The Canvas for Computer Vision.</em> A digital image is inherently a matrix, making this one of the most direct and intuitive applications. For a grayscale image, the data is stored in a single matrix where each element \(A_{ij}\) corresponds to the intensity (brightness) of the pixel at the spatial coordinate <span class="math-nowrap">\((i, j)\).</span><sup class="fn-ref" data-ui><a id="fnref-3-1" href="#fn-3-1">1</a></sup></p>
+
+<p>This representation is powerful because matrix operations correspond directly to image processing tasks. For instance, in Convolutional Neural Networks (CNNs), the core operation is convolution, which involves sliding a small matrix called a kernel (or filter) across the image matrix.</p>
+
+<p><em>The Adjacency Matrix: Representing Relationships in Networks.</em> Graphs are used to model complex relationships, such as social networks, molecular structures, or transportation systems. To process this data with mathematical algorithms, we convert the graph into an adjacency matrix. For a graph with \(N\) nodes, the adjacency matrix \(\mathbf{A}\) is an \(N \times N\) matrix. The entry \(A_{ij}\) is typically 1 if there is a connection (an edge) from node \(i\) to node <span class="math-nowrap">\(j\),</span> and 0 otherwise. The matrix is symmetric if the connections are bidirectional (e.g., Facebook friendships).</p>
+
+<p>The adjacency matrix translates the abstract structure of a network into a numerical object that optimization algorithms can manipulate. A key operation is matrix multiplication (we will see this later on in this chapter). For example, the matrix product \(\mathbf{A}^2 = \mathbf{A}\mathbf{A}\) has a fascinating property: the entry \((\mathbf{A}^2)_{ij}\) counts the number of paths of length two between node \(i\) and node <span class="math-nowrap">\(j\).</span> This concept is the cornerstone of Graph Neural Networks (GNNs).</p>
+
+<p><em>The Weight Matrix: The “Brain” of a Neural Network.</em> In a deep neural network, the knowledge learned by the model is stored entirely within a set of weight matrices. A neural network consists of layers of “neurons.” A weight matrix \(\mathbf{W}\) connects one layer to the next. If a layer has \(n\) neurons and the next layer has \(m\) neurons, the weight matrix \(\mathbf{W}\) connecting them will have dimensions <span class="math-nowrap">\(m \times n\).</span> The element \(W_{ij}\) represents the strength of the connection from the <span class="math-nowrap">\(j\)-th</span> neuron in the first layer to the <span class="math-nowrap">\(i\)-th</span> neuron in the second layer.</p>
+
+<p>The fundamental operation of a neural network, called forward propagation, is essentially a sequence of matrix-vector multiplications. If the activations of one layer are represented by a vector <span class="math-nowrap">\(\mathbf{x}\),</span> the input to the next layer is computed as \(\mathbf{z} = \mathbf{W}\mathbf{x}\) (before a non-linear activation function is applied). This operation transforms the representation of the data from one layer to the next. The entire process of “training” a neural network is a massive optimization problem: finding the numerical values for all the weight matrices in the network that minimize a final loss function, which measures the difference between the network’s predictions and the true labels.</p>
+
+<h3 id="sec-3-1-3" data-title="Special Matrices"><span class="sec-num" data-ui>3.1.3</span> Special Matrices</h3>
+
+<p>Certain matrices with specific structures are fundamental tools in linear algebra and appear frequently in AI contexts.</p>
+
+<ul>
+  <li><strong>Zero Matrix <span class="math-nowrap">(\(\mathbf{0}\)):</span></strong> A matrix of any dimension with all its elements equal to zero. It is the additive identity in matrix addition: i.e., <span class="math-nowrap">\(\mathbf{A} + \mathbf{0} = \mathbf{A}\),</span> where \(\mathbf{A}\) and \(\mathbf{0}\) have the same dimensions.</li>
+  <li><strong>Ones Matrix <span class="math-nowrap">(\(\mathbf{1}\)):</span></strong> A matrix of any dimension with all its elements equal to one. It is useful for aggregation operations.</li>
+  <li><strong>Identity Matrix <span class="math-nowrap">(\(\mathbf{I}\)):</span></strong> A <em>square</em> matrix <span class="math-nowrap">(\(m=p\))</span> with ones on its main diagonal (where <span class="math-nowrap">\(i=j\))</span> and zeros everywhere else.
+\[ \mathbf{I}_3 = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}. \]
+<p>The identity matrix is the multiplicative identity; it is the matrix equivalent of the number 1 for scalars.     I.e., <span class="math-nowrap">\(\mathbf{A} \cdot \mathbf{I} = \mathbf{A}\).</span></p></li>
+  <li><strong>Sparse Matrix:</strong> A matrix where the vast majority of its elements are zero. Representing large sparse matrices efficiently by only storing the non-zero elements is a key technique in computational science and in models dealing with high-dimensional, sparse data like text (e.g., document-term matrices). For instance, sparsity is a desirable property of AI models, where most of the model’s parameters are zero, as it leads to faster performance (think of getting an answer from ChatGPT faster) and more efficient usage of resources (think of making ChatGPT fit and run in a small device).</li>
+  <li><strong>Symmetric Matrix:</strong> A <em>square</em> matrix \(\mathbf{A}\) is symmetric if the element in the <span class="math-nowrap">\(i\)-th</span> row and <span class="math-nowrap">\(j\)-th</span> column is equal to the element in the <span class="math-nowrap">\(j\)-th</span> row and <span class="math-nowrap">\(i\)-th</span> column for all pairs of indices: <span class="math-nowrap">\(A_{ij} = A_{ji}\).</span> The matrix is visually symmetric across its main diagonal (from top-left to bottom-right).</li>
+</ul>
+
+<h3 id="sec-3-1-4" data-title="Storage Complexity"><span class="sec-num" data-ui>3.1.4</span> Storage Complexity</h3>
+
+<p>A standard, or <em>dense</em>, \(m \times p\) matrix is stored in computer memory as a contiguous block of \(m \times p\) numbers. If each number is a standard 64-bit float, this requires \(8mp\) bytes of memory. The storage cost is <span class="math-nowrap">\(O(mp)\).</span> For a sparse matrix, however, we can do much better. Instead of storing all \(mp\) entries, we only store the non-zero values along with their row and column indices. If a matrix has \(\text{nnz}(\mathbf{A})\) non-zero entries, the storage cost is closer to <span class="math-nowrap">\(O(\text{nnz}(\mathbf{A}))\),</span> which can be a dramatic saving when <span class="math-nowrap">\(\text{nnz}(\mathbf{A}) \ll mp\).</span></p>
+
+<h3 id="sec-3-1-5" data-title="Fundamental Matrix Operations and Their Complexity"><span class="sec-num" data-ui>3.1.5</span> Fundamental Matrix Operations and Their Complexity</h3>
+
+<p><strong>Matrix Addition and Subtraction.</strong> Two matrices of the <em>same dimensions</em> can be added or subtracted. The operation is performed element-wise. Given <span class="math-nowrap">\(\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times p}\),</span> their sum \(\mathbf{C} = \mathbf{A} + \mathbf{B}\) is defined by <span class="math-nowrap">\(C_{ij} = A_{ij} + B_{ij}\).</span></p>
+
+<ul>
+  <li><strong>Properties:</strong> Matrix addition is commutative <span class="math-nowrap">(\(\mathbf{A}+\mathbf{B} = \mathbf{B}+\mathbf{A}\))</span> and associative <span class="math-nowrap">(\((\mathbf{A}+\mathbf{B}) + \mathbf{C} = \mathbf{A} + (\mathbf{B}+\mathbf{C})\)).</span></li>
+  <li><strong>Complexity:</strong> The operation of adding/subtracting two matrices of dimensions \(m \times p\) requires \(mp\) additions/subtractions. The complexity is therefore <span class="math-nowrap">\(O(mp)\).</span></li>
+</ul>
+
+<div class="book-env book-example" id="ex-3-2" data-env-kind="Example" data-env-num="3.2" data-env-title="Matrix Subtraction">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.2</span> (Matrix Subtraction).</strong> Let \(\mathbf{A} = \begin{bmatrix} 4 &amp; 8 &amp; 3 \\ 5 &amp; 1 &amp; 9 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{B} = \begin{bmatrix} 2 &amp; 1 &amp; 6 \\ 3 &amp; 0 &amp; 7 \end{bmatrix}\).</span> Then, their difference is:</p>
+  \[ \mathbf{A} - \mathbf{B} = \begin{bmatrix} 4-2 &amp; 8-1 &amp; 3-6 \\ 5-3 &amp; 1-0 &amp; 9-7 \end{bmatrix} = \begin{bmatrix} 2 &amp; 7 &amp; -3 \\ 2 &amp; 1 &amp; 2 \end{bmatrix}. \]
+  <p>This operation on a \(2 \times 3\) matrix requires \(2 \times 3 = 6\) subtractions, consistent with the \(O(mp)\) complexity for \(m=2\) and <span class="math-nowrap">\(p=3\).</span></p>
+</div>
+
+<p><strong>Scalar-Matrix Multiplication.</strong> Any matrix \(\mathbf{A} \in \mathbb{R}^{m \times p}\) can be multiplied by a scalar <span class="math-nowrap">\(\alpha \in \mathbb{R}\).</span> The product \(\mathbf{C} = \alpha\mathbf{A}\) is defined by <span class="math-nowrap">\(C_{ij} = \alpha A_{ij}\).</span></p>
+
+<ul>
+  <li><strong>Properties:</strong> Scalar-matrix multiplication is associative <span class="math-nowrap">(\(\alpha (\beta \mathbf{A}) = (\alpha \beta) \mathbf{A}\))</span> and distributive <span class="math-nowrap">(\((\alpha + \beta) \mathbf{A} = \alpha \mathbf{A} + \beta \mathbf{A}\)).</span></li>
+  <li><strong>Complexity:</strong> This operation requires \(mp\) multiplications, one for each element of the matrix. The complexity is <span class="math-nowrap">\(O(mp)\).</span></li>
+</ul>
+
+<div class="book-env book-example" id="ex-3-3" data-env-kind="Example" data-env-num="3.3" data-env-title="Scalar-Matrix Multiplication">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.3</span> (Scalar-Matrix Multiplication).</strong> Let the scalar be <span class="math-nowrap">\(\alpha = 3\),</span> and let the matrices be \(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{B} = \begin{bmatrix} -1 &amp; 4 \\ 2 &amp; 1 \end{bmatrix}\).</span> We want to verify the distributive property <span class="math-nowrap">\(\alpha(\mathbf{A} + \mathbf{B}) = \alpha\mathbf{A} + \alpha\mathbf{B}\).</span></p>
+  <p><em>Left-Hand Side (LHS):</em> First, we compute the sum <span class="math-nowrap">\(\mathbf{A} + \mathbf{B}\).</span></p>
+  \[ \mathbf{A} + \mathbf{B} = \begin{bmatrix} 1+(-1) &amp; 2+4 \\ 3+2 &amp; 0+1 \end{bmatrix} = \begin{bmatrix} 0 &amp; 6 \\ 5 &amp; 1 \end{bmatrix}. \]
+  <p>Next, we multiply the result by the scalar <span class="math-nowrap">\(\alpha\).</span></p>
+  \[ \alpha(\mathbf{A} + \mathbf{B}) = 3 \begin{bmatrix} 0 &amp; 6 \\ 5 &amp; 1 \end{bmatrix} = \begin{bmatrix} 3 \cdot 0 &amp; 3 \cdot 6 \\ 3 \cdot 5 &amp; 3 \cdot 1 \end{bmatrix} = \begin{bmatrix} 0 &amp; 18 \\ 15 &amp; 3 \end{bmatrix}. \]
+  <p><em>Right-Hand Side (RHS):</em> First, we compute the scalar-matrix products \(\alpha\mathbf{A}\) and \(\alpha\mathbf{B}\) separately.</p>
+  \[ \alpha\mathbf{A} = 3 \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{bmatrix} = \begin{bmatrix} 3 &amp; 6 \\ 9 &amp; 0 \end{bmatrix}. \]
+  \[ \alpha\mathbf{B} = 3 \begin{bmatrix} -1 &amp; 4 \\ 2 &amp; 1 \end{bmatrix} = \begin{bmatrix} -3 &amp; 12 \\ 6 &amp; 3 \end{bmatrix}. \]
+  <p>Next, we add the resulting matrices.</p>
+  \[ \alpha\mathbf{A} + \alpha\mathbf{B} = \begin{bmatrix} 3+(-3) &amp; 6+12 \\ 9+6 &amp; 0+3 \end{bmatrix} = \begin{bmatrix} 0 &amp; 18 \\ 15 &amp; 3 \end{bmatrix}. \]
+  <p>Since the results for the LHS and RHS are identical, the distributive property is verified. The total number of operations is consistent with the \(O(mp)\) complexity.</p>
+</div>
+
+<p><strong>The Transpose Operator.</strong> The <strong>transpose</strong> of an \(m \times p\) matrix <span class="math-nowrap">\(\mathbf{A}\),</span> denoted <span class="math-nowrap">\(\mathbf{A}^\top\),</span> is the \(p \times m\) matrix obtained by swapping the rows and columns of <span class="math-nowrap">\(\mathbf{A}\).</span> Formally, <span class="math-nowrap">\((\mathbf{A}^\top)_{ij} = A_{ji}\).</span></p>
+
+<ul>
+  <li><strong>Properties:</strong> \((\mathbf{A}^\top)^\top = \mathbf{A}\) and <span class="math-nowrap">\((\mathbf{A}+\mathbf{B})^\top = \mathbf{A}^\top + \mathbf{B}^\top\).</span></li>
+  <li><strong>Complexity:</strong> Transposition is a data movement operation, not an arithmetic one. It requires no FLOPs and has a complexity of \(O(1)\) in terms of arithmetic, though it often incurs a memory access cost of <span class="math-nowrap">\(O(mp)\).</span></li>
+</ul>
+
+<div class="book-env book-example" id="ex-3-4" data-env-kind="Example" data-env-num="3.4" data-env-title="Matrix Transpose">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.4</span> (Matrix Transpose).</strong> If <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\),</span> then its transpose is <span class="math-nowrap">\(\mathbf{A}^\top = \begin{bmatrix} 1 &amp; 4 \\ 2 &amp; 5 \\ 3 &amp; 6 \end{bmatrix}\).</span> The original \(2 \times 3\) matrix becomes a \(3 \times 2\) matrix.</p>
+</div>
+
+<div class="book-env book-example" id="ex-3-5" data-env-kind="Example" data-env-num="3.5" data-env-title="Symmetric Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.5</span> (Symmetric Matrix).</strong> Consider the following \(3 \times 3\) matrix:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 5 &amp; \textcolor{blue}{2} &amp; \textcolor{red}{-7} \\ \textcolor{blue}{2} &amp; 1 &amp; \textcolor{green}{4} \\ \textcolor{red}{-7} &amp; \textcolor{green}{4} &amp; 9 \end{bmatrix}. \]
+  <p>To check if it is symmetric, we compute its transpose:</p>
+  \[ \mathbf{A}^\top = \begin{bmatrix} 5 &amp; 2 &amp; -7 \\ 2 &amp; 1 &amp; 4 \\ -7 &amp; 4 &amp; 9 \end{bmatrix}. \]
+  <p>Since <span class="math-nowrap">\(\mathbf{A} = \mathbf{A}^\top\),</span> the matrix is symmetric. Notice how the elements are mirrored across the main diagonal.</p>
+</div>
+
+<aside class="book-footnotes" aria-label="Section footnotes">
+  <ol class="book-footnotes-list">
+    <li id="fn-3-1"><span class="fn-num" data-ui>1.</span> For a color image, this is extended to three matrices (one each for Red, Green, and Blue channels) stacked together, forming a 3D structure called a <em>tensor</em>. Tensors generalize the matrix idea to \(k\) axes; we introduce them at the end of this chapter (&sect; Beyond Matrices: A Glimpse at Tensors). <a class="fn-back" href="#fnref-3-1" data-ui aria-label="Back to text">↩</a></li>
+  </ol>
+</aside>
+
+<h2 id="sec-3-2" data-title="Matrix Products: The Engine of Transformation"><span class="sec-num" data-ui>3.2</span> Matrix Products: The Engine of Transformation</h2>
+
+<p>Matrix products are the most computationally intensive, yet most powerful, of the basic matrix operations. They are the mechanism by which matrices transform vectors and other matrices, forming the core computation in linear models and neural network layers.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 2">
+<h3 class="station-anchor" id="sec-3-2-1" data-title="Matrix-Vector Multiplication"><span class="sec-num" data-ui>3.2.1</span> Matrix-Vector Multiplication</h3>
+
+<p>The product of an \(m \times p\) matrix \(\mathbf{A}\) and a <span class="math-nowrap">\(p\)-vector</span> \(\mathbf{x}\) results in an <span class="math-nowrap">\(m\)-vector</span> <span class="math-nowrap">\(\mathbf{y}\).</span> For the multiplication to be valid, the number of columns in the matrix must match the dimension of the vector. The resulting vector \(\mathbf{y} = \mathbf{A}\mathbf{x}\) can be interpreted in two essential ways.</p>
+
+<p><em>The Row-Wise View (Inner Products):</em> Each element \(y_i\) of the resulting vector is the inner product of the <span class="math-nowrap">\(i\)-th</span> <em>row</em> of \(\mathbf{A}\) with the vector <span class="math-nowrap">\(\mathbf{x}\).</span></p>
+
+\[ y_i = \sum_{j=1}^p A_{ij} x_j = \langle \mathbf{A}_{i,:}, \mathbf{x} \rangle. \]
+
+<p><em>The Column-Wise View (Linear Combination):</em> The resulting vector \(\mathbf{y}\) is a <em>linear combination</em> of the <em>columns</em> of <span class="math-nowrap">\(\mathbf{A}\),</span></p>
+
+\[ \mathbf{A} = \begin{bmatrix} | &amp; | &amp; &amp; | \\ \mathbf{a}_1 &amp; \mathbf{a}_2 &amp; \cdots &amp; \mathbf{a}_p \\ | &amp; | &amp; &amp; | \end{bmatrix}, \]
+
+<p>where the coefficients of the combination are the elements of <span class="math-nowrap">\(\mathbf{x}\).</span></p>
+
+\[ \mathbf{y} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \dots + x_p\mathbf{a}_p = \sum_{j=1}^p x_j \mathbf{a}_j. \]
+
+<p>This second view is crucial for understanding how matrices act as linear transformations. The matrix \(\mathbf{A}\) transforms the vector \(\mathbf{x}\) from its original space <span class="math-nowrap">(\(\mathbb{R}^p\))</span> into a new vector \(\mathbf{y}\) in the target space <span class="math-nowrap">(\(\mathbb{R}^m\))</span> by combining its column vectors.</p>
+
+<ul>
+  <li><strong>Complexity:</strong> Let’s focus on the row-wise view for clarity. To compute each of the \(m\) elements of <span class="math-nowrap">\(\mathbf{y}\),</span> we perform an inner product of length <span class="math-nowrap">\(p\),</span> which costs \(2p-1\) FLOPs. The total cost is \(m(2p-1)\) FLOPs. The complexity is therefore <span class="math-nowrap">\(O(mp)\).</span></li>
+</ul>
+</div>
+
+<aside id="station-linear-map" class="wb-station" style="--wb-row: 2 / 3" data-station data-anchor="sec-3-2-1" data-station-label="Section 3.2.1" data-station-title="Column and row views of Ax" data-ui aria-label="Workbench · Section 3.2.1: linear map">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#sec-3-2-1">Section 3.2.1</a>
+    </div>
+    <div data-widget="linear-map" data-preset-set="default" aria-label="Interactive 2x2 matrix linear map visualizer"></div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 3">
+<div class="book-env station-anchor book-example" id="ex-3-6" data-env-kind="Example" data-env-num="3.6" data-env-title="Matrix-Vector Product">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.6</span> (Matrix-Vector Product).</strong> Let \(\mathbf{A} = \begin{bmatrix} 1 &amp; -1 &amp; 2 \\ 0 &amp; 3 &amp; 1 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}\).</span> We wish to compute the product <span class="math-nowrap">\(\mathbf{y} = \mathbf{A}\mathbf{x}\).</span></p>
+  <p><em>Can we perform the multiplication?</em> The rule for matrix-vector multiplication requires that the number of columns in the matrix must equal the number of elements (rows) in the vector.</p>
+  <ul>
+  <li>The matrix \(\mathbf{A}\) has dimensions \(2 \times 3\) <span class="math-nowrap">(\(m=2\)</span> rows, \(p=3\) columns).</li>
+  <li>The vector \(\mathbf{x}\) has dimensions \(3 \times 1\) <span class="math-nowrap">(\(p=3\)</span> rows).</li>
+</ul>
+  <p>Since the number of columns of \(\mathbf{A}\) (3) matches the number of rows of \(\mathbf{x}\) (3), the multiplication is valid.</p>
+  <p><em>What is the dimension of the resulting vector <span class="math-nowrap">\(\mathbf{y}\)?</span></em> The resulting vector will have a dimension equal to the number of rows of the matrix.</p>
+  <ul>
+  <li>The matrix \(\mathbf{A}\) has \(m=2\) rows.</li>
+</ul>
+  <p>Therefore, the resulting vector \(\mathbf{y}\) will be a 2-dimensional vector (i.e., it will have dimensions <span class="math-nowrap">\(2 \times 1\)).</span></p>
+  <p><em>Computation:</em> Now we can compute the product using both interpretation methods.</p>
+  <p><em>Row-wise view:</em> Each element of \(\mathbf{y}\) is the inner product of the corresponding row of \(\mathbf{A}\) with <span class="math-nowrap">\(\mathbf{x}\).</span></p>
+  \[ \begin{aligned}
+y_1 &amp;= (\text{row 1 of } \mathbf{A}) \cdot \mathbf{x} = (1)(2) + (-1)(1) + (2)(0) = 1 \\
+y_2 &amp;= (\text{row 2 of } \mathbf{A}) \cdot \mathbf{x} = (0)(2) + (3)(1) + (1)(0) = 3
+\end{aligned} \]
+  <p><em>Column-wise view:</em> The vector \(\mathbf{y}\) is a linear combination of the columns of <span class="math-nowrap">\(\mathbf{A}\),</span> with the elements of \(\mathbf{x}\) as coefficients.</p>
+  \[ \begin{aligned}
+\mathbf{y} &amp;= x_1(\text{col 1 of } \mathbf{A}) + x_2(\text{col 2 of } \mathbf{A}) + x_3(\text{col 3 of } \mathbf{A}) \Rightarrow \\
+\mathbf{y} &amp;= 2 \begin{bmatrix} 1 \\ 0 \end{bmatrix} + 1 \begin{bmatrix} -1 \\ 3 \end{bmatrix} + 0 \begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \end{bmatrix} + \begin{bmatrix} -1 \\ 3 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}.
+\end{aligned} \]
+  <p>Both methods yield the same result, the \(2 \times 1\) vector <span class="math-nowrap">\(\mathbf{y} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}\).</span></p>
+</div>
+</div>
+
+<aside id="station-matvec-rows" class="wb-station" style="--wb-row: 3 / 4" data-station data-anchor="ex-3-6" data-station-label="Example 3.6" data-station-title="the row view and the column view of Example 3.6" data-ui aria-label="Workbench · Example 3.6: row and column views">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-3-6">Example 3.6</a>
+    </div>
+    <div data-codebox data-snippet-id="matvec-rows" aria-label="Matrix-vector row and column views code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">the row view and the column view of Example 3.6</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="matvec-rows"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="matvec-rows" aria-label="Copy matrix-vector views code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="matvec-rows"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>A = np.array([[1, -1, 2], [0, 3, 1]])</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>x = np.array([2, 1, 0])</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>rows = np.array([A[i] @ x for i in range(2)])</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>cols = sum(x[j] * A[:, j] for j in range(3))</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>print(rows)          # row view</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>print(cols)          # column view</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>print(A @ x)</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="matvec-rows">[1 3]
+[1 3]
+[1 3]</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 4">
+<div class="book-env book-example" id="ex-3-7" data-env-kind="Example" data-env-num="3.7" data-env-title="Combined Matrix Operations">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.7</span> (Combined Matrix Operations).</strong> Given the scalar <span class="math-nowrap">\(\alpha = 2\),</span> the matrices \(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ -1 &amp; 3 &amp; 1 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{B} = \begin{bmatrix} 4 &amp; 1 &amp; 1 \\ 0 &amp; 2 &amp; 5 \end{bmatrix}\),</span> and the vector <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}\),</span> compute the resulting vector \(\mathbf{y}\) from the expression:</p>
+  \[ \mathbf{y} = (\alpha\mathbf{A} - \mathbf{B})\mathbf{x}. \]
+  <p>Show each step of the calculation clearly.</p>
+  <p>We must follow the order of operations, starting with the expression inside the parentheses. First, we multiply the matrix \(\mathbf{A}\) by the scalar <span class="math-nowrap">\(\alpha = 2\).</span></p>
+  \[ \alpha\mathbf{A} = 2 \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ -1 &amp; 3 &amp; 1 \end{bmatrix} = \begin{bmatrix} 2 \cdot 1 &amp; 2 \cdot 0 &amp; 2 \cdot 2 \\ 2 \cdot (-1) &amp; 2 \cdot 3 &amp; 2 \cdot 1 \end{bmatrix} = \begin{bmatrix} 2 &amp; 0 &amp; 4 \\ -2 &amp; 6 &amp; 2 \end{bmatrix}. \]
+  <p>Next, we subtract the matrix \(\mathbf{B}\) from the result of Step 1. Let’s call the resulting matrix <span class="math-nowrap">\(\mathbf{C}\).</span></p>
+  \[ \begin{aligned}
+\mathbf{C} &amp;= \alpha\mathbf{A} - \mathbf{B} = \begin{bmatrix} 2 &amp; 0 &amp; 4 \\ -2 &amp; 6 &amp; 2 \end{bmatrix} - \begin{bmatrix} 4 &amp; 1 &amp; 1 \\ 0 &amp; 2 &amp; 5 \end{bmatrix} \\
+&amp;= \begin{bmatrix} 2-4 &amp; 0-1 &amp; 4-1 \\ -2-0 &amp; 6-2 &amp; 2-5 \end{bmatrix} = \begin{bmatrix} -2 &amp; -1 &amp; 3 \\ -2 &amp; 4 &amp; -3 \end{bmatrix}.
+\end{aligned} \]
+  <p>Finally, we multiply our intermediate matrix \(\mathbf{C}\) by the vector <span class="math-nowrap">\(\mathbf{x}\).</span> The matrix \(\mathbf{C}\) has dimensions <span class="math-nowrap">\(2 \times 3\).</span> The vector \(\mathbf{x}\) has dimensions <span class="math-nowrap">\(3 \times 1\).</span> Since the number of columns of \(\mathbf{C}\) (3) matches the number of rows of \(\mathbf{x}\) (3), the multiplication is valid. The resulting vector \(\mathbf{y}\) will have dimensions <span class="math-nowrap">\(2 \times 1\).</span> We compute the components of \(\mathbf{y}\) using the row-wise (inner product) view:</p>
+  \[ \begin{aligned}
+y_1 &amp;= (-2)(1) + (-1)(2) + (3)(-1) = -2 - 2 - 3 = -7 \\
+y_2 &amp;= (-2)(1) + (4)(2) + (-3)(-1) = -2 + 8 + 3 = 9
+\end{aligned} \]
+  <p>The resulting vector is <span class="math-nowrap">\(\mathbf{y} = \begin{bmatrix} -7 \\ 9 \end{bmatrix}\).</span></p>
+</div>
+
+<div class="book-env book-example" id="ex-3-8" data-env-kind="Example" data-env-num="3.8" data-env-title="Scalar and Scaled Identity Matrix Multiplication">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.8</span> (Scalar and Scaled Identity Matrix Multiplication).</strong> We want to demonstrate that multiplying a matrix \(\mathbf{A}\) by a scalar \(\alpha\) is identical to pre-multiplying \(\mathbf{A}\) by an identity matrix that has been scaled by <span class="math-nowrap">\(\alpha\).</span> That is, we will verify that:</p>
+  \[ \alpha\mathbf{A} = (\alpha\mathbf{I})\mathbf{A} \]
+  <p>For illustration purposes, let the scalar be \(\alpha = 5\) and the matrix be <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 0 &amp; -1 \end{bmatrix}\).</span></p>
+  <p>For the scalar-matrix multiplication <span class="math-nowrap">(\(\alpha\mathbf{A}\)),</span> we have:</p>
+  \[ \alpha\mathbf{A} = 5 \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 0 &amp; -1 \end{bmatrix} = \begin{bmatrix} 5 &amp; 10 &amp; 15 \\ 20 &amp; 0 &amp; -5 \end{bmatrix}. \]
+  <p>For the other side:</p>
+  <ul>
+  <li>For the product \((\alpha\mathbf{I})\mathbf{A}\) to be valid, the number of columns of \((\alpha\mathbf{I})\) must match the number of rows of <span class="math-nowrap">\(\mathbf{A}\).</span> Since \(\mathbf{A}\) has \(m=2\) rows, our identity matrix \(\mathbf{I}\) must be a \(2 \times 2\) matrix.     Now, we scale this identity matrix by <span class="math-nowrap">\(\alpha=5\).</span>
+\[ \alpha\mathbf{I} = 5 \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 5 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}. \]</li>
+  <li>We compute the product of the scaled identity matrix and <span class="math-nowrap">\(\mathbf{A}\).</span>
+\[ (\alpha\mathbf{I})\mathbf{A} = \begin{bmatrix} 5 &amp; 0 \\ 0 &amp; 5 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 0 &amp; -1 \end{bmatrix}. \]
+<p>Let’s compute the elements of the resulting \(2 \times 3\) matrix:</p>
+\[ \begin{aligned}
+C_{11} &amp;= (5)(1) + (0)(4) = 5 \\
+    C_{12} &amp;= (5)(2) + (0)(0) = 10 \\
+    C_{13} &amp;= (5)(3) + (0)(-1) = 15 \\
+    C_{21} &amp;= (0)(1) + (5)(4) = 20 \\
+    C_{22} &amp;= (0)(2) + (5)(0) = 0 \\
+    C_{23} &amp;= (0)(3) + (5)(-1) = -5
+\end{aligned} \]
+<p>The resulting matrix is <span class="math-nowrap">\(\mathbf{C} = \begin{bmatrix} 5 &amp; 10 &amp; 15 \\ 20 &amp; 0 &amp; -5 \end{bmatrix}\).</span></p></li>
+</ul>
+  <p>Since both calculations yield the exact same matrix, we have demonstrated the equivalence.</p>
+</div>
+
+<div class="book-env book-example" id="ex-3-9" data-env-kind="Example" data-env-num="3.9" data-env-title="Diagonal Matrix Multiplication">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.9</span> (Diagonal Matrix Multiplication).</strong> We want to demonstrate that multiplying a vector \(\mathbf{x}\) by a diagonal matrix \(\mathbf{D}\) is computationally equivalent to performing an element-wise multiplication between the diagonal entries of \(\mathbf{D}\) and the elements of <span class="math-nowrap">\(\mathbf{x}\).</span></p>
+  <p>Let the diagonal matrix be \(\mathbf{D} = \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 0.5 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} 10 \\ 4 \\ 6 \end{bmatrix}\).</span> We compute the product using the standard row-wise (inner product) view.</p>
+  \[ \begin{aligned}
+\mathbf{y} = \mathbf{D}\mathbf{x} &amp;= \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 0.5 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{bmatrix} \begin{bmatrix} 10 \\ 4 \\ 6 \end{bmatrix} \\
+&amp;= \begin{bmatrix} (2)(10) + (0)(4) + (0)(6) \\ (0)(10) + (0.5)(4) + (0)(6) \\ (0)(10) + (0)(4) + (-1)(6) \end{bmatrix} \\
+&amp;= \begin{bmatrix} 20 \\ 2 \\ -6 \end{bmatrix}.
+\end{aligned} \]
+  <p>For the element-wise multiplication, first we extract the diagonal elements of \(\mathbf{D}\) into a vector, let’s call it <span class="math-nowrap">\(\mathbf{d}\).</span></p>
+  \[ \mathbf{d} = \text{diag}(\mathbf{D}) = \begin{bmatrix} 2 \\ 0.5 \\ -1 \end{bmatrix}. \]
+  <p>Next, we perform an element-wise product (also known as the Hadamard product, often denoted by <span class="math-nowrap">\(\odot\))</span> between the vectors \(\mathbf{d}\) and <span class="math-nowrap">\(\mathbf{x}\).</span></p>
+  \[ \mathbf{y} = \mathbf{d} \odot \mathbf{x} = \begin{bmatrix} 2 \\ 0.5 \\ -1 \end{bmatrix} \odot \begin{bmatrix} 10 \\ 4 \\ 6 \end{bmatrix} = \begin{bmatrix} 2 \cdot 10 \\ 0.5 \cdot 4 \\ -1 \cdot 6 \end{bmatrix} = \begin{bmatrix} 20 \\ 2 \\ -6 \end{bmatrix}. \]
+</div>
+
+<p>Both methods yield the exact same result. The key takeaway is that the sparse structure of the diagonal matrix simplifies the general matrix-vector multiplication (an \(O(p^2)\) operation for a dense square matrix) into a much more efficient element-wise product (an \(O(p)\) operation).</p>
+
+<p>This equivalence is the mathematical foundation for adaptive optimization methods widely used in AI. In particular, we have seen that the basic update rule for gradient descent is:</p>
+
+\[ \mathbf{x}_{k+1} = \mathbf{x}_k - \eta \cdot \nabla f(\mathbf{x}_k). \]
+
+<p>Here, \(\eta\) is a single scalar learning rate. This means every parameter (or coordinate) in the vector \(\mathbf{x}_k\) is updated with the same step size, scaled only by its corresponding gradient entry in <span class="math-nowrap">\(\nabla f(\mathbf{x}_k)\).</span></p>
+
+<p>In many complex optimization problems, however, the loss function’s landscape is not uniform. It might be very steep along one coordinate direction but very flat along another. Thus, for a steep direction, a large step size <span class="math-nowrap">(\(\eta\))</span> could cause the optimizer to overshoot the minimum and become unstable. In contrast, for a flat direction, the same small step size would lead to painfully slow progress. The ideal solution is to use a different step size for each coordinate: a small step for the steep directions and a large step for the flat ones.</p>
+
+<p>We can achieve this by replacing the scalar step size \(\eta\) with a vector of step sizes, <span class="math-nowrap">\(\boldsymbol{\eta}_{\text{vec}} = [\eta_1, \eta_2, \dots, \eta_p]^\top\).</span> The update rule then becomes an element-wise product:</p>
+
+\[ \mathbf{x}_{k+1} = \mathbf{x}_k - \boldsymbol{\eta}_{\text{vec}} \odot \nabla f(\mathbf{x}_k) \]
+
+<p>Based on the equivalence we just demonstrated, this is identical to writing the update in matrix form:</p>
+
+\[ \mathbf{x}_{k+1} = \mathbf{x}_k - \mathbf{D}_{\eta} \nabla f(\mathbf{x}_k), \]
+
+<p>where \(\mathbf{D}_{\eta}\) is a diagonal matrix with the individual step sizes on its diagonal:</p>
+
+\[ \mathbf{D}_{\eta} = \begin{bmatrix} \eta_1 &amp; 0 &amp; \dots &amp; 0 \\ 0 &amp; \eta_2 &amp; \dots &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; 0 &amp; \dots &amp; \eta_p \end{bmatrix}. \]
+
+<p>This formalizes the idea of per-coordinate scaling. Advanced optimization algorithms used to train deep neural networks, such as AdaGrad, RMSprop, and Adam, are built on this principle. At each step, they dynamically compute an effective diagonal matrix of step sizes based on the history of the gradients. This allows them to “adapt” the learning rate for each individual weight in the neural network, taking small, careful steps for sensitive parameters and larger, more confident steps for others, leading to significantly faster and more reliable convergence.</p>
+
+<div class="book-env book-example" id="ex-3-10" data-env-kind="Example" data-env-num="3.10" data-env-title="The Challenge of an Anisotropic Loss Function">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.10</span> (The Challenge of an Anisotropic Loss Function).</strong> This example demonstrates the practical power of per-coordinate scaling. We will show how a single, scalar learning rate can struggle with an imbalanced optimization problem, while adaptive, per-coordinate rates can converge much more effectively.</p>
+  <p>Consider the task of finding the minimum of a simple 2D quadratic function. This function is highly <em>anisotropic</em>, meaning it forms a long, narrow valley: it is very steep in one direction and very flat in another. Consider the objective function: <span class="math-nowrap">\(f(\mathbf{x}) = 50x_1^2 + 0.5x_2^2\).</span> For this function, the true minimum is: \(\mathbf{x}^\star = \begin{bmatrix} 0 \\ 0 \end{bmatrix}\) (why?) Then, the gradient can be computed as:</p>
+  \[ \nabla f(\mathbf{x}) = \begin{bmatrix} \frac{\partial f}{\partial x_1} \\ \frac{\partial f}{\partial x_2} \end{bmatrix} = \begin{bmatrix} 100x_1 \\ x_2 \end{bmatrix}. \]
+  <p>For a starting point <span class="math-nowrap">\(\mathbf{x}_0 = \begin{bmatrix} 1 \\ 10 \end{bmatrix}\),</span> the initial function value is <span class="math-nowrap">\(f(\mathbf{x}_0) = 50(1)^2 + 0.5(10)^2 = 50 + 50 = 100\).</span> Notice the imbalance: the gradient’s first component is 100 times more sensitive to its input \(x_1\) than the second component is to <span class="math-nowrap">\(x_2\).</span> This imbalance creates the narrow valley shape.</p>
+  <p>Assume the standard Gradient Descent method with a single scalar step size. The update rule is <span class="math-nowrap">\(\mathbf{x}_{k+1} = \mathbf{x}_k - \eta \cdot \nabla f(\mathbf{x}_k)\).</span> To ensure stability, we must choose a very small step size <span class="math-nowrap">\(\eta\).</span> If it is too large, the update for the steep \(x_1\) direction will “overshoot” the minimum and diverge. The stability is dictated by the largest gradient component, so we are forced to pick a small value, say <span class="math-nowrap">\(\eta = 0.015\).</span></p>
+  <p><strong class="book-paragraph">Iteration 1:</strong></p>
+  <ul>
+  <li>Initial Gradient: <span class="math-nowrap">\(\nabla f(\mathbf{x}_0) = \begin{bmatrix} 100 \cdot 1 \\ 10 \end{bmatrix} = \begin{bmatrix} 100 \\ 10 \end{bmatrix}\).</span></li>
+  <li>Update:
+\[ \mathbf{x}_1 = \begin{bmatrix} 1 \\ 10 \end{bmatrix} - 0.015 \begin{bmatrix} 100 \\ 10 \end{bmatrix} = \begin{bmatrix} 1 - 1.5 \\ 10 - 0.15 \end{bmatrix} = \begin{bmatrix} -0.5 \\ 9.85 \end{bmatrix}. \]</li>
+  <li>New Function Value: <span class="math-nowrap">\(f(\mathbf{x}_1) = 50(-0.5)^2 + 0.5(9.85)^2 = 12.5 + 48.51125 = 61.01125\).</span></li>
+</ul>
+  <p><strong class="book-paragraph">Iteration 2:</strong></p>
+  <ul>
+  <li>New Gradient: <span class="math-nowrap">\(\nabla f(\mathbf{x}_1) = \begin{bmatrix} 100 \cdot (-0.5) \\ 9.85 \end{bmatrix} = \begin{bmatrix} -50 \\ 9.85 \end{bmatrix}\).</span></li>
+  <li>Update:
+\[ \mathbf{x}_2 = \begin{bmatrix} -0.5 \\ 9.85 \end{bmatrix} - 0.015 \begin{bmatrix} -50 \\ 9.85 \end{bmatrix} = \begin{bmatrix} 0.25 \\ 9.70225 \end{bmatrix}. \]</li>
+  <li>New Function Value: <span class="math-nowrap">\(f(\mathbf{x}_2) = 50(0.25)^2 + 0.5(9.70225)^2 = 3.125 + 47.0668 \approx 50.1918\).</span></li>
+</ul>
+  <p>After two iterations, the \(x_1\) coordinate is oscillating and slowly converging toward 0 <span class="math-nowrap">(\(1 \to -0.5 \to 0.25\)).</span> However, the \(x_2\) coordinate is making painfully slow progress <span class="math-nowrap">(\(10 \to 9.85 \to 9.70\)).</span> The small step size required by the steep \(x_1\) direction cripples the progress in the flat \(x_2\) direction.</p>
+  <p>Let’s now focus on per-coordinate Gradient Descent. The update rule is <span class="math-nowrap">\(\mathbf{x}_{k+1} = \mathbf{x}_k - \mathbf{D}_{\eta} \nabla f(\mathbf{x}_k)\),</span> which is equivalent to an element-wise product <span class="math-nowrap">\(\mathbf{x}_{k+1} = \mathbf{x}_k - \boldsymbol{\eta}_{\text{vec}} \odot \nabla f(\mathbf{x}_k)\).</span></p>
+  <p>We can now choose different step sizes for each coordinate. We’ll use the same small step for the steep \(x_1\) direction but a much larger, more aggressive step for the flat \(x_2\) direction. Let’s choose the vector of step sizes <span class="math-nowrap">\(\boldsymbol{\eta}_{\text{vec}} = \begin{bmatrix} 0.015 \\ 0.5 \end{bmatrix}\).</span> This corresponds to the diagonal matrix <span class="math-nowrap">\(\mathbf{D}_{\eta} = \begin{bmatrix} 0.015 &amp; 0 \\ 0 &amp; 0.5 \end{bmatrix}\).</span></p>
+  <p><strong class="book-paragraph">Iteration 1:</strong></p>
+  <ul>
+  <li>Initial Gradient: <span class="math-nowrap">\(\nabla f(\mathbf{x}_0) = \begin{bmatrix} 100 \\ 10 \end{bmatrix}\).</span></li>
+  <li>Update:
+\[ \mathbf{x}_1 = \begin{bmatrix} 1 \\ 10 \end{bmatrix} - \begin{bmatrix} 0.015 \\ 0.5 \end{bmatrix} \odot \begin{bmatrix} 100 \\ 10 \end{bmatrix} = \begin{bmatrix} 1 - 1.5 \\ 10 - 5 \end{bmatrix} = \begin{bmatrix} -0.5 \\ 5 \end{bmatrix}. \]</li>
+  <li>New Function Value: <span class="math-nowrap">\(f(\mathbf{x}_1) = 50(-0.5)^2 + 0.5(5)^2 = 12.5 + 12.5 = 25\).</span></li>
+</ul>
+  <p><strong class="book-paragraph">Iteration 2:</strong></p>
+  <ul>
+  <li>New Gradient: <span class="math-nowrap">\(\nabla f(\mathbf{x}_1) = \begin{bmatrix} 100 \cdot (-0.5) \\ 5 \end{bmatrix} = \begin{bmatrix} -50 \\ 5 \end{bmatrix}\).</span></li>
+  <li>Update:
+\[ \mathbf{x}_2 = \begin{bmatrix} -0.5 \\ 5 \end{bmatrix} - \begin{bmatrix} 0.015 \\ 0.5 \end{bmatrix} \odot \begin{bmatrix} -50 \\ 5 \end{bmatrix} =  \begin{bmatrix} 0.25 \\ 2.5 \end{bmatrix}. \]</li>
+  <li>New Function Value: <span class="math-nowrap">\(f(\mathbf{x}_2) = 50(0.25)^2 + 0.5(2.5)^2 = 3.125 + 3.125 = 6.25\).</span></li>
+</ul>
+  <p>Thus, by using a learning rate adapted to the geometry of each coordinate, the per-coordinate method reduced the function value far more significantly.</p>
+  <figure class="book-table-wrap" id="tab-3-1" data-title="Comparison of function values after two iterations of gradient descent.">
+  <figcaption><strong data-ui>Table 3.1:</strong> Comparison of function values after two iterations of gradient descent.</figcaption>
+  <div class="book-table-scroll"><table class="book-table">
+  <tr><th style="text-align:left"><strong>Iter.</strong></th><th style="text-align:center"><strong>Scalar \(\eta\) <span class="math-nowrap">(\(f(\mathbf{x})\))</span></strong></th><th style="text-align:center"><strong>\(\boldsymbol{\eta}_{\text{vec}}\) <span class="math-nowrap">(\(f(\mathbf{x})\))</span></strong></th></tr>
+  <tr><td style="text-align:left">0</td><td style="text-align:center">100</td><td style="text-align:center">100</td></tr>
+  <tr><td style="text-align:left">1</td><td style="text-align:center">61.01</td><td style="text-align:center">25</td></tr>
+  <tr><td style="text-align:left">2</td><td style="text-align:center">50.19</td><td style="text-align:center">6.25</td></tr>
+</table></div>
+</figure>
+  <p>This toy example perfectly illustrates why modern optimizers like Adam, AdaGrad, and RMSprop, which dynamically build an effective diagonal matrix of learning rates, are the default choice for training deep neural networks. They automate the process of adapting to the thousands or millions of different sensitivities found in a complex loss landscape, allowing for much faster and more robust convergence.</p>
+</div>
+</div>
+
+<section id="session-anisotropic-gd" class="code-session" style="--cs-row: 5" data-code-session="anisotropic-gd" data-ui aria-labelledby="cs-anisotropic-gd-title">
+  <div class="cs-inner">
+    <div class="cs-header">
+      <div class="cs-header-top">
+        <span class="cs-eyebrow">Code session · Example 3.10</span>
+        <a class="cs-skip-link" href="#sec-3-3">Skip to Section 3.3</a>
+      </div>
+      <h3 id="cs-anisotropic-gd-title" class="cs-title">One step size or one per coordinate</h3>
+      <p class="cs-intro">Example 3.10's two runs of gradient descent from (1, 10), carried on for 30 steps: one step size, 0.015, for both coordinates, or 0.015 for the steep coordinate and 0.5 for the flat one.</p>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-code-pane">
+        <div class="cs-pane-bar">
+          <details class="cb-setup">
+            <summary>show setup</summary>
+            <pre class="cb-setup-code" data-code-setup="anisotropic-gd"><code>import numpy as np</code></pre>
+          </details>
+          <button type="button" class="cb-btn" data-copy-code="anisotropic-gd" aria-label="Copy anisotropic gradient descent code">Copy code</button>
+        </div>
+        <pre class="cb-pre cs-pre" data-code="anisotropic-gd"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>f = lambda x: 50 * x[0] ** 2 + 0.5 * x[1] ** 2</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>grad = lambda x: np.array([100 * x[0], x[1]])</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>steps = {"scalar": 0.015, "per-coordinate": np.array([0.015, 0.5])}</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>vals = {}</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>for name, eta in steps.items():</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>    x = np.array([1.0, 10.0])</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>    vals[name] = [f(x)]</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>    for k in range(30):</span>
+<span class="cb-code-line" data-line="9"><span class="cb-ln" data-ln>9</span>        x = x - eta * grad(x)              # eta * grad is entrywise</span>
+<span class="cb-code-line" data-line="10"><span class="cb-ln" data-ln>10</span>        vals[name].append(f(x))</span>
+<span class="cb-code-line" data-line="11"><span class="cb-ln" data-ln>11</span>    v = vals[name]</span>
+<span class="cb-code-line" data-line="12"><span class="cb-ln" data-ln>12</span>    print(f"{name:15} f = {v[0]:.2f}, {v[1]:.2f}, {v[2]:.2f}, ...  after 30 steps {v[30]:.3g}")</span></code></pre>
+      </div>
+
+      <div class="cs-output-box">
+        <span class="cs-pane-label">Recorded output</span>
+        <pre class="cs-stdout" data-code-output="anisotropic-gd">scalar          f = 100.00, 61.01, 50.19, ...  after 30 steps 20.2
+per-coordinate  f = 100.00, 25.00, 6.25, ...  after 30 steps 8.67e-17</pre>
+      </div>
+
+      <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="anisotropic-gd" viewBox="0 0 520 276" role="img" aria-label="Log-scale chart of objective f over 30 gradient descent steps comparing one step size 0.015 with per-coordinate step sizes 0.015 and 0.5">
+  <rect x="72.0" y="20.0" width="420.0" height="203.0" class="cs-plot-bg" />
+  <line x1="72.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="64.0" y="226.5" text-anchor="end" class="cs-tick">10⁻¹⁸</text>
+  <line x1="72.0" y1="194.0" x2="492.0" y2="194.0" class="cs-gridline" />
+  <text x="64.0" y="197.5" text-anchor="end" class="cs-tick">10⁻¹⁵</text>
+  <line x1="72.0" y1="165.0" x2="492.0" y2="165.0" class="cs-gridline" />
+  <text x="64.0" y="168.5" text-anchor="end" class="cs-tick">10⁻¹²</text>
+  <line x1="72.0" y1="136.0" x2="492.0" y2="136.0" class="cs-gridline" />
+  <text x="64.0" y="139.5" text-anchor="end" class="cs-tick">10⁻⁹</text>
+  <line x1="72.0" y1="107.0" x2="492.0" y2="107.0" class="cs-gridline" />
+  <text x="64.0" y="110.5" text-anchor="end" class="cs-tick">10⁻⁶</text>
+  <line x1="72.0" y1="78.0" x2="492.0" y2="78.0" class="cs-gridline" />
+  <text x="64.0" y="81.5" text-anchor="end" class="cs-tick">10⁻³</text>
+  <line x1="72.0" y1="49.0" x2="492.0" y2="49.0" class="cs-gridline" />
+  <text x="64.0" y="52.5" text-anchor="end" class="cs-tick">1</text>
+  <line x1="72.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="64.0" y="23.5" text-anchor="end" class="cs-tick">10³</text>
+  <line x1="72.0" y1="20.0" x2="72.0" y2="223.0" class="cs-gridline" />
+  <text x="72.0" y="241.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="142.0" y1="20.0" x2="142.0" y2="223.0" class="cs-gridline" />
+  <text x="142.0" y="241.0" text-anchor="middle" class="cs-tick">5</text>
+  <line x1="212.0" y1="20.0" x2="212.0" y2="223.0" class="cs-gridline" />
+  <text x="212.0" y="241.0" text-anchor="middle" class="cs-tick">10</text>
+  <line x1="282.0" y1="20.0" x2="282.0" y2="223.0" class="cs-gridline" />
+  <text x="282.0" y="241.0" text-anchor="middle" class="cs-tick">15</text>
+  <line x1="352.0" y1="20.0" x2="352.0" y2="223.0" class="cs-gridline" />
+  <text x="352.0" y="241.0" text-anchor="middle" class="cs-tick">20</text>
+  <line x1="422.0" y1="20.0" x2="422.0" y2="223.0" class="cs-gridline" />
+  <text x="422.0" y="241.0" text-anchor="middle" class="cs-tick">25</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">30</text>
+  <text x="16" y="121.5" text-anchor="middle" transform="rotate(-90 16 121.5)" class="cs-axis-title">f(x) (log scale)</text>
+  <text x="282.0" y="264" text-anchor="middle" class="cs-axis-title">step k</text>
+  <polyline points="72.0,29.7 86.0,31.7 100.0,32.6 114.0,32.9 128.0,33.1 142.0,33.2 156.0,33.3 170.0,33.5 184.0,33.6 198.0,33.7 212.0,33.8 226.0,34.0 240.0,34.1 254.0,34.2 268.0,34.4 282.0,34.5 296.0,34.6 310.0,34.7 324.0,34.9 338.0,35.0 352.0,35.1 366.0,35.2 380.0,35.4 394.0,35.5 408.0,35.6 422.0,35.7 436.0,35.9 450.0,36.0 464.0,36.1 478.0,36.3 492.0,36.4" class="cs-line-loop" fill="none" />
+  <circle cx="72.0" cy="29.7" r="3.5" class="cs-dot-loop" />
+  <circle cx="142.0" cy="33.2" r="3.5" class="cs-dot-loop" />
+  <circle cx="212.0" cy="33.8" r="3.5" class="cs-dot-loop" />
+  <circle cx="282.0" cy="34.5" r="3.5" class="cs-dot-loop" />
+  <circle cx="352.0" cy="35.1" r="3.5" class="cs-dot-loop" />
+  <circle cx="422.0" cy="35.7" r="3.5" class="cs-dot-loop" />
+  <circle cx="492.0" cy="36.4" r="3.5" class="cs-dot-loop" />
+  <text x="268.0" y="54.4" text-anchor="start" class="cs-series-label cs-series-loop">one step size (η = 0.015)</text>
+  <polyline points="72.0,29.7 86.0,35.5 100.0,41.3 114.0,47.1 128.0,52.9 142.0,58.8 156.0,64.6 170.0,70.4 184.0,76.2 198.0,82.0 212.0,87.9 226.0,93.7 240.0,99.5 254.0,105.3 268.0,111.1 282.0,117.0 296.0,122.8 310.0,128.6 324.0,134.4 338.0,140.2 352.0,146.1 366.0,151.9 380.0,157.7 394.0,163.5 408.0,169.3 422.0,175.2 436.0,181.0 450.0,186.8 464.0,192.6 478.0,198.4 492.0,204.3" class="cs-line-numpy" fill="none" />
+  <circle cx="72.0" cy="29.7" r="3.5" class="cs-dot-numpy" />
+  <circle cx="142.0" cy="58.8" r="3.5" class="cs-dot-numpy" />
+  <circle cx="212.0" cy="87.9" r="3.5" class="cs-dot-numpy" />
+  <circle cx="282.0" cy="117.0" r="3.5" class="cs-dot-numpy" />
+  <circle cx="352.0" cy="146.1" r="3.5" class="cs-dot-numpy" />
+  <circle cx="422.0" cy="175.2" r="3.5" class="cs-dot-numpy" />
+  <circle cx="492.0" cy="204.3" r="3.5" class="cs-dot-numpy" />
+  <text x="268.0" y="141.0" text-anchor="end" class="cs-series-label cs-series-numpy">per-coordinate (0.015, 0.5)</text>
+</svg>
+      </div>
+
+      <div class="cs-notes-pane">
+        <p class="cs-caption">f against step, on a log scale. The first three values of each run are Table 3.1. Both runs take the same step along the steep coordinate, which halves and flips sign at every step. With one shared step size the flat coordinate shrinks by only 1.5% per step, so f is still 20.2 after 30 steps. With its own step of 0.5 the flat coordinate halves too, and f is divided by 4 at every step.</p>
+        <p class="cs-provenance">Recorded on an Apple M1 Max laptop, macOS 26.6.2, Python 3.13.7, NumPy 2.4.6, 2026-11-30.</p>
+      </div>
+    </div>
+
+    <div class="cs-footer">
+      <a class="cs-continue-link" href="#sec-3-3">Continue reading: 3.3 Revisiting Key Concepts with Matrix Notation</a>
+    </div>
+  </div>
+</section>
+
+<div class="flow-prose flow-prose-after-session" style="--prose-row: 6">
+<h2 id="sec-3-3" data-title="Revisiting Key Concepts with Matrix Notation"><span class="sec-num" data-ui>3.3</span> Revisiting Key Concepts with Matrix Notation</h2>
+
+<p>Now that we have formally defined matrices and the crucial matrix-vector product, we possess a more powerful language to describe the concepts introduced in previous chapters. Revisiting these ideas will reveal how matrices allow us to express complex operations on entire datasets in a compact and computationally efficient manner.</p>
+
+<h3 id="sec-3-3-1" data-title="Revisiting 1: Linear Combinations as a Matrix-Vector Product"><span class="sec-num" data-ui>3.3.1</span> Revisiting 1: Linear Combinations as a Matrix-Vector Product</h3>
+
+<p>In Chapter 1, we defined a linear combination of vectors \(\mathbf{x}_1, \dots, \mathbf{x}_p \in \mathbb{R}^m\) with scalars \(\alpha_1, \dots, \alpha_p\) as the sum:</p>
+
+\[ \mathbf{y} = \alpha_1\mathbf{x}_1 + \alpha_2\mathbf{x}_2 + \dots + \alpha_p\mathbf{x}_p. \]
+
+<p>We saw that finding the coefficients \(\alpha_i\) to form a target vector \(\mathbf{y}\) required solving a system of scalar linear equations.</p>
+
+<p><em>The New Perspective with Matrices.</em> Recall the column-wise view of matrix-vector multiplication: the result of \(\mathbf{X}\boldsymbol{\alpha}\) is a linear combination of the columns of <span class="math-nowrap">\(\mathbf{X}\),</span> with coefficients given by the elements of <span class="math-nowrap">\(\boldsymbol{\alpha}\).</span> This allows us to rewrite the entire system in a single, elegant equation.</p>
+
+<p>If we form a matrix \(\mathbf{X}\) by stacking our vectors as its columns, and place the scalars in a vector <span class="math-nowrap">\(\boldsymbol{\alpha}\):</span></p>
+
+\[ \mathbf{X} = \begin{bmatrix} | &amp; | &amp; &amp; | \\ \mathbf{x}_1 &amp; \mathbf{x}_2 &amp; \cdots &amp; \mathbf{x}_p \\ | &amp; | &amp; &amp; | \end{bmatrix} \in \mathbb{R}^{m \times p}, \quad \boldsymbol{\alpha} = \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_p \end{bmatrix} \in \mathbb{R}^p, \]
+
+<p>then the linear combination is precisely the matrix-vector product:</p>
+
+\[ \mathbf{y} = \mathbf{X}\boldsymbol{\alpha}. \]
+
+<p>The problem of finding the coefficients to represent \(\mathbf{y}\) is now transformed into the problem of solving the linear system \(\mathbf{X}\boldsymbol{\alpha} = \mathbf{y}\) for the unknown vector <span class="math-nowrap">\(\boldsymbol{\alpha}\).</span></p>
+
+<div class="book-env book-example" id="ex-3-11" data-env-kind="Example" data-env-num="3.11" data-env-title="Linear Combination as a System">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.11</span> (Linear Combination as a System).</strong> Let’s revisit the example of expressing \(\mathbf{y} = \begin{bmatrix} 5 \\ 4 \end{bmatrix}\) as a combination of \(\mathbf{x}_1 = \begin{bmatrix} 2 \\ 0 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{x}_2 = \begin{bmatrix} -1 \\ 2 \end{bmatrix}\).</span></p>
+  <p><em>Old Formulation (System of Equations):</em></p>
+  \[ \begin{aligned}
+2\alpha_1 - \alpha_2 &amp;= 5 \\
+0\alpha_1 + 2\alpha_2 &amp;= 4
+\end{aligned} \]
+  <p><em>New Formulation (Matrix-Vector Equation):</em> We construct the matrix \(\mathbf{X} = \begin{bmatrix} 2 &amp; -1 \\ 0 &amp; 2 \end{bmatrix}\) and the vector <span class="math-nowrap">\(\boldsymbol{\alpha} = \begin{bmatrix} \alpha_1 \\ \alpha_2 \end{bmatrix}\).</span> The problem becomes:</p>
+  \[ \begin{bmatrix} 2 &amp; -1 \\ 0 &amp; 2 \end{bmatrix} \begin{bmatrix} \alpha_1 \\ \alpha_2 \end{bmatrix} = \begin{bmatrix} 5 \\ 4 \end{bmatrix}. \]
+  <p>This compact notation represents the exact same system of equations but is far cleaner and more amenable to computational linear algebra techniques.</p>
+</div>
+
+<h3 id="sec-3-3-2" data-title="Revisiting 2: The Least-Squares Problem in Matrix Form"><span class="sec-num" data-ui>3.3.2</span> Revisiting 2: The Least-Squares Problem in Matrix Form</h3>
+
+<p>We formulated the least-squares objective as a sum over \(n\) individual data points <span class="math-nowrap">\((\mathbf{a}_i, y_i)\):</span></p>
+
+\[ f(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n (y_i - \mathbf{a}_i^\top \mathbf{w})^2. \]
+
+<p>The gradient was similarly a sum over all data points:</p>
+
+\[ \nabla f(\mathbf{w}) = \frac{-2}{n} \sum_{i=1}^n (y_i - \mathbf{a}_i^\top\mathbf{w})\mathbf{a}_i. \]
+
+<p><em>The New Perspective with Matrices.</em> Let’s assemble our entire dataset into a single data matrix \(\mathbf{A}\) and a vector of outcomes <span class="math-nowrap">\(\mathbf{y}\).</span> Each row of \(\mathbf{A}\) is one of our feature vectors <span class="math-nowrap">\(\mathbf{a}_i^\top\).</span></p>
+
+\[ \mathbf{A} = \begin{bmatrix} \text{--- } \mathbf{a}_1^\top \text{ ---} \\ \text{--- } \mathbf{a}_2^\top \text{ ---} \\ \vdots \\ \text{--- } \mathbf{a}_n^\top \text{ ---} \end{bmatrix} \in \mathbb{R}^{n \times p}, \quad \mathbf{y} = \begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{bmatrix} \in \mathbb{R}^n. \]
+
+<p>Now, consider the matrix-vector product <span class="math-nowrap">\(\mathbf{A}\mathbf{w}\).</span> The <span class="math-nowrap">\(i\)-th</span> element of this resulting vector is the inner product of the <span class="math-nowrap">\(i\)-th</span> row of \(\mathbf{A}\) with <span class="math-nowrap">\(\mathbf{w}\),</span> which is precisely <span class="math-nowrap">\(\mathbf{a}_i^\top \mathbf{w}\).</span> Therefore, the product \(\mathbf{A}\mathbf{w}\) is a single vector containing all \(n\) of our model’s predictions:</p>
+
+\[ \mathbf{A}\mathbf{w} = \begin{bmatrix} \mathbf{a}_1^\top \mathbf{w} \\ \mathbf{a}_2^\top \mathbf{w} \\ \vdots \\ \mathbf{a}_n^\top \mathbf{w} \end{bmatrix} = \hat{\mathbf{y}}. \]
+
+<p>The difference between the true outcomes and our predictions is now a single vector subtraction, creating the <em>residual vector</em> <span class="math-nowrap">\(\mathbf{r} = \mathbf{y} - \mathbf{A}\mathbf{w}\).</span> The sum of squared errors, <span class="math-nowrap">\(\sum (y_i - \hat{y}_i)^2\),</span> is simply the squared <span class="math-nowrap">\(\ell_2\)-norm</span> of this residual vector, <span class="math-nowrap">\(\|\mathbf{r}\|_2^2\).</span></p>
+
+<p><em>Rewritten Objective:</em></p>
+
+\[ f(\mathbf{w}) = \frac{1}{n} \|\mathbf{y} - \mathbf{A}\mathbf{w}\|_2^2. \]
+
+<p><em>Rewritten Gradient:</em> The summation form of the gradient can also be expressed compactly. It can be shown that it is equivalent to:</p>
+
+\[ \nabla f(\mathbf{w}) = \frac{-2}{n} \mathbf{A}^\top (\mathbf{y} - \mathbf{A}\mathbf{w}). \]
+
+<p>This matrix form is not only more elegant but is also how these computations are implemented in practice. Software libraries like NumPy can compute the matrix-vector products and matrix transpositions far more efficiently than an explicit loop over the data points.</p>
+
+<h3 id="sec-3-3-3" data-title="Revisiting 3: Generalizing Quadratic Functions"><span class="sec-num" data-ui>3.3.3</span> Revisiting 3: Generalizing Quadratic Functions</h3>
+
+<p>In Chapter 1, we introduced a simple multivariate quadratic function of the form:</p>
+
+\[ f(\mathbf{x}) = \frac{1}{2}\langle \mathbf{x}, \mathbf{x} \rangle - \langle \mathbf{b}, \mathbf{x} \rangle = \frac{1}{2}\|\mathbf{x}\|_2^2 - \mathbf{b}^\top\mathbf{x}. \]
+
+<p>We showed that this function has a “bowl” shape with circular level sets, and its minimum is at <span class="math-nowrap">\(\mathbf{x}^\star=\mathbf{b}\).</span> The term \(\langle \mathbf{x}, \mathbf{x} \rangle\) can be written in matrix notation as <span class="math-nowrap">\(\mathbf{x}^\top\mathbf{I}\mathbf{x}\),</span> where \(\mathbf{I}\) is the identity matrix. This reveals that our simple quadratic was a special case where the curvature is uniform in all directions.</p>
+
+<p><em>The New Perspective with Matrices.</em> We can generalize this by replacing the identity matrix \(\mathbf{I}\) with any symmetric matrix <span class="math-nowrap">\(\mathbf{H} \in \mathbb{R}^{p \times p}\).</span> This gives us the <em>general quadratic form</em>:</p>
+
+\[ f(\mathbf{x}) = \frac{1}{2}\mathbf{x}^\top\mathbf{H}\mathbf{x} - \mathbf{b}^\top\mathbf{x}. \]
+
+<p>This is a much richer class of functions. The matrix \(\mathbf{H}\) controls the curvature of the function.</p>
+
+<ul>
+  <li>If <span class="math-nowrap">\(\mathbf{H} = \mathbf{I}\),</span> we recover our original function with circular level sets.</li>
+  <li>If \(\mathbf{H}\) is a diagonal matrix with unequal positive entries (like in the anisotropic gradient descent example), the level sets become ellipses aligned with the coordinate axes. The function is steeper in the directions corresponding to larger diagonal entries.</li>
+  <li>If \(\mathbf{H}\) is a non-diagonal symmetric matrix with \(\mathbf{x}^\top\mathbf{H}\mathbf{x} &gt; 0\) for every <span class="math-nowrap">\(\mathbf{x} \neq \mathbf{0}\),</span> the level sets are rotated ellipses.</li>
+</ul>
+
+<p>This general form is fundamental to optimization. The minimum of this function (if it exists) occurs where the gradient is zero. The gradient of this general form is <span class="math-nowrap">\(\nabla f(\mathbf{x}) = \mathbf{H}\mathbf{x} - \mathbf{b}\).</span> Setting it to zero gives the linear system <span class="math-nowrap">\(\mathbf{H}\mathbf{x} = \mathbf{b}\),</span> whose solution is the minimizer. We will discuss this further in the optimization sections.</p>
+
+<h3 id="sec-3-3-4" data-title="Revisiting 4: The Second-Order Taylor Approximation"><span class="sec-num" data-ui>3.3.4</span> Revisiting 4: The Second-Order Taylor Approximation</h3>
+
+<p>We introduced the first-order multivariate Taylor approximation:</p>
+
+\[ f(\mathbf{x}) \approx f(\mathbf{x}_0) + \langle \nabla f(\mathbf{x}_0), \mathbf{x}-\mathbf{x}_0 \rangle. \]
+
+<p>We mentioned that a more accurate, second-order approximation existed but did not have the tools to define it properly.</p>
+
+<p><em>The New Perspective with Matrices.</em> The second-order term captures the function’s curvature. This curvature is described by the <em>Hessian matrix</em>, which is the matrix of all second partial derivatives, denoted \(\mathbf{H}\) or <span class="math-nowrap">\(\nabla^2 f(\mathbf{x})\).</span> For \(p\) variables, the Hessian is a \(p \times p\) symmetric matrix:</p>
+
+\[ H_{ij} = \left(\nabla^2 f(\mathbf{x})\right)_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j}. \]
+
+<p>With the Hessian defined, we can now write the full <em>second-order Taylor approximation</em>:</p>
+
+\[ f(\mathbf{x}) \approx f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)^\top (\mathbf{x}-\mathbf{x}_0) + \frac{1}{2}(\mathbf{x}-\mathbf{x}_0)^\top \mathbf{H}_0 (\mathbf{x}-\mathbf{x}_0), \]
+
+<p>where \(\mathbf{H}_0 = \nabla^2 f(\mathbf{x}_0)\) is the Hessian evaluated at the center point <span class="math-nowrap">\(\mathbf{x}_0\).</span></p>
+
+<p>This is a profound connection: <em>the local, second-order approximation of any smooth multivariate function is a general quadratic function</em>. This means that by understanding the simple quadratic form \(f(\mathbf{x}) = \frac{1}{2}\mathbf{x}^\top\mathbf{H}\mathbf{x} - \mathbf{b}^\top\mathbf{x}\) (see <em>Revisiting 3</em>), we gain deep insight into the local behavior of much more complex functions that we seek to optimize in AI. Advanced optimization methods, like Newton’s method, are derived by directly minimizing this local quadratic model at each step.</p>
+
+<h2 id="sec-3-4" data-title="Matrix-Matrix Multiplication"><span class="sec-num" data-ui>3.4</span> Matrix-Matrix Multiplication</h2>
+
+<p>The product of an \(m \times n\) matrix \(\mathbf{A}\) and an \(n \times p\) matrix \(\mathbf{B}\) is an \(m \times p\) matrix <span class="math-nowrap">\(\mathbf{C}\).</span> The number of columns in the first matrix must match the number of rows in the second. Each element \(C_{ij}\) of the resulting matrix is the inner product of the <span class="math-nowrap">\(i\)-th</span> row of \(\mathbf{A}\) and the <span class="math-nowrap">\(j\)-th</span> column of <span class="math-nowrap">\(\mathbf{B}\):</span></p>
+
+\[ C_{ij} = \sum_{k=1}^n A_{ik} B_{kj}. \]
+
+<p>To visualize this operation, we can represent the matrices by their constituent rows and columns. Let the rows of \(\mathbf{A}\) be denoted by \(\mathbf{a}_{i,:}^\top\) and the columns of \(\mathbf{B}\) by <span class="math-nowrap">\(\mathbf{b}_{:,j}\).</span></p>
+
+\[ \mathbf{A} = \begin{bmatrix}
+\text{--- } \mathbf{a}_{1,:}^\top \text{ ---} \\
+\text{--- } \mathbf{a}_{2,:}^\top \text{ ---} \\
+\vdots \\
+\text{--- } \mathbf{a}_{m,:}^\top \text{ ---}
+\end{bmatrix}, \quad
+\mathbf{B} = \begin{bmatrix}
+| &amp; | &amp; &amp; | \\
+\mathbf{b}_{:,1} &amp; \mathbf{b}_{:,2} &amp; \cdots &amp; \mathbf{b}_{:,p} \\
+| &amp; | &amp; &amp; |
+\end{bmatrix}. \]
+
+<p>The resulting matrix \(\mathbf{C} = \mathbf{A}\mathbf{B}\) is then constructed by filling each entry \((i, j)\) with the inner product of the corresponding row from \(\mathbf{A}\) and column from <span class="math-nowrap">\(\mathbf{B}\):</span></p>
+
+\[ \mathbf{C} = \begin{bmatrix}
+\langle \mathbf{a}_{1,:}, \mathbf{b}_{:,1} \rangle &amp; \langle \mathbf{a}_{1,:}, \mathbf{b}_{:,2} \rangle &amp; \cdots &amp; \langle \mathbf{a}_{1,:}, \mathbf{b}_{:,p} \rangle \\
+\langle \mathbf{a}_{2,:}, \mathbf{b}_{:,1} \rangle &amp; \langle \mathbf{a}_{2,:}, \mathbf{b}_{:,2} \rangle &amp; \cdots &amp; \langle \mathbf{a}_{2,:}, \mathbf{b}_{:,p} \rangle \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+\langle \mathbf{a}_{m,:}, \mathbf{b}_{:,1} \rangle &amp; \langle \mathbf{a}_{m,:}, \mathbf{b}_{:,2} \rangle &amp; \cdots &amp; \langle \mathbf{a}_{m,:}, \mathbf{b}_{:,p} \rangle
+\end{bmatrix}. \]
+</div>
+
+<div class="flow-prose" style="--prose-row: 7">
+<div class="book-env station-anchor book-example" id="ex-3-12" data-env-kind="Example" data-env-num="3.12" data-env-title="Matrix-Matrix Product">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.12</span> (Matrix-Matrix Product).</strong> Let \(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{B} = \begin{bmatrix} 5 &amp; 6 \\ 0 &amp; 7 \end{bmatrix}\).</span> The product \(\mathbf{C} = \mathbf{A}\mathbf{B}\) is a \(2 \times 2\) matrix computed as follows:</p>
+  \[ \mathbf{C} = \begin{bmatrix}
+(\text{row 1 of } \mathbf{A}) \cdot (\text{col 1 of } \mathbf{B}) &amp; (\text{row 1 of } \mathbf{A}) \cdot (\text{col 2 of } \mathbf{B}) \\
+(\text{row 2 of } \mathbf{A}) \cdot (\text{col 1 of } \mathbf{B}) &amp; (\text{row 2 of } \mathbf{A}) \cdot (\text{col 2 of } \mathbf{B})
+\end{bmatrix}. \]
+  <p>Calculating each inner product explicitly:</p>
+  <ul>
+  <li><span class="math-nowrap">\(C_{11} = \begin{bmatrix} 1 &amp; 2 \end{bmatrix} \begin{bmatrix} 5 \\ 0 \end{bmatrix} = (1)(5) + (2)(0) = 5\).</span></li>
+  <li><span class="math-nowrap">\(C_{12} = \begin{bmatrix} 1 &amp; 2 \end{bmatrix} \begin{bmatrix} 6 \\ 7 \end{bmatrix} = (1)(6) + (2)(7) = 6 + 14 = 20\).</span></li>
+  <li><span class="math-nowrap">\(C_{21} = \begin{bmatrix} 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 5 \\ 0 \end{bmatrix} = (3)(5) + (4)(0) = 15\).</span></li>
+  <li><span class="math-nowrap">\(C_{22} = \begin{bmatrix} 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 6 \\ 7 \end{bmatrix} = (3)(6) + (4)(7) = 18 + 28 = 46\).</span></li>
+</ul>
+  <p>Assembling these values gives the final matrix:</p>
+  \[ \mathbf{C} = \begin{bmatrix} 5 &amp; 20 \\ 15 &amp; 46 \end{bmatrix}. \]
+</div>
+</div>
+
+<aside id="station-matmul-loops" class="wb-station" style="--wb-row: 7 / 9" data-station data-anchor="ex-3-12" data-station-label="Example 3.12" data-station-title="the triple loop and A @ B" data-ui aria-label="Workbench · Example 3.12: triple loop matrix product">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-3-12">Example 3.12</a>
+    </div>
+    <div data-codebox data-snippet-id="matmul-loops" aria-label="Matrix multiplication triple loop code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">the triple loop and A @ B</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="matmul-loops"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="matmul-loops" aria-label="Copy matrix multiplication triple loop code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="matmul-loops"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>A = np.array([[1, 2], [3, 4]])</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>B = np.array([[5, 6], [0, 7]])</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>C = np.zeros((2, 2))</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>for i in range(2):</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>    for j in range(2):</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>        for k in range(2):</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>            C[i, j] += A[i, k] * B[k, j]</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>print(C)</span>
+<span class="cb-code-line" data-line="9"><span class="cb-ln" data-ln>9</span>print(A @ B)</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="matmul-loops">[[ 5. 20.]
+ [15. 46.]]
+[[ 5 20]
+ [15 46]]</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 8">
+<p>This “row-by-column inner product” view is the most common way to compute matrix products by hand. However, just like with matrix-vector multiplication, there are other powerful interpretations:</p>
+
+<ul>
+  <li><strong>Column-wise View:</strong> Each column of the resulting matrix \(\mathbf{C}\) is a linear combination of the columns of <span class="math-nowrap">\(\mathbf{A}\),</span> where the coefficients are the elements of the corresponding column of <span class="math-nowrap">\(\mathbf{B}\).</span> Specifically, the <span class="math-nowrap">\(j\)-th</span> column of \(\mathbf{C}\) is computed as <span class="math-nowrap">\(\mathbf{c}_{:,j} = \mathbf{A} \mathbf{b}_{:,j}\).</span></li>
+  <li><strong>Row-wise View:</strong> Each row of \(\mathbf{C}\) is a linear combination of the rows of <span class="math-nowrap">\(\mathbf{B}\),</span> where the coefficients are the elements of the corresponding row of <span class="math-nowrap">\(\mathbf{A}\).</span> The <span class="math-nowrap">\(i\)-th</span> row of \(\mathbf{C}\) is computed as <span class="math-nowrap">\(\mathbf{c}_{i,:}^\top = \mathbf{a}_{i,:}^\top \mathbf{B}\).</span></li>
+</ul>
+</div>
+
+<div class="flow-prose" style="--prose-row: 9">
+<div class="book-env book-example" id="ex-3-13" data-env-kind="Example" data-env-num="3.13" data-env-title="Mismatched Dimensions">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.13</span> (Mismatched Dimensions).</strong> Consider the matrices:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix} \quad \text{and} \quad \mathbf{B} = \begin{bmatrix} 7 &amp; 8 \\ 9 &amp; 10 \end{bmatrix}. \]
+  <p>The dimensions are:</p>
+  <ul>
+  <li>Matrix \(\mathbf{A}\) is \(2 \times \mathbf{3}\) <span class="math-nowrap">(\(m=2\)</span> rows, \(n=3\) columns).</li>
+  <li>Matrix \(\mathbf{B}\) is \(\mathbf{2} \times 2\) <span class="math-nowrap">(\(k=2\)</span> rows, \(p=2\) columns).</li>
+</ul>
+  <p>The inner dimension of \(\mathbf{A}\) (number of columns, <span class="math-nowrap">\(n=3\))</span> does not match the inner dimension of \(\mathbf{B}\) (number of rows, <span class="math-nowrap">\(k=2\)).</span> This should signal us that this is not possible to perform the matrix-matrix multiplication. Nevertheless, let’s attempt to compute the first element, <span class="math-nowrap">\(C_{11}\),</span> of the would-be product matrix <span class="math-nowrap">\(\mathbf{C} = \mathbf{A}\mathbf{B}\).</span> According to the definition, this element should be the inner product of the first row of \(\mathbf{A}\) and the first column of <span class="math-nowrap">\(\mathbf{B}\).</span></p>
+  \[ C_{11} = \langle \mathbf{a}_{1,:}, \mathbf{b}_{:,1} \rangle \]
+  <p>Let’s extract these two vectors:</p>
+  <ul>
+  <li>The first row of \(\mathbf{A}\) is <span class="math-nowrap">\(\mathbf{a}_{1,:} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \end{bmatrix}\).</span> This is a vector of length 3.</li>
+  <li>The first column of \(\mathbf{B}\) is <span class="math-nowrap">\(\mathbf{b}_{:,1} = \begin{bmatrix} 7 \\ 9 \end{bmatrix}\).</span> This is a vector of length 2.</li>
+</ul>
+  <p>Now, let’s try to compute their inner product:</p>
+  \[ \langle \begin{bmatrix} 1 &amp; 2 &amp; 3 \end{bmatrix}, \begin{bmatrix} 7 \\ 9 \end{bmatrix} \rangle = (1)(7) + (2)(9) + (3)(?) \]
+  <p>The operation breaks down. The third element of the row vector, the number 3, has no corresponding element in the column vector to be multiplied with. The inner product is undefined because the vectors have different lengths.</p>
+  <p>The length of any row vector from matrix \(\mathbf{A}\) is equal to its number of columns <span class="math-nowrap">(\(n\)).</span> The length of any column vector from matrix \(\mathbf{B}\) is equal to its number of rows <span class="math-nowrap">(\(k\)).</span> Since every element of the product \(\mathbf{C}\) requires an inner product between one of these rows and one of these columns, the operation is only possible if these vectors have the same length. Therefore, it is a strict requirement that <span class="math-nowrap">\(n=k\).</span></p>
+</div>
+
+<p>Matrix multiplication is associative <span class="math-nowrap">(\(( \mathbf{A}\mathbf{B} )\mathbf{C} = \mathbf{A}( \mathbf{B}\mathbf{C} )\))</span> and distributive <span class="math-nowrap">(\(( \mathbf{A} + \mathbf{B} )\mathbf{C} = \mathbf{A} \mathbf{C} + \mathbf{B}\mathbf{C}\)),</span> but it is <strong>not commutative</strong> in general <span class="math-nowrap">(\(\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}\)).</span> The transpose property is <span class="math-nowrap">\((\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top\).</span></p>
+
+<div class="book-env book-example" id="ex-3-14" data-env-kind="Example" data-env-num="3.14" data-env-title="The Associative Property">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.14</span> (The Associative Property).</strong> Let’s verify the associative property with the following matrices:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}, \quad \mathbf{B} = \begin{bmatrix} 5 &amp; 6 \\ 0 &amp; 1 \end{bmatrix}, \quad \mathbf{C} = \begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 3 \end{bmatrix}. \]
+  <p>Compute <span class="math-nowrap">\((\mathbf{A}\mathbf{B})\mathbf{C}\):</span> First, compute the product inside the parentheses, <span class="math-nowrap">\(\mathbf{D} = \mathbf{A}\mathbf{B}\):</span></p>
+  \[ \begin{aligned}
+\mathbf{D} &amp;= \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 5 &amp; 6 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} (1)(5)+(2)(0) &amp; (1)(6)+(2)(1) \\ (3)(5)+(4)(0) &amp; (3)(6)+(4)(1) \end{bmatrix} \\ &amp;= \begin{bmatrix} 5 &amp; 8 \\ 15 &amp; 22 \end{bmatrix}.
+\end{aligned} \]
+  <p>Now, multiply the result by <span class="math-nowrap">\(\mathbf{C}\):</span></p>
+  \[ \begin{aligned}
+(\mathbf{A}\mathbf{B})\mathbf{C} &amp;= \mathbf{D}\mathbf{C} = \begin{bmatrix} 5 &amp; 8 \\ 15 &amp; 22 \end{bmatrix} \begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 3 \end{bmatrix} \\ &amp;= \begin{bmatrix} (5)(2)+(8)(1) &amp; (5)(0)+(8)(3) \\ (15)(2)+(22)(1) &amp; (15)(0)+(22)(3) \end{bmatrix} = \begin{bmatrix} 18 &amp; 24 \\ 52 &amp; 66 \end{bmatrix}.
+\end{aligned} \]
+  <p>Compute <span class="math-nowrap">\(\mathbf{A}(\mathbf{B}\mathbf{C})\):</span> First, compute the product inside the parentheses, <span class="math-nowrap">\(\mathbf{E} = \mathbf{B}\mathbf{C}\):</span></p>
+  \[ \begin{aligned}
+\mathbf{E} &amp;= \begin{bmatrix} 5 &amp; 6 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 3 \end{bmatrix} = \begin{bmatrix} (5)(2)+(6)(1) &amp; (5)(0)+(6)(3) \\ (0)(2)+(1)(1) &amp; (0)(0)+(1)(3) \end{bmatrix} \\ &amp;= \begin{bmatrix} 16 &amp; 18 \\ 1 &amp; 3 \end{bmatrix}.
+\end{aligned} \]
+  <p>Now, pre-multiply the result by <span class="math-nowrap">\(\mathbf{A}\):</span></p>
+  \[ \begin{aligned}
+\mathbf{A}(\mathbf{B}\mathbf{C}) &amp;= \mathbf{A}\mathbf{E} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 16 &amp; 18 \\ 1 &amp; 3 \end{bmatrix} \\ &amp;= \begin{bmatrix} (1)(16)+(2)(1) &amp; (1)(18)+(2)(3) \\ (3)(16)+(4)(1) &amp; (3)(18)+(4)(3) \end{bmatrix} = \begin{bmatrix} 18 &amp; 24 \\ 52 &amp; 66 \end{bmatrix}.
+\end{aligned} \]
+</div>
+
+<div class="book-env book-example" id="ex-3-15" data-env-kind="Example" data-env-num="3.15" data-env-title="The Distributive Property">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.15</span> (The Distributive Property).</strong> Let’s verify the distributive property with the following matrices:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 2 &amp; 1 \end{bmatrix}, \quad \mathbf{B} = \begin{bmatrix} 3 &amp; 2 \\ 0 &amp; 4 \end{bmatrix}, \quad \mathbf{C} = \begin{bmatrix} 5 \\ -1 \end{bmatrix}. \]
+  <p>Compute <span class="math-nowrap">\((\mathbf{A} + \mathbf{B})\mathbf{C}\):</span> First, compute the sum inside the parentheses, <span class="math-nowrap">\(\mathbf{D} = \mathbf{A} + \mathbf{B}\):</span></p>
+  \[ \mathbf{D} = \begin{bmatrix} 1+3 &amp; 0+2 \\ 2+0 &amp; 1+4 \end{bmatrix} = \begin{bmatrix} 4 &amp; 2 \\ 2 &amp; 5 \end{bmatrix}. \]
+  <p>Now, multiply the result by <span class="math-nowrap">\(\mathbf{C}\):</span></p>
+  \[ (\mathbf{A} + \mathbf{B})\mathbf{C} = \mathbf{D}\mathbf{C} = \begin{bmatrix} 4 &amp; 2 \\ 2 &amp; 5 \end{bmatrix} \begin{bmatrix} 5 \\ -1 \end{bmatrix} = \begin{bmatrix} (4)(5)+(2)(-1) \\ (2)(5)+(5)(-1) \end{bmatrix} = \begin{bmatrix} 18 \\ 5 \end{bmatrix}. \]
+  <p>Compute <span class="math-nowrap">\(\mathbf{A}\mathbf{C} + \mathbf{B}\mathbf{C}\):</span> First, compute the two separate products, \(\mathbf{A}\mathbf{C}\) and <span class="math-nowrap">\(\mathbf{B}\mathbf{C}\):</span></p>
+  \[ \mathbf{A}\mathbf{C} = \begin{bmatrix} 1 &amp; 0 \\ 2 &amp; 1 \end{bmatrix} \begin{bmatrix} 5 \\ -1 \end{bmatrix} = \begin{bmatrix} (1)(5)+(0)(-1) \\ (2)(5)+(1)(-1) \end{bmatrix} = \begin{bmatrix} 5 \\ 9 \end{bmatrix}. \]
+  \[ \mathbf{B}\mathbf{C} = \begin{bmatrix} 3 &amp; 2 \\ 0 &amp; 4 \end{bmatrix} \begin{bmatrix} 5 \\ -1 \end{bmatrix} = \begin{bmatrix} (3)(5)+(2)(-1) \\ (0)(5)+(4)(-1) \end{bmatrix} = \begin{bmatrix} 13 \\ -4 \end{bmatrix}. \]
+  <p>Now, add the two resulting vectors:</p>
+  \[ \mathbf{A}\mathbf{C} + \mathbf{B}\mathbf{C} = \begin{bmatrix} 5 \\ 9 \end{bmatrix} + \begin{bmatrix} 13 \\ -4 \end{bmatrix} = \begin{bmatrix} 5+13 \\ 9-4 \end{bmatrix} = \begin{bmatrix} 18 \\ 5 \end{bmatrix}. \]
+</div>
+
+<div class="book-env book-example" id="ex-3-16" data-env-kind="Example" data-env-num="3.16" data-env-title="The Non-Commutative Property">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.16</span> (The Non-Commutative Property).</strong></p>
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.16</span> (The Non-Commutative Property).</strong></p>
+  <p>Unlike scalar multiplication, matrix multiplication is generally not commutative. Let’s demonstrate this with two matrices:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{bmatrix}, \quad \mathbf{B} = \begin{bmatrix} 4 &amp; 0 \\ 1 &amp; 5 \end{bmatrix}. \]
+  <p>First, compute <span class="math-nowrap">\(\mathbf{A}\mathbf{B}\):</span></p>
+  \[ \begin{aligned}
+\mathbf{A}\mathbf{B} &amp;= \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{bmatrix} \begin{bmatrix} 4 &amp; 0 \\ 1 &amp; 5 \end{bmatrix} \\ &amp;= \begin{bmatrix} (1)(4)+(2)(1) &amp; (1)(0)+(2)(5) \\ (0)(4)+(3)(1) &amp; (0)(0)+(3)(5) \end{bmatrix} = \begin{bmatrix} 6 &amp; 10 \\ 3 &amp; 15 \end{bmatrix}.
+\end{aligned} \]
+  <p>Next, compute <span class="math-nowrap">\(\mathbf{B}\mathbf{A}\):</span></p>
+  \[ \begin{aligned}
+\mathbf{B}\mathbf{A} &amp;= \begin{bmatrix} 4 &amp; 0 \\ 1 &amp; 5 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{bmatrix} \\ &amp;= \begin{bmatrix} (4)(1)+(0)(0) &amp; (4)(2)+(0)(3) \\ (1)(1)+(5)(0) &amp; (1)(2)+(5)(3) \end{bmatrix} = \begin{bmatrix} 4 &amp; 8 \\ 1 &amp; 17 \end{bmatrix}.
+\end{aligned} \]
+  <p>By direct comparison, it is clear that:</p>
+  \[ \begin{bmatrix} 6 &amp; 10 \\ 3 &amp; 15 \end{bmatrix} \neq \begin{bmatrix} 4 &amp; 8 \\ 1 &amp; 17 \end{bmatrix}. \]
+  <p>Therefore, <span class="math-nowrap">\(\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}\).</span> This property is a fundamental departure from scalar algebra and has profound implications in linear transformations and quantum mechanics.</p>
+</div>
+
+<div class="book-env book-example" id="ex-3-17" data-env-kind="Example" data-env-num="3.17" data-env-title="The Transpose of a Product">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.17</span> (The Transpose of a Product).</strong> Let’s verify the property \((\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top\) using non-square matrices to make the change in dimensions clear:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 3 &amp; 0 &amp; 1 \end{bmatrix}, \quad \mathbf{B} = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 2 \\ 5 &amp; 0 \end{bmatrix}. \]
+  <p>Compute <span class="math-nowrap">\((\mathbf{A}\mathbf{B})^\top\):</span> First, compute the product \(\mathbf{C} = \mathbf{A}\mathbf{B}\) (which will be a \(2 \times 2\) matrix):</p>
+  \[ \begin{aligned}
+\mathbf{C} &amp;= \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 3 &amp; 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 2 \\ 5 &amp; 0 \end{bmatrix} \\ &amp;= \begin{bmatrix} (1)(1)+(2)(0)+(0)(5) &amp; (1)(1)+(2)(2)+(0)(0) \\ (3)(1)+(0)(0)+(1)(5) &amp; (3)(1)+(0)(2)+(1)(0) \end{bmatrix} \\ &amp;= \begin{bmatrix} 1 &amp; 5 \\ 8 &amp; 3 \end{bmatrix}.
+\end{aligned} \]
+  <p>Now, take the transpose of the result:</p>
+  \[ (\mathbf{A}\mathbf{B})^\top = \mathbf{C}^\top = \begin{bmatrix} 1 &amp; 8 \\ 5 &amp; 3 \end{bmatrix}. \]
+  <p>Compute <span class="math-nowrap">\(\mathbf{B}^\top\mathbf{A}^\top\):</span> First, find the transpose of each matrix individually:</p>
+  \[ \mathbf{B}^\top = \begin{bmatrix} 1 &amp; 0 &amp; 5 \\ 1 &amp; 2 &amp; 0 \end{bmatrix}, \quad \mathbf{A}^\top = \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}. \]
+  <p>Now, multiply the transposes in the reversed order (a \(2 \times 3\) matrix times a \(3 \times 2\) matrix, which results in a valid \(2 \times 2\) matrix):</p>
+  \[ \begin{aligned}
+\mathbf{B}^\top\mathbf{A}^\top &amp;= \begin{bmatrix} 1 &amp; 0 &amp; 5 \\ 1 &amp; 2 &amp; 0 \end{bmatrix} \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \\ &amp;= \begin{bmatrix} (1)(1)+(0)(2)+(5)(0) &amp; (1)(3)+(0)(0)+(5)(1) \\ (1)(1)+(2)(2)+(0)(0) &amp; (1)(3)+(2)(0)+(0)(1) \end{bmatrix} \\ &amp;= \begin{bmatrix} 1 &amp; 8 \\ 5 &amp; 3 \end{bmatrix}.
+\end{aligned} \]
+  <p>The reversal of order is essential for the inner dimensions to remain compatible.</p>
+</div>
+
+<p><strong>Algorithm:</strong> Given an \(m \times n\) matrix \(\mathbf{A}\) and an \(n \times p\) matrix <span class="math-nowrap">\(\mathbf{B}\),</span> the algorithm to compute the \(m \times p\) matrix \(\mathbf{C} = \mathbf{A}\mathbf{B}\) is as follows:</p>
+
+<ul>
+  <li>Create a new \(m \times p\) matrix, <span class="math-nowrap">\(\mathbf{C}\),</span> and fill it with zeros.</li>
+  <li>For each row index \(i\) from 1 to <span class="math-nowrap">\(m\):</span></li>
+  <li>For each column index \(j\) from 1 to <span class="math-nowrap">\(p\):</span></li>
+  <li>Initialize a running sum for the element \(C_{ij}\) to zero. Then, for each inner dimension index \(k\) from 1 to <span class="math-nowrap">\(n\):</span>
+<ul>
+  <li>Multiply the corresponding elements: <span class="math-nowrap">\(A_{ik} \times B_{kj}\).</span></li>
+  <li>Add the result to the running sum for <span class="math-nowrap">\(C_{ij}\).</span></li>
+</ul></li>
+  <li>After the inner loop (over <span class="math-nowrap">\(k\))</span> completes, the running sum is the final value for <span class="math-nowrap">\(C_{ij}\).</span></li>
+  <li>Repeat until all elements of \(\mathbf{C}\) are computed.</li>
+  <li>Return the completed matrix <span class="math-nowrap">\(\mathbf{C}\).</span></li>
+</ul>
+
+<p><strong>Complexity:</strong> To compute each of the \(mp\) entries of <span class="math-nowrap">\(\mathbf{C}\),</span> we perform an inner product of length <span class="math-nowrap">\(n\),</span> which costs \(2n-1\) FLOPs. The total cost is \(mp(2n-1)\) FLOPs. The complexity is therefore <span class="math-nowrap">\(O(mnp)\).</span> If <span class="math-nowrap">\(n = p = m\),</span> this is <span class="math-nowrap">\(O(p^3)\).</span> This cubic dependency makes matrix multiplication one of the more computationally demanding operations in machine learning.</p>
+
+<div class="book-env book-example" id="ex-3-18" data-env-kind="Example" data-env-num="3.18" data-env-title="Order of Operations Matters">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.18</span> (Order of Operations Matters).</strong> The associative property ensures that for a product of three matrices, <span class="math-nowrap">\((\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})\).</span> However, the number of floating-point operations (FLOPs) required for each computational path can be vastly different. The optimal strategy is to arrange the multiplications to keep the intermediate matrices as small as possible.</p>
+  <p>Let’s consider a scenario where we transform high-dimensional data into a low-dimensional space and then map it to an output space. This can be represented by a product of three matrices. Let’s define three matrices with the following dimensions:</p>
+  <ul>
+  <li><span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{10 \times 1000}\):</span> A fat and short matrix, perhaps representing a mapping from a 1000-dimensional feature space down to 10 dimensions.</li>
+  <li><span class="math-nowrap">\(\mathbf{B} \in \mathbb{R}^{1000 \times 5}\):</span> A very tall and thin matrix, like a “bottleneck” layer.</li>
+  <li><span class="math-nowrap">\(\mathbf{C} \in \mathbb{R}^{5 \times 50}\):</span> A fat and short matrix, mapping the 50-dimensional space to a 5-dimensional space.</li>
+</ul>
+  <p>Our goal is to compute the final \(10 \times 50\) matrix, <span class="math-nowrap">\(\mathbf{D} = \mathbf{A}\mathbf{B}\mathbf{C}\).</span> We will compare the cost of the two possible orders of multiplication.</p>
+  <p>Case 1: The Efficient Order, <span class="math-nowrap">\((\mathbf{A}\mathbf{B})\mathbf{C}\):</span> First, we compute the intermediate matrix <span class="math-nowrap">\(\mathbf{M}_1 = \mathbf{A}\mathbf{B}\).</span></p>
+  <ul>
+  <li>Operation: \(\underset{10 \times 1000}{\mathbf{A}} \times \underset{1000 \times 5}{\mathbf{B}}\)</li>
+  <li>Resulting Matrix Size: \(\mathbf{M}_1\) will have dimensions <span class="math-nowrap">\(10 \times 5\).</span></li>
+  <li>Multiplications: Using the \(O(mnp)\) formula, the cost is \(m \times n \times p = 10 \times 1000 \times 5 = 50,000\) multiplications (each product also needs nearly as many additions, so its FLOP count, <span class="math-nowrap">\(mp(2n-1)\),</span> is about twice this; the comparison is the same).</li>
+</ul>
+  <p>Next, we multiply this small intermediate matrix by \(\mathbf{C}\) to get the final result.</p>
+  <ul>
+  <li>Operation: \(\underset{10 \times 5}{\mathbf{M}_1} \times \underset{5 \times 50}{\mathbf{C}}\)</li>
+  <li>Resulting Matrix Size: The final matrix will have dimensions <span class="math-nowrap">\(10 \times 50\).</span></li>
+  <li>Multiplications: The cost is \(10 \times 5 \times 50 = 2,500\) multiplications.</li>
+</ul>
+  <p><strong>Total Cost for Case 1:</strong> <span class="math-nowrap">\(50,000 + 2,500 = \text{52,500 multiplications}\).</span> This order is efficient because the very first multiplication collapses the largest dimension (1000), resulting in a tiny intermediate matrix.</p>
+  <p>Case 2: The Inefficient Order, <span class="math-nowrap">\(\mathbf{A}(\mathbf{B}\mathbf{C})\):</span> First, we compute the intermediate matrix <span class="math-nowrap">\(\mathbf{M}_2 = \mathbf{B}\mathbf{C}\).</span></p>
+  <ul>
+  <li>Operation: \(\underset{1000 \times 5}{\mathbf{B}} \times \underset{5 \times 50}{\mathbf{C}}\)</li>
+  <li>Resulting Matrix Size: \(\mathbf{M}_2\) will have dimensions <span class="math-nowrap">\(1000 \times 50\).</span></li>
+  <li>Multiplications: The cost is \(1000 \times 5 \times 50 = 250,000\) multiplications.</li>
+</ul>
+  <p>Next, we pre-multiply this large intermediate matrix by <span class="math-nowrap">\(\mathbf{A}\).</span></p>
+  <ul>
+  <li>Operation: \(\underset{10 \times 1000}{\mathbf{A}} \times \underset{1000 \times 50}{\mathbf{M}_2}\)</li>
+  <li>Resulting Matrix Size: The final matrix will have dimensions <span class="math-nowrap">\(10 \times 50\).</span></li>
+  <li>Multiplications: The cost is \(10 \times 1000 \times 50 = 500,000\) multiplications.</li>
+</ul>
+  <p><strong>Total Cost for Case 2:</strong> <span class="math-nowrap">\(250,000 + 500,000 = \text{750,000 multiplications}\).</span> This order is inefficient because the first multiplication creates a large intermediate matrix, which then makes the second multiplication very expensive.</p>
+  <div class="book-table-scroll"><table class="book-table">
+  <tr><th style="text-align:left"><strong>Order of Operations</strong></th><th style="text-align:center"><strong>Multiplications</strong></th></tr>
+  <tr><td style="text-align:left">\((\mathbf{A}\mathbf{B})\mathbf{C}\) (Efficient)</td><td style="text-align:center">52,500</td></tr>
+  <tr><td style="text-align:left">\(\mathbf{A}(\mathbf{B}\mathbf{C})\) (Inefficient)</td><td style="text-align:center">750,000</td></tr>
+</table></div>
+  <p>Both methods produce the exact same final \(10 \times 50\) matrix, but the inefficient order of operations requires nearly 15 times more computation. This difference highlights a critical lesson: the mathematical structure of a problem (like associativity) provides choices, and making the right choice based on computational complexity can lead to performance gains. This is the core idea behind the “matrix chain multiplication” problem in algorithm design, which uses dynamic programming to find the optimal order of multiplications for a long chain of matrices.</p>
+</div>
+
+<div class="book-inftybar" role="separator" aria-hidden="true" data-ui><span class="inftybar-rule"></span><span class="inftybar-sym">&infin;</span><span class="inftybar-rule"></span></div>
+</div>
+
+<section id="session-chain-order" class="code-session" style="--cs-row: 10" data-code-session="chain-order" data-ui aria-labelledby="cs-chain-order-title">
+  <div class="cs-inner">
+    <div class="cs-header">
+      <div class="cs-header-top">
+        <span class="cs-eyebrow">Code session · Example 3.18</span>
+        <a class="cs-skip-link" href="#sec-3-5">Skip to Section 3.5</a>
+      </div>
+      <h3 id="cs-chain-order-title" class="cs-title">Same product, two orders</h3>
+      <p class="cs-intro">Example 3.18's three matrices, of sizes 10 x 1000, 1000 x 5 and 5 x 50, multiplied in both orders and timed.</p>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-code-pane">
+        <div class="cs-pane-bar">
+          <details class="cb-setup">
+            <summary>show setup</summary>
+            <pre class="cb-setup-code" data-code-setup="chain-order"><code>import numpy as np
+import timeit</code></pre>
+          </details>
+          <button type="button" class="cb-btn" data-copy-code="chain-order" aria-label="Copy matrix chain order code">Copy code</button>
+        </div>
+        <pre class="cb-pre cs-pre" data-code="chain-order"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>rng = np.random.default_rng(0)</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>A = rng.normal(size=(10, 1000))</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>B = rng.normal(size=(1000, 5))</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>C = rng.normal(size=(5, 50))</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>mults = {"(AB)C": 10 * 1000 * 5 + 10 * 5 * 50, "A(BC)": 1000 * 5 * 50 + 10 * 1000 * 50}</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>runs = {"(AB)C": lambda: (A @ B) @ C, "A(BC)": lambda: A @ (B @ C)}</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>times = {}</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>for name, run in runs.items():</span>
+<span class="cb-code-line" data-line="9"><span class="cb-ln" data-ln>9</span>    times[name] = min(timeit.repeat(run, number=2000, repeat=7)) / 2000 * 1e6   # microseconds</span>
+<span class="cb-code-line" data-line="10"><span class="cb-ln" data-ln>10</span>    print(f"{name}: {mults[name]:&gt;7,} multiplications, {times[name]:6.1f} microseconds")</span>
+<span class="cb-code-line" data-line="11"><span class="cb-ln" data-ln>11</span>print("same matrix:", np.allclose((A @ B) @ C, A @ (B @ C)))</span></code></pre>
+      </div>
+
+      <div class="cs-output-box">
+        <span class="cs-pane-label">Recorded output</span>
+        <pre class="cs-stdout" data-code-output="chain-order">(AB)C:  52,500 multiplications,    5.5 microseconds
+A(BC): 750,000 multiplications,   34.9 microseconds
+same matrix: True</pre>
+      </div>
+
+      <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="chain-order" viewBox="0 0 520 264" role="img" aria-label="Two bar panels comparing (AB)C and A(BC) multiplication counts and execution time in microseconds">
+  <text x="147.0" y="21" text-anchor="middle" class="cs-axis-title">Multiplications</text>
+  <rect x="56.0" y="34.0" width="182.0" height="180.0" class="cs-plot-bg" />
+  <line x1="56.0" y1="214.0" x2="238.0" y2="214.0" class="cs-axis" />
+  <text x="48.0" y="217.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="56.0" y1="154.0" x2="238.0" y2="154.0" class="cs-gridline" />
+  <text x="48.0" y="157.5" text-anchor="end" class="cs-tick">300k</text>
+  <line x1="56.0" y1="94.0" x2="238.0" y2="94.0" class="cs-gridline" />
+  <text x="48.0" y="97.5" text-anchor="end" class="cs-tick">600k</text>
+  <line x1="56.0" y1="34.0" x2="238.0" y2="34.0" class="cs-axis" />
+  <text x="48.0" y="37.5" text-anchor="end" class="cs-tick">900k</text>
+  <rect x="88.0" y="203.5" width="42.0" height="10.5" class="cs-bar-fast" />
+  <text x="109.0" y="196.5" text-anchor="middle" class="cs-bar-val cs-bar-val-fast">52,500</text>
+  <text x="109.0" y="232.0" text-anchor="middle" class="cs-tick">(AB)C</text>
+  <rect x="164.0" y="64.0" width="42.0" height="150.0" class="cs-bar-slow" />
+  <text x="185.0" y="57.0" text-anchor="middle" class="cs-bar-val cs-bar-val-slow">750,000</text>
+  <text x="185.0" y="232.0" text-anchor="middle" class="cs-tick">A(BC)</text>
+  <text x="147.0" y="252" text-anchor="middle" class="cs-gap-label">14× multiplications</text>
+  <text x="403.0" y="21" text-anchor="middle" class="cs-axis-title">Time (microseconds)</text>
+  <rect x="312.0" y="34.0" width="182.0" height="180.0" class="cs-plot-bg" />
+  <line x1="312.0" y1="214.0" x2="494.0" y2="214.0" class="cs-axis" />
+  <text x="304.0" y="217.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="312.0" y1="154.0" x2="494.0" y2="154.0" class="cs-gridline" />
+  <text x="304.0" y="157.5" text-anchor="end" class="cs-tick">15</text>
+  <line x1="312.0" y1="94.0" x2="494.0" y2="94.0" class="cs-gridline" />
+  <text x="304.0" y="97.5" text-anchor="end" class="cs-tick">30</text>
+  <line x1="312.0" y1="34.0" x2="494.0" y2="34.0" class="cs-axis" />
+  <text x="304.0" y="37.5" text-anchor="end" class="cs-tick">45</text>
+  <rect x="344.0" y="192.2" width="42.0" height="21.8" class="cs-bar-fast" />
+  <text x="365.0" y="185.2" text-anchor="middle" class="cs-bar-val cs-bar-val-fast">5.45 µs</text>
+  <text x="365.0" y="232.0" text-anchor="middle" class="cs-tick">(AB)C</text>
+  <rect x="420.0" y="74.2" width="42.0" height="139.8" class="cs-bar-slow" />
+  <text x="441.0" y="67.2" text-anchor="middle" class="cs-bar-val cs-bar-val-slow">34.95 µs</text>
+  <text x="441.0" y="232.0" text-anchor="middle" class="cs-tick">A(BC)</text>
+  <text x="403.0" y="252" text-anchor="middle" class="cs-gap-label">6.4× runtime</text>
+</svg>
+      </div>
+
+      <div class="cs-notes-pane">
+        <p class="cs-caption">Both orders give the same 10 x 50 matrix. A(BC) does 14 times as many multiplications as (AB)C and takes about 6 times as long on this laptop. The big products run faster per multiplication than the small ones, so time grows more slowly than the count; the order still decides the cost.</p>
+        <p class="cs-provenance">Recorded on an Apple M1 Max laptop, macOS 26.6.2, Python 3.13.7, NumPy 2.4.6, 2026-11-30.</p>
+      </div>
+    </div>
+
+    <div class="cs-footer">
+      <a class="cs-continue-link" href="#sec-3-5">Continue reading: 3.5 Interlude: A Deeper Look at Matrix Multiplication</a>
+    </div>
+  </div>
+</section>
+
+<div class="flow-prose flow-prose-after-session" style="--prose-row: 11">
+<h2 id="sec-3-5" data-title="Interlude: A Deeper Look at Matrix Multiplication"><span class="sec-num" data-ui>3.5</span> Interlude: A Deeper Look at Matrix Multiplication</h2>
+
+<p>Thus far, we have defined matrix multiplication through its element-wise formula, which naturally leads to an algorithm with three nested loops. In this interlude, we will explore a more abstract and powerful perspective by viewing matrix multiplication through the lens of <em>divide-and-conquer</em>, a cornerstone of computer science algorithms. This approach will not only provide a rigorous proof of its correctness using induction on block matrices but will also allow us to analyze its computational complexity using the <em>Master Theorem</em>.</p>
+
+<h3 id="sec-3-5-1" data-title="The Divide-and-Conquer View: Block Matrix Multiplication"><span class="sec-num" data-ui>3.5.1</span> The Divide-and-Conquer View: Block Matrix Multiplication</h3>
+
+<p>The core idea is to break down a large problem into smaller, self-similar subproblems, solve them recursively, and then combine their results. For matrix multiplication, this means partitioning our matrices into smaller sub-matrices, called <em>blocks</em>.</p>
+
+<p>For simplicity, let’s consider two \(n \times n\) matrices \(\mathbf{A}\) and \(\mathbf{B}\) where \(n\) is a power of 2. We can split each matrix into four blocks of size <span class="math-nowrap">\(\frac{n}{2} \times \frac{n}{2}\):</span></p>
+
+\[ \mathbf{A} = \begin{bmatrix}
+\mathbf{A}_{11} &amp; \mathbf{A}_{12} \\
+\mathbf{A}_{21} &amp; \mathbf{A}_{22}
+\end{bmatrix}, \quad
+\mathbf{B} = \begin{bmatrix}
+\mathbf{B}_{11} &amp; \mathbf{B}_{12} \\
+\mathbf{B}_{21} &amp; \mathbf{B}_{22}
+\end{bmatrix}. \]
+
+<p>The product \(\mathbf{C} = \mathbf{A}\mathbf{B}\) can also be partitioned into four corresponding blocks:</p>
+
+\[ \mathbf{C} = \begin{bmatrix}
+\mathbf{C}_{11} &amp; \mathbf{C}_{12} \\
+\mathbf{C}_{21} &amp; \mathbf{C}_{22}
+\end{bmatrix}. \]
+
+<p>Remarkably, the formulas for computing the blocks of \(\mathbf{C}\) look exactly like the standard multiplication of \(2 \times 2\) scalar matrices, but with matrix operations (multiplication and addition) instead of scalar ones:</p>
+
+\[ \begin{aligned}
+\mathbf{C}_{11} &amp;= \mathbf{A}_{11}\mathbf{B}_{11} + \mathbf{A}_{12}\mathbf{B}_{21} \\
+\mathbf{C}_{12} &amp;= \mathbf{A}_{11}\mathbf{B}_{12} + \mathbf{A}_{12}\mathbf{B}_{22} \\
+\mathbf{C}_{21} &amp;= \mathbf{A}_{21}\mathbf{B}_{11} + \mathbf{A}_{22}\mathbf{B}_{21} \\
+\mathbf{C}_{22} &amp;= \mathbf{A}_{21}\mathbf{B}_{12} + \mathbf{A}_{22}\mathbf{B}_{22}
+\end{aligned} \]
+
+<p>This suggests a recursive algorithm: to multiply two \(n \times n\) matrices, we perform 8 multiplications and 4 additions of \(\frac{n}{2} \times \frac{n}{2}\) matrices. But first, let’s prove that this block-wise method is mathematically correct.</p>
+
+<div class="book-env book-theorem" id="thm-3-1" data-env-kind="Theorem" data-env-num="3.1" data-env-title="The block matrix multiplication formula is equivalent to the standard element-wise defi...">
+  <p><strong class="ex-label env-label"><span data-ui>Theorem 3.1.</span></strong> The block matrix multiplication formula is equivalent to the standard element-wise definition of matrix multiplication.</p>
+</div>
+
+<p>We will prove this by induction on the size of the matrix, <span class="math-nowrap">\(n\).</span> We assume \(n\) is a power of 2.</p>
+
+<p><em>Base Case:</em> Let <span class="math-nowrap">\(n=2\).</span> In this case, each block \(\mathbf{A}_{ij}, \mathbf{B}_{ij}\) is a \(1 \times 1\) matrix (a scalar). Let’s write them as <span class="math-nowrap">\(a_{ij}, b_{ij}\).</span> The block formula for the top-left element \(C_{11}\) becomes:</p>
+
+\[ C_{11} = A_{11}B_{11} + A_{12}B_{21} = a_{11}b_{11} + a_{12}b_{21}. \]
+
+<p>This is exactly the standard definition for the element \(C_{11}\) of a \(2 \times 2\) matrix product. The same holds true for <span class="math-nowrap">\(C_{12}, C_{21}, C_{22}\).</span> Thus, the theorem holds for the base case.</p>
+
+<p><em>Inductive Hypothesis:</em> Assume that the block multiplication formula is correct for any pair of square matrices of size <span class="math-nowrap">\(k \times k\),</span> where <span class="math-nowrap">\(k = n/2\).</span></p>
+
+<p><em>Inductive Step:</em> We must show that the formula is correct for an \(n \times n\) matrix. Let’s prove that an arbitrary element \(C_{ij}\) is computed correctly. We will consider an element in the top-left block <span class="math-nowrap">\(\mathbf{C}_{11}\),</span> meaning <span class="math-nowrap">\(1 \le i, j \le n/2\).</span></p>
+
+<p>According to the block formula, the <span class="math-nowrap">\((i,j)\)-th</span> element of \(\mathbf{C}_{11}\) is:</p>
+
+\[ (\mathbf{C}_{11})_{ij} = (\mathbf{A}_{11}\mathbf{B}_{11} + \mathbf{A}_{12}\mathbf{B}_{21})_{ij} = (\mathbf{A}_{11}\mathbf{B}_{11})_{ij} + (\mathbf{A}_{12}\mathbf{B}_{21})_{ij}. \]
+
+<p>By our inductive hypothesis, since \(\mathbf{A}_{11}, \mathbf{B}_{11}, \dots\) are all \(\frac{n}{2} \times \frac{n}{2}\) matrices, we can use the standard summation formula for their products:</p>
+
+\[ \begin{aligned}
+(\mathbf{A}_{11}\mathbf{B}_{11})_{ij} &amp;= \sum_{k=1}^{n/2} (\mathbf{A}_{11})_{ik} (\mathbf{B}_{11})_{kj} \\(\mathbf{A}_{12}\mathbf{B}_{21})_{ij} &amp;= \sum_{k=1}^{n/2} (\mathbf{A}_{12})_{ik} (\mathbf{B}_{21})_{kj}.
+\end{aligned} \]
+
+<p>Now, we relate the indices of the blocks to the indices of the original matrices \(\mathbf{A}\) and <span class="math-nowrap">\(\mathbf{B}\):</span></p>
+
+<ul>
+  <li>\((\mathbf{A}_{11})_{ik} = A_{i,k}\)</li>
+  <li>\((\mathbf{B}_{11})_{kj} = B_{k,j}\)</li>
+  <li>\((\mathbf{A}_{12})_{ik} = A_{i, k+n/2}\)</li>
+  <li>\((\mathbf{B}_{21})_{kj} = B_{k+n/2, j}\)</li>
+</ul>
+
+<p>Substituting these back into our expression for <span class="math-nowrap">\((\mathbf{C}_{11})_{ij}\):</span></p>
+
+\[ (\mathbf{C}_{11})_{ij} = \sum_{k=1}^{n/2} A_{i,k} B_{k,j} + \sum_{k=1}^{n/2} A_{i, k+n/2} B_{k+n/2, j}. \]
+
+<p>Let’s re-index the second summation. Let <span class="math-nowrap">\(k' = k+n/2\).</span> As \(k\) goes from \(1\) to <span class="math-nowrap">\(n/2\),</span> \(k'\) goes from \(n/2+1\) to <span class="math-nowrap">\(n\).</span></p>
+
+\[ (\mathbf{C}_{11})_{ij} = \sum_{k=1}^{n/2} A_{ik} B_{kj} + \sum_{k'=n/2+1}^{n} A_{ik'} B_{k'j}. \]
+
+<p>Combining these two sums gives a single summation over the full inner dimension <span class="math-nowrap">\(n\):</span></p>
+
+\[ (\mathbf{C}_{11})_{ij} = \sum_{k=1}^{n} A_{ik} B_{kj}. \]
+
+<p>This is precisely the standard definition for the element \(C_{ij}\) in the final matrix. A similar argument holds for elements in the other three blocks <span class="math-nowrap">(\(\mathbf{C}_{12}, \mathbf{C}_{21}, \mathbf{C}_{22}\)),</span> which completes the proof.</p>
+
+<h3 id="sec-3-5-2" data-title="Complexity Analysis via the Master Theorem"><span class="sec-num" data-ui>3.5.2</span> Complexity Analysis via the Master Theorem</h3>
+
+<p>Now that we have established that the recursive block algorithm is correct, we can analyze its computational complexity. Let \(T(n)\) be the number of FLOPs required to multiply two \(n \times n\) matrices.</p>
+
+<ul>
+  <li><strong>Divide:</strong> Splitting the matrices into blocks costs no FLOPs.</li>
+  <li><strong>Conquer:</strong> We recursively solve 8 subproblems, each involving the multiplication of \(\frac{n}{2} \times \frac{n}{2}\) matrices. The cost for this is <span class="math-nowrap">\(8 \cdot T(n/2)\).</span></li>
+  <li><strong>Combine:</strong> We perform 4 additions of \(\frac{n}{2} \times \frac{n}{2}\) matrices. Each addition costs \((\frac{n}{2})^2 = \frac{n^2}{4}\) FLOPs. The total combination cost is \(4 \cdot \frac{n^2}{4} = n^2\) FLOPs.</li>
+</ul>
+
+<p>This gives us the recurrence relation for the complexity:</p>
+
+\[ T(n) = 8T(n/2) + \Theta(n^2). \]
+
+<p>This recurrence is a perfect candidate for analysis using the <em>Master Theorem</em>.</p>
+
+<div class="book-env book-lemma book-theorem" id="lem-3-2" data-env-kind="Lemma" data-env-num="3.2" data-env-title="Master Theorem for Divide-and-Conquer Recurrences">
+  <p><strong class="ex-label env-label"><span data-ui>Lemma 3.2</span> (Master Theorem for Divide-and-Conquer Recurrences).</strong> Given a recurrence of the form <span class="math-nowrap">\(T(n) = aT(n/b) + f(n)\),</span> where <span class="math-nowrap">\(a \ge 1, b &gt; 1\):</span></p>
+  <ol>
+  <li>If \(f(n) = O(n^{\log_b a - \epsilon})\) for some <span class="math-nowrap">\(\epsilon &gt; 0\),</span> then <span class="math-nowrap">\(T(n) = \Theta(n^{\log_b a})\).</span></li>
+  <li>If <span class="math-nowrap">\(f(n) = \Theta(n^{\log_b a})\),</span> then <span class="math-nowrap">\(T(n) = \Theta(n^{\log_b a} \log n)\).</span></li>
+  <li>If \(f(n) = \Omega(n^{\log_b a + \epsilon})\) for some <span class="math-nowrap">\(\epsilon &gt; 0\),</span> and if \(af(n/b) \le cf(n)\) for \(c&lt;1\) and sufficiently large <span class="math-nowrap">\(n\),</span> then <span class="math-nowrap">\(T(n) = \Theta(f(n))\).</span></li>
+</ol>
+</div>
+
+<p>For our recurrence <span class="math-nowrap">\(T(n) = 8T(n/2) + \Theta(n^2)\),</span> we have:</p>
+
+<ul>
+  <li>\(a = 8\) (the number of recursive calls)</li>
+  <li>\(b = 2\) (the factor by which the input size is reduced)</li>
+  <li>\(f(n) = \Theta(n^2)\) (the cost of the “combine” step)</li>
+</ul>
+
+<p>We need to compare \(f(n)\) with the term <span class="math-nowrap">\(n^{\log_b a}\).</span> Let’s compute the exponent:</p>
+
+\[ \log_b a = \log_2 8 = 3. \]
+
+<p>So, we are comparing \(f(n) = \Theta(n^2)\) with <span class="math-nowrap">\(n^3\).</span></p>
+
+<p>Since \(n^2 = O(n^{3 - \epsilon})\) for <span class="math-nowrap">\(\epsilon = 1\),</span> our recurrence falls squarely into <strong>Case 1</strong> of the Master Theorem.</p>
+
+<p>The theorem tells us that the complexity is dominated by the recursive calls, and the solution is:</p>
+
+\[ T(n) = \Theta(n^{\log_b a}) = \Theta(n^3). \]
+
+<p>This analysis formally proves that the naive divide-and-conquer algorithm for matrix multiplication has a cubic time complexity, the same as the iterative three-loop algorithm. It might seem like a lot of work for the same result, but this perspective is what opened the door to faster algorithms. In 1969, Volker Strassen realized that the block multiplications could be cleverly rearranged to require only <strong>7</strong> recursive calls instead of 8, at the cost of more additions. This leads to the recurrence <span class="math-nowrap">\(T(n) = 7T(n/2) + \Theta(n^2)\).</span> Applying the Master Theorem to this gives a complexity of <span class="math-nowrap">\(\Theta(n^{\log_2 7}) \approx \Theta(n^{2.807})\),</span> which was the first algorithm to break the \(O(n^3)\) barrier.</p>
+
+<div class="book-inftybar" role="separator" aria-hidden="true" data-ui><span class="inftybar-rule"></span><span class="inftybar-sym">&infin;</span><span class="inftybar-rule"></span></div>
+
+<h3 id="sec-3-5-3" data-title="Matrix-Matrix Multiplication at the Heart of Modern AI"><span class="sec-num" data-ui>3.5.3</span> Matrix-Matrix Multiplication at the Heart of Modern AI</h3>
+
+<p>While the inner product allows us to compare two vectors, matrix-matrix multiplication scales this up dramatically, enabling the comparison of an entire set of vectors against another set in a single, highly optimized operation. This ability to perform computations in large batches is the engine that drives the performance of modern AI systems. The seemingly complex \(O(mnp)\) cost of this operation is a price willingly paid for the parallelism it unlocks. Let’s see how this powers some of the most advanced AI architectures.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 12">
+<div class="book-env station-anchor book-example" id="ex-3-19" data-env-kind="Example" data-env-num="3.19" data-env-title="Matrix Factorization: Predicting All Ratings at Once">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.19</span> (Matrix Factorization: Predicting All Ratings at Once).</strong> In the vector example, we saw how the inner product \(\mathbf{p}_u^\top \mathbf{q}_i\) could predict a single rating for user \(u\) on movie <span class="math-nowrap">\(i\).</span> But a real-world recommendation system needs to reason about billions of users and millions of movies/tv-series. Matrix-matrix multiplication allows us to compute all possible predicted ratings in one go. The system learns two smaller, “latent feature” matrices:</p>
+  <ul>
+  <li>A user-feature matrix <span class="math-nowrap">\(\mathbf{P} \in \mathbb{R}^{m \times k}\),</span> where each of the \(m\) rows is a \(k\)-dimensional vector representing a user’s tastes.</li>
+  <li>A movie-feature matrix <span class="math-nowrap">\(\mathbf{Q} \in \mathbb{R}^{n \times k}\),</span> where each of the \(n\) rows is a \(k\)-dimensional vector representing a movie’s characteristics.</li>
+</ul>
+  <p>To get all \(m \times n\) rating predictions, we multiply the user-feature matrix \(\mathbf{P}\) by the transpose of the movie-feature matrix, <span class="math-nowrap">\(\mathbf{Q}^\top\).</span> The element at the <span class="math-nowrap">\(i\)-th</span> row and <span class="math-nowrap">\(j\)-th</span> column of the resulting matrix is the inner product of the <span class="math-nowrap">\(i\)-th</span> user’s vector with the <span class="math-nowrap">\(j\)-th</span> movie’s vector.</p>
+  \[ \underbrace{\widehat{\mathbf{R}}}_{m \times n} = \underbrace{\mathbf{P}}_{m \times k} \cdot \underbrace{\mathbf{Q}^\top}_{k \times n} \]
+  \[ \begin{bmatrix}
+\hat{r}_{11} &amp; \cdots &amp; \hat{r}_{1n} \\
+\vdots &amp; \ddots &amp; \vdots \\
+\hat{r}_{m1} &amp; \cdots &amp; \hat{r}_{mn}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\text{--- user}_1 \text{ ---} \\
+\vdots \\
+\text{--- user}_m \text{ ---}
+\end{bmatrix}
+\begin{bmatrix}
+| &amp; &amp; | \\
+\text{movie}_1 &amp; \cdots &amp; \text{movie}_n \\
+| &amp; &amp; |
+\end{bmatrix} \]
+  <p>This single matrix multiplication generates the complete matrix of predicted ratings. The optimization task is then to find the matrices \(\mathbf{P}\) and \(\mathbf{Q}\) such that their product \(\mathbf{P}\mathbf{Q}^\top\) is as close as possible to the matrix of known ratings.</p>
+</div>
+</div>
+
+<aside id="station-ratings-pqt" class="wb-station" style="--wb-row: 12 / 13" data-station data-anchor="ex-3-19" data-station-label="Example 3.19" data-station-title="all predicted ratings at once" data-ui aria-label="Workbench · Example 3.19: predicted ratings product">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-3-19">Example 3.19</a>
+    </div>
+    <div data-codebox data-snippet-id="ratings-pqt" aria-label="Predicted ratings matrix product code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">all predicted ratings at once</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="ratings-pqt"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="ratings-pqt" aria-label="Copy predicted ratings code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="ratings-pqt"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>P = np.array([[1.0, 0.0],  # 3 users, k = 2</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>              [0.0, 1.0],</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>              [0.5, 0.5]])</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>Q = np.array([[5.0, 1.0],  # 4 movies</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>              [1.0, 5.0],</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>              [3.0, 3.0],</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>              [4.0, 0.0]])</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>R = P @ Q.T                # all 3 x 4</span>
+<span class="cb-code-line" data-line="9"><span class="cb-ln" data-ln>9</span>print(R)</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="ratings-pqt">[[5. 1. 3. 4.]
+ [1. 5. 3. 0.]
+ [3. 3. 3. 2.]]</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 13">
+<div class="book-env station-anchor book-example" id="ex-3-20" data-env-kind="Example" data-env-num="3.20" data-env-title="Attention Mechanisms">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.20</span> (Attention Mechanisms).</strong> The vector example showed how an inner product could compute an “attention score” between a single “query” word and a single “key” word. The mechanism that powers Large Language Models (LLMs) like ChatGPT needs to do this for every word in a sentence against every other word, all at once. This is a perfect job for matrix-matrix multiplication.</p>
+  <p>For a sentence with \(s\) words, the model generates three matrices from the input word embeddings:</p>
+  <ul>
+  <li>A Query matrix <span class="math-nowrap">\(\mathbf{Q} \in \mathbb{R}^{s \times d}\),</span> where each row is the “query” vector for a word asking, “Who should I pay attention to?”</li>
+  <li>A Key matrix <span class="math-nowrap">\(\mathbf{K} \in \mathbb{R}^{s \times d}\),</span> where each row is the “key” vector for a word answering, “Here is the information I have.”</li>
+  <li>A Value matrix <span class="math-nowrap">\(\mathbf{V} \in \mathbb{R}^{s \times d}\),</span> where each row is the “value” vector representing the actual content of a word.</li>
+</ul>
+  <p>The attention scores are computed by multiplying the Query matrix by the transpose of the Key matrix. The resulting \(s \times s\) matrix contains all pairwise similarity scores between every word in the sentence.</p>
+  \[ \underbrace{\mathbf{Scores}}_{s \times s} = \underbrace{\mathbf{Q}}_{s \times d} \cdot \underbrace{\mathbf{K}^\top}_{d \times s} \]
+  <p>The element \((\mathbf{Scores})_{ij}\) is the inner product of the query from word \(i\) and the key from word <span class="math-nowrap">\(j\),</span> representing how much word \(i\) should attend to word <span class="math-nowrap">\(j\).</span> These scores are then normalized (typically using a softmax function) and multiplied by the Value matrix \(\mathbf{V}\) to produce the final output. The core of this entire mechanism is a single, powerful matrix multiplication that computes \(s^2\) alignment scores in parallel.</p>
+</div>
+</div>
+
+<aside id="station-attention-scores" class="wb-station" style="--wb-row: 13 / 14" data-station data-anchor="ex-3-20" data-station-label="Example 3.20" data-station-title="attention for three words (our own numbers)" data-ui aria-label="Workbench · Example 3.20: attention scores">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-3-20">Example 3.20</a>
+    </div>
+    <div data-codebox data-snippet-id="attention-scores" aria-label="Three-word attention scores code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">attention for three words (our own numbers)</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="attention-scores"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="attention-scores" aria-label="Copy attention scores code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="attention-scores"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>Q = np.array([[1., 0.], [0., 1.], [1., 1.]])</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>K = Q                      # keys = queries</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>V = np.array([[1., 0.], [0., 1.], [2., 2.]])</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>S = Q @ K.T                # all 3 x 3 scores</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>E = np.exp(S)              # softmax, by row</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>W = E / E.sum(axis=1, keepdims=True)</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>print(S)</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>print((W @ V).round(2))</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="attention-scores">[[1. 0. 1.]
+ [0. 1. 1.]
+ [1. 1. 2.]]
+[[1.27 1.  ]
+ [1.   1.27]
+ [1.36 1.36]]</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 14">
+<div class="book-env book-example" id="ex-3-21" data-env-kind="Example" data-env-num="3.21" data-env-title="Convolution">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.21</span> (Convolution).</strong> Convolutional Neural Networks, used for image recognition, are typically understood as sliding a small filter (a kernel) across an image. While this is conceptually intuitive, it is computationally inefficient. Modern deep learning libraries achieve speedups by cleverly reformulating this sliding process as a single, large matrix-matrix multiplication, a technique often called <code>im2col</code> (image-to-column).</p>
+  <p>Imagine a small \(3 \times 3\) kernel that slides over an image.</p>
+  <ol>
+  <li><strong>Kernel Matrix:</strong> All the kernels (or filters) are unrolled from their 2D shape into rows of a single, large kernel matrix <span class="math-nowrap">\(\mathbf{W}_{\text{flat}}\).</span></li>
+  <li><strong>Image Patch Matrix:</strong> The <code>im2col</code> operation extracts every single image patch that the kernel would slide over. Each patch is unrolled into a column. These columns are then stacked side-by-side to form a huge intermediate image patch matrix <span class="math-nowrap">\(\mathbf{X}_{\text{col}}\).</span> The number of rows in this matrix matches the number of columns in the kernel matrix.</li>
+</ol>
+  <p>The entire convolution operation, which involves thousands of sliding inner products, is now reduced to one matrix-matrix multiplication:</p>
+  \[ \underbrace{\mathbf{Y}_{\text{flat}}}_{\text{Output Features}} = \underbrace{\mathbf{W}_{\text{flat}}}_{\text{Filters}} \cdot \underbrace{\mathbf{X}_{\text{col}}}_{\text{Image Patches}} \]
+  <p>The resulting output matrix \(\mathbf{Y}_{\text{flat}}\) contains the output of the convolutional layer in a flattened form, which is then reshaped back into its proper 2D spatial arrangement. By converting convolution into this form, deep learning frameworks can leverage highly optimized matrix multiplication routines (like BLAS and cuBLAS on GPUs) that are the fastest numerical operations available on modern hardware. This transformation is one of the key reasons why CNNs can be trained so efficiently.</p>
+</div>
+
+<h3 id="sec-3-5-4" data-title="The Inner Product of Matrices"><span class="sec-num" data-ui>3.5.4</span> The Inner Product of Matrices</h3>
+
+<p>The concept of an inner product can be extended from vectors to matrices. The <em>inner product</em> of two matrices \(\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times p}\) is a scalar defined as the sum of the element-wise products of their entries. It can be computed elegantly using the trace operator, <span class="math-nowrap">\(\text{Tr}(\cdot)\),</span> which sums the diagonal elements of a square matrix:</p>
+
+\[ \langle \mathbf{A}, \mathbf{B} \rangle = \sum_{i=1}^m \sum_{j=1}^p A_{ij} B_{ij} = \text{Tr}(\mathbf{A}^\top \mathbf{B}). \]
+
+<p>This definition reveals a powerful connection: the inner product of two matrices is identical to the inner product of their vectorized forms, i.e., <span class="math-nowrap">\(\langle \text{vec}(\mathbf{A}), \text{vec}(\mathbf{B}) \rangle\).</span> <em>Check it!</em></p>
+
+<ul>
+  <li><strong>Properties:</strong> The matrix inner product inherits all the properties of the vector one: it is commutative, distributive, and bilinear.</li>
+  <li><strong>Complexity:</strong> This operation requires \(mp\) multiplications and \(mp-1\) additions. The complexity is <span class="math-nowrap">\(O(mp)\).</span></li>
+</ul>
+
+<h3 id="sec-3-5-5" data-title="The Outer Product of Vectors"><span class="sec-num" data-ui>3.5.5</span> The Outer Product of Vectors</h3>
+
+<p>The <strong>outer product</strong> of an <span class="math-nowrap">\(m\)-vector</span> \(\mathbf{x}\) and a <span class="math-nowrap">\(p\)-vector</span> \(\mathbf{y}\) is the \(m \times p\) matrix <span class="math-nowrap">\(\mathbf{A} = \mathbf{x}\mathbf{y}^\top\),</span> where <span class="math-nowrap">\(A_{ij} = x_i y_j\).</span></p>
+
+<ul>
+  <li><strong>Complexity:</strong> This requires \(mp\) multiplications. The complexity is <span class="math-nowrap">\(O(mp)\).</span></li>
+</ul>
+
+<p>Outer products of non-zero vectors create rank-one matrices (more about rank of a matrix later in the class) and are fundamental in many algorithms, including the update rules in some optimization methods and the decomposition of matrices.</p>
+
+<h2 id="sec-3-6" data-title="Functions of Matrices"><span class="sec-num" data-ui>3.6</span> Functions of Matrices</h2>
+
+<p>Just as we defined scalar-valued functions of vectors, we can define functions that take a matrix as input and produce a single scalar output. In AI, these are often cost or loss functions that measure how well a matrix of model parameters, <span class="math-nowrap">\(\mathbf{W}\),</span> performs on a given task. The principles of optimization remain the same, but our variable now lives in a higher-dimensional matrix space.</p>
+
+<h3 id="sec-3-6-1" data-title="Example: Multivariate Linear Regression"><span class="sec-num" data-ui>3.6.1</span> Example: Multivariate Linear Regression</h3>
+
+<p>A powerful generalization of the least-squares problem is <em>multivariate</em> or <em>multi-target</em> linear regression. Instead of predicting a single outcome, we want to predict multiple outcomes simultaneously.</p>
+
+<p>Imagine we want to predict not just the price of a house, but also its expected time on the market and a “desirability” score. For each of the \(n\) houses in our dataset, we have an input feature vector <span class="math-nowrap">\(\mathbf{x}_i \in \mathbb{R}^p\).</span> Our target is now a vector of \(d\) outcomes, <span class="math-nowrap">\(\mathbf{y}_i \in \mathbb{R}^d\).</span></p>
+
+<p><em>The Model.</em> Our model must now map a \(p\)-dimensional input to a \(d\)-dimensional output. A linear model can achieve this using a weight matrix <span class="math-nowrap">\(\mathbf{W} \in \mathbb{R}^{p \times d}\).</span> The prediction for the <span class="math-nowrap">\(i\)-th</span> data point is a vector:</p>
+
+\[ \hat{\mathbf{y}}_i = \mathbf{W}^\top \mathbf{x}_i \quad (\text{so as a row vector, } \hat{\mathbf{y}}_i^\top = \mathbf{x}_i^\top \mathbf{W}). \]
+
+<p>Here, the <span class="math-nowrap">\(j\)-th</span> element of our prediction, <span class="math-nowrap">\((\hat{\mathbf{y}}_i)_j\),</span> is the inner product of the feature vector \(\mathbf{x}_i\) with the <span class="math-nowrap">\(j\)-th</span> column of the weight matrix, <span class="math-nowrap">\(\mathbf{w}_{:,j}\).</span> Each column of \(\mathbf{W}\) can be thought of as a separate regression model for one of the \(d\) outcomes.</p>
+
+<p><em>The Cost Function.</em> Our goal is to find the single weight matrix \(\mathbf{W}\) that minimizes the error across all data points and across all prediction targets. We can define the error as the sum of squared differences between every predicted element and every true element.</p>
+
+<p>Let’s define a residual matrix <span class="math-nowrap">\(\mathbf{R} = \mathbf{Y} - \mathbf{X}\mathbf{W}\),</span> where \(\mathbf{X}\) is the \(n \times p\) matrix of input features (each row is an <span class="math-nowrap">\(\mathbf{x}_i^\top\))</span> and \(\mathbf{Y}\) is the \(n \times d\) matrix of true outcomes. The element \(R_{ij}\) is the error for the <span class="math-nowrap">\(j\)-th</span> outcome of the <span class="math-nowrap">\(i\)-th</span> data point. The total cost is the sum of the squares of all elements in this residual matrix:</p>
+
+\[ f(\mathbf{W}) = \sum_{i=1}^n \sum_{j=1}^d R_{ij}^2 = \sum_{i=1}^n \sum_{j=1}^d \left( Y_{ij} - (\mathbf{XW})_{ij} \right)^2. \]
+
+<p>Expanding the term <span class="math-nowrap">\((\mathbf{XW})_{ij}\),</span> which is the inner product of the <span class="math-nowrap">\(i\)-th</span> row of \(\mathbf{X}\) and the <span class="math-nowrap">\(j\)-th</span> column of <span class="math-nowrap">\(\mathbf{W}\),</span> gives:</p>
+
+\[ f(\mathbf{W}) = \sum_{i=1}^n \sum_{j=1}^d \left( Y_{ij} - \sum_{k=1}^p X_{ik}W_{kj} \right)^2. \]
+
+<p>This is a quadratic function of the elements of <span class="math-nowrap">\(\mathbf{W}\).</span> The optimization problem is to find the matrix \(\mathbf{W}^\star\) that minimizes this cost:</p>
+
+\[ \min_{\mathbf{W} \in \mathbb{R}^{p \times d}} f(\mathbf{W}). \]
+
+<h3 id="sec-3-6-2" data-title="Taylor Approximation for Matrix Functions"><span class="sec-num" data-ui>3.6.2</span> Taylor Approximation for Matrix Functions</h3>
+
+<p>To develop an iterative algorithm like gradient descent, we need to understand how a function \(f(\mathbf{W})\) changes when we make a small change to the matrix <span class="math-nowrap">\(\mathbf{W}\).</span> This requires generalizing the Taylor approximation to functions of matrices.</p>
+
+<p>The first-order Taylor approximation for a function \(f: \mathbb{R}^{m \times p} \to \mathbb{R}\) around a point \(\mathbf{W}_0\) is a direct analogue of the vector case. It uses the gradient, which is now a matrix, and the matrix inner product.</p>
+
+<div class="book-env book-definition" id="def-3-1" data-env-kind="Definition" data-env-num="3.1" data-env-title="1st Taylor Approximation for Matrix Functions">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 3.1</span> (1st Taylor Approximation for Matrix Functions).</strong> The linear approximation of a differentiable function \(f(\mathbf{W})\) for a matrix \(\mathbf{W}\) near a point \(\mathbf{W}_0\) is given by:</p>
+  \[ f(\mathbf{W}) \approx f(\mathbf{W}_0) + \langle \nabla f(\mathbf{W}_0), \mathbf{W} - \mathbf{W}_0 \rangle. \]
+  <p>Here, \(\nabla f(\mathbf{W}_0)\) is the gradient of \(f\) evaluated at <span class="math-nowrap">\(\mathbf{W}_0\).</span> It is an \(m \times p\) matrix of the same dimensions as <span class="math-nowrap">\(\mathbf{W}\).</span> The inner product \(\langle \mathbf{A}, \mathbf{B} \rangle = \mathrm{Tr}(\mathbf{A}^\top \mathbf{B})\) is the matrix inner product.</p>
+</div>
+
+<h3 id="sec-3-6-3" data-title="The Gradient of a Matrix Function"><span class="sec-num" data-ui>3.6.3</span> The Gradient of a Matrix Function</h3>
+
+<p>For a function \(f\) that takes an \(m \times p\) matrix \(\mathbf{W}\) as input, its gradient, <span class="math-nowrap">\(\nabla f(\mathbf{W})\),</span> is also an \(m \times p\) matrix. Each element of the gradient matrix is the partial derivative of the function with respect to the corresponding element of <span class="math-nowrap">\(\mathbf{W}\):</span></p>
+
+\[ (\nabla f(\mathbf{W}))_{ij} = \frac{\partial f}{\partial W_{ij}}. \]
+
+<p>The gradient matrix \(\nabla f(\mathbf{W})\) points in the direction of steepest ascent in the high-dimensional space of matrices.</p>
+
+<div class="book-env book-example" id="ex-3-22" data-env-kind="Example" data-env-num="3.22" data-env-title="Gradient of the Squared Sum">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.22</span> (Gradient of the Squared Sum).</strong> Let’s revisit the simple cost function <span class="math-nowrap">\(f(\mathbf{W}) = \sum_{i=1}^m \sum_{j=1}^p W_{ij}^2\).</span> To find its gradient, we compute the partial derivative with respect to an arbitrary element, say <span class="math-nowrap">\(W_{kl}\).</span></p>
+  \[ \frac{\partial f}{\partial W_{kl}} = \frac{\partial}{\partial W_{kl}} \left( \sum_{i=1}^m \sum_{j=1}^p W_{ij}^2 \right). \]
+  <p>The derivative is zero for all terms in the sum where <span class="math-nowrap">\((i,j) \neq (k,l)\).</span> The only non-zero term is when we differentiate <span class="math-nowrap">\(W_{kl}^2\):</span></p>
+  \[ \frac{\partial f}{\partial W_{kl}} = \frac{\partial}{\partial W_{kl}} (W_{kl}^2) = 2W_{kl}. \]
+  <p>Since this holds for any element <span class="math-nowrap">\((k,l)\),</span> the gradient matrix is:</p>
+  \[ (\nabla f(\mathbf{W}))_{kl} = 2W_{kl} \quad \implies \quad \nabla f(\mathbf{W}) = 2\mathbf{W}. \]
+  <p>This is a perfect analogue of the vector case where the gradient of \(\|\mathbf{x}\|_2^2\) is <span class="math-nowrap">\(2\mathbf{x}\).</span></p>
+</div>
+
+<div class="book-env book-example" id="ex-3-23" data-env-kind="Example" data-env-num="3.23" data-env-title="Gradient of a Linear Matrix Function">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.23</span> (Gradient of a Linear Matrix Function).</strong> Consider the linear function <span class="math-nowrap">\(f(\mathbf{W}) = \langle \mathbf{A}, \mathbf{W} \rangle = \sum_{i=1}^m \sum_{j=1}^p A_{ij}W_{ij}\).</span> To find the gradient, we compute the partial derivative with respect to an arbitrary element <span class="math-nowrap">\(W_{kl}\):</span></p>
+  \[ \frac{\partial f}{\partial W_{kl}} = \frac{\partial}{\partial W_{kl}} \left( \sum_{i=1}^m \sum_{j=1}^p A_{ij}W_{ij} \right). \]
+  <p>Again, the derivative is zero for all terms except where <span class="math-nowrap">\((i,j) = (k,l)\):</span></p>
+  \[ \frac{\partial f}{\partial W_{kl}} = \frac{\partial}{\partial W_{kl}} (A_{kl}W_{kl}) = A_{kl}. \]
+  <p>Since this holds for any element, the gradient matrix is simply:</p>
+  \[ (\nabla f(\mathbf{W}))_{kl} = A_{kl} \quad \implies \quad \nabla f(\mathbf{W}) = \mathbf{A}. \]
+  <p>This is the matrix analogue of the fact that the gradient of \(\mathbf{a}^\top\mathbf{x}\) is <span class="math-nowrap">\(\mathbf{a}\).</span></p>
+</div>
+
+<h3 id="sec-3-6-4" data-title="Gradient Descent for Matrix Functions"><span class="sec-num" data-ui>3.6.4</span> Gradient Descent for Matrix Functions</h3>
+
+<p>The logic of gradient descent remains unchanged. To minimize <span class="math-nowrap">\(f(\mathbf{W})\),</span> we start with an initial guess \(\mathbf{W}_0\) and iteratively take steps in the direction of the negative gradient.</p>
+
+<div class="book-env book-definition" id="def-3-2" data-env-kind="Definition" data-env-num="3.2" data-env-title="Gradient Descent for Matrices">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 3.2</span> (Gradient Descent for Matrices).</strong> Given a differentiable function \(f(\mathbf{W})\) and a starting matrix <span class="math-nowrap">\(\mathbf{W}_0\),</span> the gradient descent algorithm generates a sequence of matrices via the update rule:</p>
+  \[ \mathbf{W}_{t+1} = \mathbf{W}_t - \eta \nabla f(\mathbf{W}_t), \]
+  <p>for <span class="math-nowrap">\(t = 0, 1, 2, \dots\).</span> Here, \(\eta &gt; 0\) is the learning rate, and the update involves a matrix subtraction.</p>
+</div>
+
+<div class="book-env book-example" id="ex-3-24" data-env-kind="Example" data-env-num="3.24" data-env-title="On-Paper Gradient Descent with a 2x2 Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.24</span> (On-Paper Gradient Descent with a 2x2 Matrix).</strong> Let’s find the matrix \(\mathbf{W}\) that minimizes its squared distance to a target matrix <span class="math-nowrap">\(\mathbf{B}\).</span></p>
+  <ul>
+  <li>Objective Function: <span class="math-nowrap">\(f(\mathbf{W}) = \frac{1}{2} \sum_{i=1}^2 \sum_{j=1}^2 (W_{ij} - B_{ij})^2\).</span></li>
+  <li>Target Matrix: Let <span class="math-nowrap">\(\mathbf{B} = \begin{bmatrix} 5 &amp; 1 \\ 0 &amp; 3 \end{bmatrix}\).</span> The obvious minimum is at <span class="math-nowrap">\(\mathbf{W}^\star = \mathbf{B}\).</span></li>
+  <li>Gradient: From our earlier examples, it can be shown that <span class="math-nowrap">\(\nabla f(\mathbf{W}) = \mathbf{W} - \mathbf{B}\).</span></li>
+</ul>
+  <p>Let’s perform one step of gradient descent.</p>
+  <ul>
+  <li>Starting Point: <span class="math-nowrap">\(\mathbf{W}_0 = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\).</span></li>
+  <li>Learning Rate: <span class="math-nowrap">\(\eta = 0.5\).</span></li>
+</ul>
+  <p><strong>Iteration 1:</strong></p>
+  <ol>
+  <li><em>Calculate the Gradient at <span class="math-nowrap">\(\mathbf{W}_0\):</span></em>
+\[ \nabla f(\mathbf{W}_0) = \mathbf{W}_0 - \mathbf{B} = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} - \begin{bmatrix} 5 &amp; 1 \\ 0 &amp; 3 \end{bmatrix} = \begin{bmatrix} -5 &amp; -1 \\ 0 &amp; -3 \end{bmatrix}. \]</li>
+  <li><em>Perform the Update:</em>
+\[ \begin{aligned}
+\mathbf{W}_1 &amp;= \mathbf{W}_0 - \eta \nabla f(\mathbf{W}_0) \\
+    &amp;= \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} - 0.5 \begin{bmatrix} -5 &amp; -1 \\ 0 &amp; -3 \end{bmatrix} \\
+    &amp;= \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} - \begin{bmatrix} -2.5 &amp; -0.5 \\ 0 &amp; -1.5 \end{bmatrix} \\
+    &amp;= \begin{bmatrix} 2.5 &amp; 0.5 \\ 0 &amp; 1.5 \end{bmatrix}.
+\end{aligned} \]</li>
+</ol>
+  <p>After one step, our estimate \(\mathbf{W}_1\) has moved from the zero matrix to a matrix that is halfway to the target <span class="math-nowrap">\(\mathbf{B}\).</span> Subsequent iterations will continue to close this gap, with the update step size shrinking as \(\mathbf{W}_t\) gets closer to \(\mathbf{B}\) and the gradient \(\mathbf{W}_t - \mathbf{B}\) gets smaller. This simple example shows how the entire gradient descent framework seamlessly generalizes from vector variables to matrix variables.</p>
+</div>
+
+<h2 id="sec-3-7" data-title="Norms and Distances for Matrices"><span class="sec-num" data-ui>3.7</span> Norms and Distances for Matrices</h2>
+
+<p>To formalize the notion of a matrix’s “size” or the “distance” between two matrices, we extend the concept of norms from vectors to matrices. This is not just a theoretical exercise; in machine learning, we constantly need to measure quantities like the magnitude of a neural network’s weight matrix (to prevent it from getting too large) or the magnitude of a prediction error matrix (which we aim to minimize). A function \(\|\cdot\|: \mathbb{R}^{m \times p} \to \mathbb{R}\) is a valid norm if it satisfies the same four axioms as vector norms for all matrices \(\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times p}\) and any scalar <span class="math-nowrap">\(\alpha \in \mathbb{R}\):</span></p>
+
+<ol>
+  <li><em>Non-negativity:</em> <span class="math-nowrap">\(\|\mathbf{A}\| \ge 0\).</span></li>
+  <li><em>Definiteness:</em> \(\|\mathbf{A}\| = 0\) if and only if <span class="math-nowrap">\(\mathbf{A} = \mathbf{0}\).</span></li>
+  <li><em>Positive Homogeneity:</em> <span class="math-nowrap">\(\|\alpha\mathbf{A}\| = |\alpha|\|\mathbf{A}\|\).</span></li>
+  <li><em>Triangle Inequality:</em> <span class="math-nowrap">\(\|\mathbf{A}+\mathbf{B}\| \le \|\mathbf{A}\| + \|\mathbf{B}\|\).</span></li>
+</ol>
+
+<p>These axioms ensure that any matrix norm provides a consistent measure of magnitude. While many such norms exist, we will focus on the direct generalizations of the vector norms we have already seen.</p>
+
+<h3 id="sec-3-7-1" data-title="The Frobenius Norm (Matrix ℓ₂-norm but use ‖·‖_F to denote it)"><span class="sec-num" data-ui>3.7.1</span> The Frobenius Norm (Matrix <span class="math-nowrap">\(\ell_2\)-norm</span> but use \(\|\cdot\|_F\) to denote it)</h3>
+
+<p>The most direct and widely used matrix norm is the <strong>Frobenius norm</strong>, which is the matrix equivalent of the vector <span class="math-nowrap">\(\ell_2\)-norm.</span> It is defined as the square root of the sum of the squares of all its elements. If we were to “unroll” or “vectorize” the matrix into a single long vector of size <span class="math-nowrap">\(mp\),</span> its Frobenius norm would be identical to the <span class="math-nowrap">\(\ell_2\)-norm</span> of that vector. Its math form is:</p>
+
+\[ \|\mathbf{A}\|_F = \sqrt{\sum_{i=1}^m \sum_{j=1}^p A_{ij}^2} = \sqrt{\langle \mathbf{A}, \mathbf{A} \rangle} = \sqrt{\text{Tr}(\mathbf{A}^\top \mathbf{A})}. \]
+
+<ul>
+  <li><strong>Complexity Analysis:</strong> To compute the Frobenius norm, we must perform:
+<ul>
+  <li>\(mp\) multiplications to square each element <span class="math-nowrap">\(A_{ij}\).</span></li>
+  <li>\(mp-1\) additions to sum the squared elements.</li>
+  <li>1 square root operation.</li>
+</ul>
+<p>The complexity is therefore <span class="math-nowrap">\(O(mp)\).</span></p></li>
+</ul>
+
+<h3 id="sec-3-7-2" data-title="The Element-wise ℓ₁-norm"><span class="sec-num" data-ui>3.7.2</span> The Element-wise <span class="math-nowrap">\(\ell_1\)-norm</span></h3>
+
+<p>Analogous to the vector <span class="math-nowrap">\(\ell_1\)-norm,</span> this norm is the sum of the absolute values of all elements in the matrix. It is sometimes used in optimization problems to encourage sparsity (many zero elements) in a weight matrix.</p>
+
+\[ \|\mathbf{A}\|_1 = \sum_{i=1}^m \sum_{j=1}^p |A_{ij}|. \]
+
+<ul>
+  <li><strong>Complexity Analysis:</strong> Computing this norm requires:
+<ul>
+  <li>\(mp\) absolute value operations.</li>
+  <li>\(mp-1\) additions.</li>
+</ul>
+<p>The total complexity is <span class="math-nowrap">\(O(mp)\).</span></p></li>
+</ul>
+
+<h3 id="sec-3-7-3" data-title="The Max Norm (Element-wise ℓ∞-norm)"><span class="sec-num" data-ui>3.7.3</span> The Max Norm (Element-wise <span class="math-nowrap">\(\ell_\infty\)-norm)</span></h3>
+
+<p>Analogous to the vector <span class="math-nowrap">\(\ell_\infty\)-norm,</span> the max norm of a matrix is simply the maximum absolute value among all of its elements. This norm is often used as a constraint in optimization to keep the magnitude of individual weights in a neural network from growing too large.</p>
+
+\[ \|\mathbf{A}\|_\infty = \max_{\substack{1 \le i \le m \\ 1 \le j \le p}} |A_{ij}|. \]
+
+<ul>
+  <li><strong>Complexity Analysis:</strong> Computing this norm requires:
+<ul>
+  <li>\(mp\) absolute value operations.</li>
+  <li>\(mp-1\) comparisons to find the maximum element.</li>
+</ul>
+<p>The complexity is <span class="math-nowrap">\(O(mp)\).</span></p></li>
+</ul>
+
+<p><em>We note that there are (more rigorously) many matrix-induced norms in the literature, but for the purposes of this class, the above definitions suffice. In more advanced topics, one needs to be careful when reading research materials about matrix norm definitions and what they represent.</em></p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 15">
+<div class="book-env station-anchor book-example" id="ex-3-25" data-env-kind="Example" data-env-num="3.25" data-env-title="Matrix Norm Calculation">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.25</span> (Matrix Norm Calculation).</strong> Let <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 1 &amp; -2 &amp; 0 \\ 3 &amp; -4 &amp; 5 \end{bmatrix}\).</span> Let’s compute its three element-wise norms.</p>
+  <ul>
+  <li><strong>Frobenius Norm:</strong>
+\[ \begin{aligned}
+\|\mathbf{A}\|_F &amp;= \sqrt{1^2 + (-2)^2 + 0^2 + 3^2 + (-4)^2 + 5^2} \\ &amp;= \sqrt{1 + 4 + 0 + 9 + 16 + 25} = \sqrt{55} \approx 7.416.
+\end{aligned} \]</li>
+  <li><strong><span class="math-nowrap">\(\ell_1\)-norm:</span></strong> <span class="math-nowrap">\(\|\mathbf{A}\|_1 = |1| + |-2| + |0| + |3| + |-4| + |5| = 1 + 2 + 0 + 3 + 4 + 5 = 15\).</span></li>
+  <li><strong>Max Norm:</strong> <span class="math-nowrap">\(\|\mathbf{A}\|_\infty = \max(|1|, |-2|, |0|, |3|, |-4|, |5|) = 5\).</span></li>
+</ul>
+</div>
+</div>
+
+<aside id="station-entrywise-norms" class="wb-station" style="--wb-row: 15 / 16" data-station data-anchor="ex-3-25" data-station-label="Example 3.25" data-station-title="the three entrywise norms of Example 3.25" data-ui aria-label="Workbench · Example 3.25: entrywise matrix norms">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-3-25">Example 3.25</a>
+    </div>
+    <div data-codebox data-snippet-id="entrywise-norms" aria-label="Entrywise matrix norms code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">the three entrywise norms of Example 3.25</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="entrywise-norms"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="entrywise-norms" aria-label="Copy entrywise matrix norms code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="entrywise-norms"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>A = np.array([[1, -2, 0], [3, -4, 5]])</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>print(np.linalg.norm(A))     # Frobenius</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>print(np.abs(A).sum())       # entrywise l1</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>print(np.abs(A).max())       # max norm</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span># careful: np.linalg.norm(A, 1) is another</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span># norm (the largest column sum, here 6)</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="entrywise-norms">7.416198487095663
+15
+5</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 16">
+<h3 id="sec-3-7-4" data-title="Algebraic Properties of the Frobenius Norm"><span class="sec-num" data-ui>3.7.4</span> Algebraic Properties of the Frobenius Norm</h3>
+
+<p>The identity \(\|\mathbf{A}\|_F^2 = \langle \mathbf{A}, \mathbf{A} \rangle\) is the critical bridge between the algebraic inner product and the geometric norm, just as it was for vectors. This allows us to generalize key algebraic properties to matrices.</p>
+
+<p><strong>Identity (Norm of a Sum):</strong> For any two matrices <span class="math-nowrap">\(\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times p}\),</span></p>
+
+\[ \|\mathbf{A} + \mathbf{B}\|_F^2 = \|\mathbf{A}\|_F^2 + 2\langle \mathbf{A}, \mathbf{B} \rangle + \|\mathbf{B}\|_F^2. \]
+
+<p><strong>Proof.</strong> The proof is a direct application of the distributive and commutative properties of the matrix inner product, mirroring the vector case exactly.</p>
+
+\[ \begin{aligned}
+\|\mathbf{A} + \mathbf{B}\|_F^2 &amp;= \langle \mathbf{A} + \mathbf{B}, \mathbf{A} + \mathbf{B} \rangle \\
+&amp;= \langle \mathbf{A}, \mathbf{A} + \mathbf{B} \rangle + \langle \mathbf{B}, \mathbf{A} + \mathbf{B} \rangle \quad (\text{Distributivity}) \\
+&amp;= \langle \mathbf{A}, \mathbf{A} \rangle + \langle \mathbf{A}, \mathbf{B} \rangle + \langle \mathbf{B}, \mathbf{A} \rangle + \langle \mathbf{B}, \mathbf{B} \rangle \quad (\text{Same}) \\
+&amp;= \|\mathbf{A}\|_F^2 + \langle \mathbf{A}, \mathbf{B} \rangle + \langle \mathbf{A}, \mathbf{B} \rangle + \|\mathbf{B}\|_F^2 \quad (\text{Commutativity}) \\
+&amp;= \|\mathbf{A}\|_F^2 + 2\langle \mathbf{A}, \mathbf{B} \rangle + \|\mathbf{B}\|_F^2. \quad \square
+\end{aligned} \]
+
+<h3 id="sec-3-7-5" data-title="Revisiting the Quadratic Example: Multivariate Regression"><span class="sec-num" data-ui>3.7.5</span> Revisiting the Quadratic Example: Multivariate Regression</h3>
+
+<p>We can now use this more powerful notation to analyze the objective function for multivariate linear regression, revealing its underlying quadratic structure.</p>
+
+<div class="book-env book-example" id="ex-3-26" data-env-kind="Example" data-env-num="3.26" data-env-title="Least-Squares Matrix Objective">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.26</span> (Least-Squares Matrix Objective).</strong> Consider the objective function <span class="math-nowrap">\(f(\mathbf{W}) = \frac{1}{2} \|\mathbf{Y} - \mathbf{XW}\|_F^2\),</span> where we seek to find the optimal weight matrix <span class="math-nowrap">\(\mathbf{W}\).</span> This is equivalent to the multivariate linear regression problem in the previous section! We can expand this using the identity for the squared norm of a difference, <span class="math-nowrap">\(\|\mathbf{A}-\mathbf{B}\|_F^2 = \|\mathbf{A}\|_F^2 - 2\langle \mathbf{A},\mathbf{B} \rangle + \|\mathbf{B}\|_F^2\).</span> Let \(\mathbf{A} = \mathbf{Y}\) and <span class="math-nowrap">\(\mathbf{B} = \mathbf{XW}\).</span></p>
+  \[ \begin{aligned}
+f(\mathbf{W}) &amp;= \frac{1}{2} \left( \|\mathbf{Y}\|_F^2 - 2\langle \mathbf{Y}, \mathbf{XW} \rangle + \|\mathbf{XW}\|_F^2 \right) \\
+&amp;= \frac{1}{2}\|\mathbf{Y}\|_F^2 - \langle \mathbf{Y}, \mathbf{XW} \rangle + \frac{1}{2}\|\mathbf{XW}\|_F^2.
+\end{aligned} \]
+  <p>This expression neatly separates the objective into three parts:</p>
+  <ol>
+  <li>A constant term, <span class="math-nowrap">\(\frac{1}{2}\|\mathbf{Y}\|_F^2\),</span> which does not depend on our variable <span class="math-nowrap">\(\mathbf{W}\).</span></li>
+  <li>A linear term in <span class="math-nowrap">\(\mathbf{W}\),</span> given by the inner product <span class="math-nowrap">\(-\langle \mathbf{Y}, \mathbf{XW} \rangle\).</span></li>
+  <li>A quadratic term in <span class="math-nowrap">\(\mathbf{W}\),</span> given by <span class="math-nowrap">\(\frac{1}{2}\|\mathbf{XW}\|_F^2\).</span></li>
+</ol>
+  <p>This confirms that the least-squares objective is a quadratic function of the matrix variable <span class="math-nowrap">\(\mathbf{W}\).</span> This structure is fundamental and guarantees that (under certain conditions on <span class="math-nowrap">\(\mathbf{X}\))</span> the function has a single global minimum, making it a well-behaved optimization problem.</p>
+</div>
+
+<h3 id="sec-3-7-6" data-title="Fundamental Inequalities for Matrices"><span class="sec-num" data-ui>3.7.6</span> Fundamental Inequalities for Matrices</h3>
+
+<p>The core geometric inequalities that govern vector spaces extend directly to matrix spaces when using the Frobenius norm and its associated inner product.</p>
+
+<div class="book-env book-lemma book-theorem" id="lem-3-3" data-env-kind="Lemma" data-env-num="3.3" data-env-title="Cauchy-Schwarz Inequality for Matrices">
+  <p><strong class="ex-label env-label"><span data-ui>Lemma 3.3</span> (Cauchy-Schwarz Inequality for Matrices).</strong> For any two matrices <span class="math-nowrap">\(\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times p}\),</span> the following holds:</p>
+  \[ |\langle \mathbf{A}, \mathbf{B} \rangle| \le \|\mathbf{A}\|_F \|\mathbf{B}\|_F. \]
+</div>
+
+<p>The proof follows by recognizing that both the matrix inner product and the Frobenius norm are equivalent to the standard vector operations on the “vectorized” form of the matrices. Let \(\text{vec}(\mathbf{A})\) be the \(mp \times 1\) vector formed by stacking the columns of <span class="math-nowrap">\(\mathbf{A}\).</span> By definition:</p>
+
+<ul>
+  <li><span class="math-nowrap">\(\langle \mathbf{A}, \mathbf{B} \rangle = \sum_{i,j} A_{ij}B_{ij} = \langle \text{vec}(\mathbf{A}), \text{vec}(\mathbf{B}) \rangle\).</span></li>
+  <li><span class="math-nowrap">\(\|\mathbf{A}\|_F = \sqrt{\sum_{i,j} A_{ij}^2} = \|\text{vec}(\mathbf{A})\|_2\).</span></li>
+</ul>
+
+<p>Applying the proven Cauchy-Schwarz inequality for vectors to \(\text{vec}(\mathbf{A})\) and <span class="math-nowrap">\(\text{vec}(\mathbf{B})\):</span></p>
+
+\[ |\langle \text{vec}(\mathbf{A}), \text{vec}(\mathbf{B}) \rangle| \le \|\text{vec}(\mathbf{A})\|_2 \|\text{vec}(\mathbf{B})\|_2. \]
+
+<p>Substituting the matrix equivalents back in yields the desired result.  \(\square\)</p>
+
+<div class="book-env book-lemma book-theorem" id="lem-3-4" data-env-kind="Lemma" data-env-num="3.4" data-env-title="Triangle Inequality for Matrices">
+  <p><strong class="ex-label env-label"><span data-ui>Lemma 3.4</span> (Triangle Inequality for Matrices).</strong> For any two matrices <span class="math-nowrap">\(\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times p}\),</span> the following holds:</p>
+  \[ \|\mathbf{A} + \mathbf{B}\|_F \le \|\mathbf{A}\|_F + \|\mathbf{B}\|_F. \]
+</div>
+
+<p>The proof is identical to the vector case, relying on the matrix Cauchy-Schwarz inequality. We start by expanding the squared norm of the sum:</p>
+
+\[ \begin{aligned}
+\|\mathbf{A}+\mathbf{B}\|_F^2 &amp;= \|\mathbf{A}\|_F^2 + 2\langle \mathbf{A}, \mathbf{B} \rangle + \|\mathbf{B}\|_F^2 \\
+&amp;\le \|\mathbf{A}\|_F^2 + 2|\langle \mathbf{A}, \mathbf{B} \rangle| + \|\mathbf{B}\|_F^2 \quad (\text{since } z \le |z|) \\
+&amp;\le \|\mathbf{A}\|_F^2 + 2\|\mathbf{A}\|_F \|\mathbf{B}\|_F + \|\mathbf{B}\|_F^2 \quad (\text{by Cauchy-Schwarz}) \\
+&amp;= (\|\mathbf{A}\|_F + \|\mathbf{B}\|_F)^2.
+\end{aligned} \]
+
+<p>Taking the square root of both sides gives the triangle inequality.  \(\square\)</p>
+
+<h3 id="sec-3-7-7" data-title="Distance and Angle Between Matrices"><span class="sec-num" data-ui>3.7.7</span> Distance and Angle Between Matrices</h3>
+
+<p>The Frobenius norm allows us to define the distance between two matrices \(\mathbf{A}\) and \(\mathbf{B}\) as the norm of their difference: <span class="math-nowrap">\(\text{dist}(\mathbf{A}, \mathbf{B}) = \|\mathbf{A}-\mathbf{B}\|_F\).</span> This is a crucial quantity in optimization, often forming the basis of a loss function (e.g., finding a matrix \(\mathbf{W}\) that minimizes its distance to a target matrix <span class="math-nowrap">\(\mathbf{Y}\)).</span></p>
+
+<p>Similarly, the angle \(\theta\) between two non-zero matrices is defined via their inner product and norms:</p>
+
+\[ \theta = \arccos\left(\frac{\langle \mathbf{A}, \mathbf{B} \rangle}{\|\mathbf{A}\|_F \|\mathbf{B}\|_F}\right). \]
+
+<p>This provides a measure of “similarity” or “alignment” between two matrices, a concept useful in comparing, for instance, the weight matrices of different layers in a neural network or different learned representations of data.</p>
+
+<h2 id="sec-3-8" data-title="Beyond Matrices: A Glimpse at Tensors"><span class="sec-num" data-ui>3.8</span> Beyond Matrices: A Glimpse at Tensors</h2>
+
+<p>Throughout this chapter we have written matrices as 2-dimensional arrays of numbers. The natural generalization, a \(k\)-dimensional array of numbers, is called a <strong>tensor</strong>.<sup class="fn-ref" data-ui><a id="fnref-3-2" href="#fn-3-2">2</a></sup></p>
+
+<p>The data of modern AI is naturally tensorial. A grayscale image of size \(H \times W\) is a rank-2 tensor (a matrix). A batch of \(B\) such images is a rank-3 tensor of shape <span class="math-nowrap">\((B, H, W)\).</span> An RGB image is rank-3 <span class="math-nowrap">(\((C, H, W)\)</span> with <span class="math-nowrap">\(C=3\)),</span> and a batch of RGB images is rank-4: <span class="math-nowrap">\((B, C, H, W)\).</span> A sequence of \(T\) token embeddings each of dimension <span class="math-nowrap">\(D\),</span> batched across \(B\) examples, is rank-3: <span class="math-nowrap">\((B, T, D)\).</span> <em>Matrices alone cannot express these shapes without awkward flattening.</em></p>
+
+<h3 id="sec-3-8-1" data-title="Definitions: Rank, Axis, Shape"><span class="sec-num" data-ui>3.8.1</span> Definitions: Rank, Axis, Shape</h3>
+
+<p>A <strong>rank-\(k\) tensor</strong> \(\mathcal{T}\) is an indexed collection of numbers with \(k\) indices: <span class="math-nowrap">\(\mathcal{T}_{i_1 i_2 \cdots i_k}\).</span> The number \(k\) is the tensor’s <strong>rank</strong> (also called its <strong>order</strong> or <strong>number of axes</strong>); the tuple of index ranges is its <strong>shape</strong>. The total number of entries is the product of the shape. We adopt the same bracket notation we have used for vectors and matrices, generalized to as many indices as needed.</p>
+
+<p><strong>A note on terminology:</strong> do not confuse <em>tensor rank</em> (the number of axes) with <em>matrix rank</em> (the number of linearly independent rows or columns), which is a property of a rank-2 tensor and does not generalize trivially to higher rank.</p>
+
+<div class="book-env book-example" id="ex-3-27" data-env-kind="Example" data-env-num="3.27" data-env-title="A small rank-3 tensor">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.27</span> (A small rank-3 tensor).</strong> The vector \(\mathbf{v} = [0,1,2,3,4,5,6,7,8,9,10,11]^\top \in \mathbb{R}^{12}\) can be <em>reshaped</em> into a \(3 \times 4\) matrix (rank-2 tensor) or further into a \(2 \times 2 \times 3\) rank-3 tensor without copying any data: the underlying buffer of 12 numbers is unchanged. The new <em>shape</em> is the new tuple <span class="math-nowrap">\((2,2,3)\);</span> the new <em>strides</em> are <span class="math-nowrap">\((6,3,1)\),</span> so index \((1,0,2)\) resolves to flat offset <span class="math-nowrap">\(1\cdot 6 + 0\cdot 3 + 2 = 8\),</span> holding value <span class="math-nowrap">\(8\).</span> Reshape is therefore an <em>\(O(1)\) metadata operation</em>: only the shape and stride tuples change.</p>
+</div>
+
+<h3 id="sec-3-8-2" data-title="The Three Operations that Matter"><span class="sec-num" data-ui>3.8.2</span> The Three Operations that Matter</h3>
+
+<p>For optimization purposes, the operations on tensors that we encounter most often generalize three operations already familiar from this chapter:</p>
+
+<p><strong class="book-paragraph">Element-wise operations and broadcasting.</strong> Adding two tensors of the <em>same</em> shape adds them position by position, at a cost of one FLOP per element. The more interesting case is when shapes <em>differ but are compatible</em>: <strong>broadcasting</strong> virtually replicates the smaller tensor along the missing axes without copying memory. The compatibility rule is simple: <em>align shapes from the right; two axes are compatible if they are equal, or one of them is <span class="math-nowrap">\(1\).</span></em></p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 17">
+<div class="book-env station-anchor book-example" id="ex-3-28" data-env-kind="Example" data-env-num="3.28" data-env-title="Bias addition by broadcasting">
+  <p><strong class="ex-label env-label"><span data-ui>Example 3.28</span> (Bias addition by broadcasting).</strong> Let \(\mathbf{A} \in \mathbb{R}^{4 \times 3}\) be a matrix of pre-activations for \(4\) data points (rows) with \(3\) output units (columns), and \(\mathbf{b} \in \mathbb{R}^{3}\) a bias vector. The expression \(\mathbf{A} + \mathbf{b}\) aligns shapes from the right: \(\mathbf{A}\) is <span class="math-nowrap">\((4,3)\),</span> \(\mathbf{b}\) is treated as <span class="math-nowrap">\((1,3)\).</span> The axis-0 mismatch <span class="math-nowrap">(\(4\)</span> vs <span class="math-nowrap">\(1\))</span> is broadcastable; \(\mathbf{b}\) is virtually replicated across the four rows. <strong>Complexity:</strong> \(4 \cdot 3 = 12\) adds; <strong>memory:</strong> zero extra bytes for the replication.</p>
+</div>
+</div>
+
+<aside id="station-bias-broadcast" class="wb-station" style="--wb-row: 17 / 19" data-station data-anchor="ex-3-28" data-station-label="Example 3.28" data-station-title="adding a bias by broadcasting" data-ui aria-label="Workbench · Example 3.28: bias broadcasting">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-3-28">Example 3.28</a>
+    </div>
+    <div data-codebox data-snippet-id="bias-broadcast" aria-label="Bias broadcasting code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">adding a bias by broadcasting</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="bias-broadcast"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="bias-broadcast" aria-label="Copy bias broadcasting code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="bias-broadcast"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>A = np.arange(12.0).reshape(4, 3)  # 4 x 3</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>b = np.array([10.0, 20.0, 30.0])   # (3,)</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>print((A + b).shape)</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>print(A + b)</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="bias-broadcast">(4, 3)
+[[10. 21. 32.]
+ [13. 24. 35.]
+ [16. 27. 38.]
+ [19. 30. 41.]]</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 18">
+<p><strong class="book-paragraph">Reductions along an axis.</strong> Summing all entries along one axis of a rank-\(k\) tensor produces a rank-\((k{-}1)\) tensor. Costs \(\Theta(\prod_i d_i)\) FLOPs where \(d_i\) is the size of the <span class="math-nowrap">\(i\)-th</span> axis. For \(\mathbf{A} \in \mathbb{R}^{2 \times 3}\) with rows \((1,2,3)\) and <span class="math-nowrap">\((4,5,6)\):</span> <code>sum(axis=0)</code> collapses rows to \((5,7,9)\) at cost \(3\) adds; <code>sum(axis=1)</code> collapses columns to \((6,15)\) at cost \(4\) adds. The same primitive underlies many normalization layers and softmax denominators.</p>
+
+<p><strong class="book-paragraph">Batched matrix multiplication.</strong> Two rank-3 tensors of shapes \((B, m, k)\) and \((B, k, n)\) multiply elementwise across the leading “batch” axis to produce a \((B, m, n)\) tensor whose <span class="math-nowrap">\(b\)-th</span> slice is the matrix-matrix product of the corresponding input slices. <strong>Complexity:</strong> \(Bmn(2k-1) \approx 2Bmkn\) FLOPs, exactly \(B\) times the \(mn(2k-1)\) cost of a single matrix-matrix product derived earlier in this chapter.</p>
+
+<p><em>The “batch axis” is just a free index in front of an ordinary matrix-matrix product.</em> This is the single most important tensor operation in deep learning: a transformer processes a whole minibatch of inputs in one such call, dispatched onto a GPU.</p>
+
+<p>With this glimpse, the chapter is complete; the exercises that follow stay in the matrix world of the chapter proper.</p>
+</div>
+
+<div class="flow-prose flow-prose-last" style="--prose-row: 19">
+<h3 id="sec-3-8-3" data-title="Why This Matters"><span class="sec-num" data-ui>3.8.3</span> Why This Matters</h3>
+
+<p>The arithmetic does not change. A tensor’s underlying storage is still a flat buffer of floats; element access still resolves through an index-to-offset formula; the cost of computation is still measured in FLOPs. What changes is the <em>language</em>: tensors give us a vocabulary to talk about a batch of matrices, an image with multiple channels, or a stack of attention heads, without having to flatten the data into a single long vector and lose all the structure.</p>
+
+<p>This vocabulary is the working language of every modern AI framework. Every PyTorch, JAX, or TensorFlow call operates on tensors; every model parameter, every activation, every gradient is a tensor. The matrix algebra of this chapter is the <em>grammar</em> of these libraries; tensor operations are how that grammar scales.</p>
+
+<p>We mention tensors here to redeem two earlier promises: the footnote in this chapter on the rank-3 RGB-image structure, and the remark in Chapter 2 that higher-order Taylor expansions involve higher-order <em>derivative tensors</em>. Both promises are made good. Further structure (mode-\(n\) products, CP and Tucker decompositions, and the broader tensor-decomposition literature) is beyond the scope of this course but appears in later machine-learning courses as native operations in the deep-learning frameworks those courses use.</p>
+
+<aside class="book-footnotes" aria-label="Section footnotes">
+  <ol class="book-footnotes-list">
+    <li id="fn-3-2"><span class="fn-num" data-ui>2.</span> In differential geometry and physics, “tensor” denotes a multilinear map between vector spaces with covariant/contravariant transformation rules. In the AI/ML literature, and for the rest of this section, the word simply means a multi-dimensional array of numbers. The two definitions agree on rank-0 (scalar), rank-1 (vector), and rank-2 (matrix) objects, and diverge only when one cares about coordinate-change behavior. For the optimization problems in this course, the array definition is what we need. <a class="fn-back" href="#fnref-3-2" data-ui aria-label="Back to text">↩</a></li>
+  </ol>
+</aside>
+
+<h2 id="sec-3-exercises" class="sec-unnumbered" data-title="Exercises">Exercises</h2>
+
+<p>Below is a set of exercises related to the content of Chapter 3. The exercises are partitioned by difficulty. Programming questions should be completed in Python using the NumPy library.</p>
+
+<p><strong>EASY EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E1.</strong></span><div class="book-item-body"><strong>Matrix Arithmetic.</strong> Given matrices <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ -2 &amp; 3 \end{bmatrix}\),</span> <span class="math-nowrap">\(\mathbf{B} = \begin{bmatrix} 5 &amp; 1 \\ 0 &amp; -1 \end{bmatrix}\),</span> and scalar <span class="math-nowrap">\(\alpha = -2\),</span> compute <span class="math-nowrap">\(\mathbf{C} = \alpha\mathbf{A} + \mathbf{B}^\top\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E2.</strong></span><div class="book-item-body"><strong>Matrix Products.</strong> For the matrices \(\mathbf{A}\) and \(\mathbf{B}\) from E1, compute both \(\mathbf{A}\mathbf{B}\) and <span class="math-nowrap">\(\mathbf{B}\mathbf{A}\).</span> Is matrix multiplication commutative in this case?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E3.</strong></span><div class="book-item-body"><strong>Outer Product.</strong> Compute the outer product \(\mathbf{x}\mathbf{y}^\top\) for the vectors \(\mathbf{x} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{y} = \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix}\).</span> What is the resulting matrix?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E4.</strong></span><div class="book-item-body"><strong>Matrix Norms.</strong> For the matrix <span class="math-nowrap">\(\mathbf{M} = \begin{bmatrix} 1 &amp; -2 \\ 3 &amp; -4 \end{bmatrix}\),</span> compute its Frobenius norm <span class="math-nowrap">\(\|\mathbf{M}\|_F\),</span> its element-wise <span class="math-nowrap">\(\ell_1\)-norm</span> <span class="math-nowrap">\(\|\mathbf{M}\|_1\),</span> and its max norm <span class="math-nowrap">\(\|\mathbf{M}\|_\infty\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E5.</strong></span><div class="book-item-body"><strong>Complexity Analysis.</strong> An algorithm’s main step involves computing <span class="math-nowrap">\(\mathbf{y} = (\mathbf{A}\mathbf{B})\mathbf{x}\),</span> where <span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{100 \times 200}\),</span> <span class="math-nowrap">\(\mathbf{B} \in \mathbb{R}^{200 \times 50}\),</span> and <span class="math-nowrap">\(\mathbf{x} \in \mathbb{R}^{50}\).</span>
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">What is the approximate complexity (in FLOPs) of computing \(\mathbf{C} = \mathbf{A}\mathbf{B}\) first, then <span class="math-nowrap">\(\mathbf{y} = \mathbf{C}\mathbf{x}\)?</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">What is the approximate complexity of computing \(\mathbf{v} = \mathbf{B}\mathbf{x}\) first, then <span class="math-nowrap">\(\mathbf{y} = \mathbf{A}\mathbf{v}\)?</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">c)</span><div class="book-item-body">Which order of operations is more efficient?</div></li>
+</ol></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E6.</strong></span><div class="book-item-body"><strong>Identifying Matrix Properties.</strong> For each of the following matrices, state whether it is symmetric, diagonal, sparse, or none of these.
+\[ \mathbf{M}_1 = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}, \quad \mathbf{M}_2 = \begin{bmatrix} 5 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}, \quad \mathbf{M}_3 = \begin{bmatrix} 1 &amp; 7 &amp; 0 \\ 7 &amp; 2 &amp; 3 \\ 0 &amp; 3 &amp; 9 \end{bmatrix}. \]</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E7.</strong></span><div class="book-item-body"><strong>Matrix-Vector Multiplication.</strong> Given \(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 &amp; -1 \\ 2 &amp; 3 &amp; 0 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} 5 \\ 1 \\ 2 \end{bmatrix}\),</span> compute the product \(\mathbf{A}\mathbf{x}\) using both the row-wise (inner product) view and the column-wise (linear combination) view.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E8.</strong></span><div class="book-item-body"><strong>Gradient of a Matrix Function.</strong> Using the rules from the chapter, find the gradient of the function <span class="math-nowrap">\(f(\mathbf{W}) = \langle \mathbf{A}, \mathbf{W} \rangle\),</span> where \(\mathbf{A}\) is a constant matrix of the same size as <span class="math-nowrap">\(\mathbf{W}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E9.</strong></span><div class="book-item-body"><strong>Python: Matrix Creation.</strong> Write a Python script using NumPy to create the following matrices: a \(4 \times 4\) identity matrix, a \(3 \times 5\) matrix of all zeros, and a \(2 \times 2\) matrix with the values <span class="math-nowrap">\(\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E10.</strong></span><div class="book-item-body"><strong>Dimensions Check.</strong> Let <span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{5 \times 3}\),</span> <span class="math-nowrap">\(\mathbf{B} \in \mathbb{R}^{3 \times 7}\),</span> and <span class="math-nowrap">\(\mathbf{C} \in \mathbb{R}^{5 \times 7}\).</span> Which of the following operations are valid?     a) \(\mathbf{A}\mathbf{B}\)   b) \(\mathbf{B}\mathbf{A}\)   c) \(\mathbf{A}+\mathbf{C}\)   d) \((\mathbf{A}\mathbf{B})^\top - \mathbf{C}\)</div></li>
+</ol>
+
+<p><strong>MEDIUM EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M1.</strong></span><div class="book-item-body"><strong>Properties of Transpose.</strong> Prove that for any two matrices \(\mathbf{A} \in \mathbb{R}^{m \times n}\) and <span class="math-nowrap">\(\mathbf{B} \in \mathbb{R}^{n \times p}\),</span> the property \((\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top\) holds. Use the summation definition of matrix multiplication.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M2.</strong></span><div class="book-item-body"><strong>Matrix Inner Product and Orthogonality.</strong> Given \(\mathbf{A} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{B} = \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}\),</span> compute their inner product <span class="math-nowrap">\(\langle \mathbf{A}, \mathbf{B} \rangle\).</span> What does the result imply about the “angle” between these two matrices in the space of \(2 \times 2\) matrices?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M3.</strong></span><div class="book-item-body"><strong>Symmetric and Skew-Symmetric Decomposition.</strong> A square matrix \(\mathbf{S}\) is <em>symmetric</em> if <span class="math-nowrap">\(\mathbf{S}^\top = \mathbf{S}\).</span> A matrix \(\mathbf{K}\) is <em>skew-symmetric</em> if <span class="math-nowrap">\(\mathbf{K}^\top = -\mathbf{K}\).</span>
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">Show that any square matrix \(\mathbf{A}\) can be written as the sum of a symmetric and a skew-symmetric matrix. (Hint: Consider \(\frac{1}{2}(\mathbf{A}+\mathbf{A}^\top)\) and <span class="math-nowrap">\(\frac{1}{2}(\mathbf{A}-\mathbf{A}^\top)\)).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Show that for any symmetric matrix \(\mathbf{S}\) and skew-symmetric matrix \(\mathbf{K}\) of the same size, their inner product <span class="math-nowrap">\(\langle \mathbf{S}, \mathbf{K} \rangle = 0\).</span></div></li>
+</ol></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M4.</strong></span><div class="book-item-body"><strong>Expanding the Frobenius Norm.</strong> A common loss function in machine learning is the squared Frobenius norm of a residual, <span class="math-nowrap">\(f(\mathbf{X}) = \|\mathbf{Y} - \mathbf{X}\|_F^2\).</span> Show that this function can be expanded as <span class="math-nowrap">\(f(\mathbf{X}) = \|\mathbf{Y}\|_F^2 - 2\langle \mathbf{Y}, \mathbf{X} \rangle + \|\mathbf{X}\|_F^2\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M5.</strong></span><div class="book-item-body"><strong>Block Matrix Multiplication.</strong> Given the block matrices \(\mathbf{A} = \begin{bmatrix} \mathbf{A}_{11} &amp; \mathbf{A}_{12} \\ \mathbf{A}_{21} &amp; \mathbf{A}_{22} \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{B} = \begin{bmatrix} \mathbf{B}_{11} \\ \mathbf{B}_{21} \end{bmatrix}\),</span> where each block is a \(2 \times 2\) matrix, compute the product <span class="math-nowrap">\(\mathbf{A}\mathbf{B}\).</span> First express the result in terms of blocks, then substitute the actual matrices below and compute the final \(4 \times 2\) matrix.
+\[ \begin{aligned}
+\mathbf{A}_{11} &amp;= \mathbf{I}, \quad \mathbf{A}_{12} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}, \quad \mathbf{A}_{21} = \mathbf{0}, \quad \mathbf{A}_{22} = \begin{bmatrix} 5 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}, \\ \mathbf{B}_{11} &amp;= \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}, \quad \mathbf{B}_{21} = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}.
+\end{aligned} \]</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M6.</strong></span><div class="book-item-body"><strong>Gradient of a Quadratic Form.</strong> Find the gradient of the function \(f(\mathbf{W}) = \frac{1}{2} \|\mathbf{XW}\|_F^2\) with respect to the matrix <span class="math-nowrap">\(\mathbf{W}\),</span> where \(\mathbf{X}\) is a constant matrix. (Hint: Write it as a summation, <span class="math-nowrap">\(f(\mathbf{W}) = \frac{1}{2}\sum_{i}\sum_{j} \left(\sum_{k} X_{ik} W_{kj}\right)^2\),</span> and compute each partial derivative <span class="math-nowrap">\(\partial f / \partial W_{kl}\).)</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M7.</strong></span><div class="book-item-body"><strong>First-Order Taylor Approximation.</strong> Find the first-order Taylor approximation for the function \(f(\mathbf{W}) = \text{Tr}(\mathbf{W}^\top\mathbf{W})\) around the point <span class="math-nowrap">\(\mathbf{W}_0 = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M8.</strong></span><div class="book-item-body"><strong>Python: Image Similarity.</strong> An image can be represented as a matrix of pixel values. Create two simple \(10 \times 10\) NumPy arrays, <code>img1</code> and <code>img2</code>. For example, <code>img1</code> could be all zeros with a \(3 \times 3\) block of ones in the center, and <code>img2</code> could be a similar pattern but slightly shifted.
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">Compute the distance between them using the Frobenius norm: <span class="math-nowrap">\(\|\text{img1} - \text{img2}\|_F\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Normalize both images by dividing each by its own Frobenius norm. This creates unit-norm matrices <code>norm_img1</code> and <code>norm_img2</code>.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">c)</span><div class="book-item-body">Compute the inner product <span class="math-nowrap">\(\langle \text{norm\_img1}, \text{norm\_img2} \rangle\).</span> This value is the cosine similarity. A value close to 1 means they are very similar.</div></li>
+</ol></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M9.</strong></span><div class="book-item-body"><strong>Trace and Inner Product.</strong> Show that the matrix inner product can be written in terms of the sum of inner products of the matrix’s columns. That is, prove that <span class="math-nowrap">\(\langle \mathbf{A}, \mathbf{B} \rangle = \sum_{j=1}^p \langle \mathbf{a}_{:,j}, \mathbf{b}_{:,j} \rangle\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M10.</strong></span><div class="book-item-body"><strong>Gradient Descent for Matrix Completion.</strong> Imagine you have a matrix \(\mathbf{Y}\) with some missing entries. A simple approach to “matrix completion” is to find a matrix \(\mathbf{W}\) that is “close” to \(\mathbf{Y}\) on the entries we do observe. Let \(\Omega\) be the set of \((i,j)\) indices where \(Y_{ij}\) is known. Our objective is <span class="math-nowrap">\(f(\mathbf{W}) = \sum_{(i,j) \in \Omega} (Y_{ij} - W_{ij})^2\).</span> Derive the gradient descent update rule for <span class="math-nowrap">\(\mathbf{W}\).</span> (Hint: The gradient will be a sparse matrix).</div></li>
+</ol>
+
+<p><strong>HARD EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H1.</strong></span><div class="book-item-body"><strong>The Trace as an Inner Product.</strong> Prove that for any two matrices <span class="math-nowrap">\(\mathbf{A}, \mathbf{B} \in \mathbb{R}^{m \times p}\),</span> <span class="math-nowrap">\(\text{Tr}(\mathbf{A}^\top \mathbf{B}) = \sum_{i=1}^m \sum_{j=1}^p A_{ij} B_{ij}\).</span> Use the definitions of trace and matrix multiplication.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H2.</strong></span><div class="book-item-body"><strong>Properties of the Trace (Cyclic Property).</strong> Prove the cyclic property of the trace: for any matrices <span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{m \times n}\),</span> <span class="math-nowrap">\(\mathbf{B} \in \mathbb{R}^{n \times p}\),</span> and \(\mathbf{C} \in \mathbb{R}^{p \times m}\) that result in a square matrix product, it holds that <span class="math-nowrap">\(\text{Tr}(\mathbf{A}\mathbf{B}\mathbf{C}) = \text{Tr}(\mathbf{B}\mathbf{C}\mathbf{A}) = \text{Tr}(\mathbf{C}\mathbf{A}\mathbf{B})\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H3.</strong></span><div class="book-item-body"><strong>Gradient of Multivariate Regression.</strong> Derive the gradient for the multivariate linear regression problem, <span class="math-nowrap">\(f(\mathbf{W}) = \frac{1}{2} \|\mathbf{Y} - \mathbf{XW}\|_F^2\),</span> with respect to the weight matrix <span class="math-nowrap">\(\mathbf{W}\).</span> Show that the gradient is <span class="math-nowrap">\(\nabla f(\mathbf{W}) = \mathbf{X}^\top(\mathbf{XW} - \mathbf{Y})\).</span> (Hint: Use the chain rule and properties of the trace).</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H4.</strong></span><div class="book-item-body"><strong>Python: Matrix Multiplication Complexity.</strong> Write a Python script to empirically verify the \(O(n^3)\) complexity of matrix multiplication for square matrices.
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">Create a loop for matrix sizes <span class="math-nowrap">\(n = 100, 200, 300, \dots, 1000\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Inside the loop, generate two random \(n \times n\) matrices using <code>np.random.rand(n, n)</code>.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">c)</span><div class="book-item-body">Use the <code>time</code> module (e.g., <code>time.time()</code>) to measure the execution time of multiplying them using <code>np.dot()</code>.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">d)</span><div class="book-item-body">Plot the execution time versus \(n\) on a standard plot, and also on a log-log plot. If the complexity is <span class="math-nowrap">\(O(n^3)\),</span> the log-log plot should be roughly a straight line. What is the approximate slope of this line?</div></li>
+</ol></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H5.</strong></span><div class="book-item-body"><strong>Proof of Associativity.</strong> Prove the associative property of matrix multiplication, <span class="math-nowrap">\((\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})\),</span> using only the summation definition <span class="math-nowrap">\((\mathbf{A}\mathbf{B})_{ij} = \sum_k A_{ik}B_{kj}\).</span></div></li>
+</ol>
+
+<nav class="book-chap-nav" aria-label="Chapter navigation" data-ui>
+  <a class="chap-nav-card chap-nav-prev" href="chapter-2.html">
+    <span class="chap-nav-dir">Previous chapter</span>
+    <span class="chap-nav-title">Chapter 2: Optimization: from problems to gradient descent</span>
+  </a>
+  <a class="chap-nav-card chap-nav-next" href="chapter-4.html">
+    <span class="chap-nav-dir">Next chapter</span>
+    <span class="chap-nav-title">Chapter 4: Matrix inverse and eigendecomposition</span>
+  </a>
+</nav>
+</div>
+      </article>
+    </main>
+  </div>
+
+  <script type="module" src="../../assets/app.mjs"></script>
+</body>
+</html>

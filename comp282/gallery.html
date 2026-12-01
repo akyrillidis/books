@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en" class="gallery-html">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery · Computational Optimization for AI</title>
+  <meta name="description" content="Every interactive figure and every code-session chart in Computational Optimization for AI, each with a link to its place in the text." />
+  <meta property="og:title" content="Gallery · Computational Optimization for AI" />
+  <meta property="og:description" content="Every interactive figure and every code-session chart in Computational Optimization for AI, each with a link to its place in the text." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#gallery-main">Skip to gallery</a>
+
+  <header class="bp-bar">
+    <div class="bp-bar-inner">
+      <div class="bp-brand">
+        <a class="bp-tag" href="https://akyrillidis.github.io/" aria-label="Anastasios Kyrillidis, home page">AK</a>
+        <a href="../index.html">Books</a>
+        <span>/</span>
+        <a href="index.html">Computational Optimization for AI</a>
+      </div>
+      <nav class="bp-nav" aria-label="Gallery bar">
+        <a href="index.html#chapters">Syllabus</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+        <a href="read/chapter-1.html">Start reading</a>
+        <a href="https://github.com/akyrillidis/books/issues/new?template=errata.yml&amp;edition=Web+edition&amp;where=Gallery&amp;title=%5BErrata%5D+Gallery">Report an error</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="gallery-main" class="gallery-main math-scope" data-katex-macros="{&quot;\\abs&quot;: &quot;\\lvert#1\\rvert&quot;, &quot;\\argmin&quot;: &quot;\\mathop{\\mathrm{argmin}}&quot;, &quot;\\horzbar&quot;: &quot;\\rule[.5ex]{2.5ex}{0.5pt}&quot;, &quot;\\inprod&quot;: &quot;\\langle#1\\rangle&quot;, &quot;\\norm&quot;: &quot;\\lVert#1\\rVert&quot;, &quot;\\tr&quot;: &quot;\\operatorname{tr}&quot;, &quot;\\vertbar&quot;: &quot;\\rule[-1ex]{0.5pt}{2.5ex}&quot;}">
+    <div class="gallery-sheet">
+      <header class="gallery-header">
+        <h1>Gallery</h1>
+        <p class="gallery-intro">Every interactive figure and every code-session chart in the book, each with a link to its place in the text.</p>
+      </header>
+
+      <section id="gallery-chapter-1" class="gallery-chapter" aria-labelledby="gallery-ch-1-title">
+        <header class="gallery-chapter-head">
+          <h2 id="gallery-ch-1-title">Chapter 1 · Vectors, Norms, and the Cost of Doing AI</h2>
+        </header>
+        <div class="gallery-items">
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-1.html#session-small-p">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Section 1.2.3</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#session-small-p">Code session in Chapter 1</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Small vectors: constants beat Big-O</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="small-p" viewBox="0 0 520 276" role="img" aria-label="Chart of inner product runtime in nanoseconds against small vector length p for Python loop and NumPy">
+  <rect x="68.0" y="20.0" width="424.0" height="203.0" class="cs-plot-bg" />
+  <line x1="68.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="60.0" y="226.5" text-anchor="end" class="cs-tick">100 ns</text>
+  <line x1="68.0" y1="184.9" x2="492.0" y2="184.9" class="cs-gridline" />
+  <text x="60.0" y="188.4" text-anchor="end" class="cs-tick">200 ns</text>
+  <line x1="68.0" y1="146.7" x2="492.0" y2="146.7" class="cs-gridline" />
+  <text x="60.0" y="150.2" text-anchor="end" class="cs-tick">400 ns</text>
+  <line x1="68.0" y1="96.3" x2="492.0" y2="96.3" class="cs-gridline" />
+  <text x="60.0" y="99.8" text-anchor="end" class="cs-tick">1,000 ns</text>
+  <line x1="68.0" y1="58.1" x2="492.0" y2="58.1" class="cs-gridline" />
+  <text x="60.0" y="61.6" text-anchor="end" class="cs-tick">2,000 ns</text>
+  <line x1="68.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="60.0" y="23.5" text-anchor="end" class="cs-tick">4,000 ns</text>
+  <line x1="68.0" y1="20.0" x2="68.0" y2="223.0" class="cs-gridline" />
+  <text x="68.0" y="241.0" text-anchor="middle" class="cs-tick">1</text>
+  <line x1="128.6" y1="20.0" x2="128.6" y2="223.0" class="cs-gridline" />
+  <text x="128.6" y="241.0" text-anchor="middle" class="cs-tick">2</text>
+  <line x1="189.1" y1="20.0" x2="189.1" y2="223.0" class="cs-gridline" />
+  <text x="189.1" y="241.0" text-anchor="middle" class="cs-tick">4</text>
+  <line x1="249.7" y1="20.0" x2="249.7" y2="223.0" class="cs-gridline" />
+  <text x="249.7" y="241.0" text-anchor="middle" class="cs-tick">8</text>
+  <line x1="310.3" y1="20.0" x2="310.3" y2="223.0" class="cs-gridline" />
+  <text x="310.3" y="241.0" text-anchor="middle" class="cs-tick">16</text>
+  <line x1="370.9" y1="20.0" x2="370.9" y2="223.0" class="cs-gridline" />
+  <text x="370.9" y="241.0" text-anchor="middle" class="cs-tick">32</text>
+  <line x1="431.4" y1="20.0" x2="431.4" y2="223.0" class="cs-gridline" />
+  <text x="431.4" y="241.0" text-anchor="middle" class="cs-tick">64</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">128</text>
+  <text x="280.0" y="264" text-anchor="middle" class="cs-axis-title">vector length p (log scale)</text>
+  <line x1="280.0" y1="20.0" x2="280.0" y2="223.0" class="cs-gap-line" />
+  <text x="280.0" y="33.0" text-anchor="middle" class="cs-gap-label">crossover</text>
+  <polyline points="68.0,213.9 128.6,202.9 189.1,186.0 249.7,161.8 310.3,133.7 370.9,100.0 431.4,63.8 492.0,27.9" class="cs-line-loop" fill="none" />
+  <polyline points="68.0,148.1 128.6,146.8 189.1,147.1 249.7,146.6 310.3,146.3 370.9,146.0 431.4,145.6 492.0,145.4" class="cs-line-numpy" fill="none" />
+  <circle cx="68.0" cy="213.9" r="4.2" class="cs-dot-loop" />
+  <circle cx="68.0" cy="148.1" r="4.2" class="cs-dot-numpy" />
+  <circle cx="128.6" cy="202.9" r="4.2" class="cs-dot-loop" />
+  <circle cx="128.6" cy="146.8" r="4.2" class="cs-dot-numpy" />
+  <circle cx="189.1" cy="186.0" r="4.2" class="cs-dot-loop" />
+  <circle cx="189.1" cy="147.1" r="4.2" class="cs-dot-numpy" />
+  <circle cx="249.7" cy="161.8" r="4.2" class="cs-dot-loop" />
+  <circle cx="249.7" cy="146.6" r="4.2" class="cs-dot-numpy" />
+  <circle cx="310.3" cy="133.7" r="4.2" class="cs-dot-loop" />
+  <circle cx="310.3" cy="146.3" r="4.2" class="cs-dot-numpy" />
+  <circle cx="370.9" cy="100.0" r="4.2" class="cs-dot-loop" />
+  <circle cx="370.9" cy="146.0" r="4.2" class="cs-dot-numpy" />
+  <circle cx="431.4" cy="63.8" r="4.2" class="cs-dot-loop" />
+  <circle cx="431.4" cy="145.6" r="4.2" class="cs-dot-numpy" />
+  <circle cx="492.0" cy="27.9" r="4.2" class="cs-dot-loop" />
+  <circle cx="492.0" cy="145.4" r="4.2" class="cs-dot-numpy" />
+  <text x="421.4" y="53.8" text-anchor="end" class="cs-series-label cs-series-loop">Python loop</text>
+  <text x="378.9" y="164.0" text-anchor="start" class="cs-series-label cs-series-numpy">NumPy</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">Time for one inner product against <i>p</i>. NumPy stays near 400 ns at every size: almost all of it is start-up cost. The loop grows by about 26 ns per entry, so the loop wins up to <i>p</i> = 8 and loses from <i>p</i> = 16 on. Big-O hides exactly these constants.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-1.html#station-linear-combination">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 1.5</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#ex-1-5">Example 1.5 in Chapter 1</a>
+            </div>
+            <h3 class="gallery-item-title">Scale and add vectors head to tail</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-1.html#ex-1-5">Example 1.5</a>
+    </div>
+    <div data-widget="linear-combination" aria-label="Interactive linear combination visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-1.html#station-1">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Section 1.3.8</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#def-1-3-8">Section 1.3.8 in Chapter 1</a>
+            </div>
+            <h3 class="gallery-item-title">Python · the loop behind 2p - 1 flops</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-1.html#def-1-3-8">Section 1.3.8</a>
+    </div>
+    <div data-codebox data-snippet-id="inner-product-loop" aria-label="Python inner product loop stepper">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">Python · the loop behind 2p - 1 flops</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="inner-product-loop"><code># Example 1.7
+x = [1, -2, 5]
+y = [3, 1, -3]</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions" role="group" aria-label="Code stepper controls">
+  <button type="button" class="cb-btn cb-btn-primary" data-cb-next>Step through</button>
+  <button type="button" class="cb-btn" data-cb-prev disabled>Step back</button>
+  <button type="button" class="cb-btn" data-cb-reset disabled>Reset</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="inner-product-loop"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>def inner_product_loop(x, y):</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>    result = x[0] * y[0]</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>    for i in range(1, len(x)):</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>        result += x[i] * y[i]</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>    return result</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span></span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>print(inner_product_loop(x, y))</span></code></pre>
+    <div class="cb-watch" aria-live="polite">
+  <div class="cb-vars">
+    <span class="cb-var">line: <strong data-cb-line>-</strong></span>
+    <span class="cb-var">i: <strong data-cb-i>-</strong></span>
+    <span class="cb-var">result: <strong data-cb-result>-</strong></span>
+    <span class="cb-var">flops: <strong data-cb-flops>0</strong></span>
+  </div>
+</div>
+    <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="inner-product-loop">-14</output>
+    </div>
+  </div>
+</div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-1.html#station-2">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 1.7</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#ex-1-7">Example 1.7 in Chapter 1</a>
+            </div>
+            <h3 class="gallery-item-title">Step through the sum in ℝᵖ</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-1.html#ex-1-7">Example 1.7</a>
+    </div>
+    <div data-widget="inner-product" data-mode="sum" aria-label="Example 1.7 inner product sum and flop playback"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-1.html#session-loop-vs-numpy">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Section 1.3.8</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#session-loop-vs-numpy">Code session in Chapter 1</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Loop versus NumPy: same O(<i>p</i>), very different speed</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="loop-vs-numpy" viewBox="0 0 520 276" role="img" aria-label="Log-log chart of inner product runtime against vector length p for Python loop and NumPy">
+  <rect x="68.0" y="20.0" width="424.0" height="203.0" class="cs-plot-bg" />
+  <line x1="68.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="60.0" y="226.5" text-anchor="end" class="cs-tick">10⁻⁷ s</text>
+  <line x1="68.0" y1="194.0" x2="492.0" y2="194.0" class="cs-gridline" />
+  <text x="60.0" y="197.5" text-anchor="end" class="cs-tick">10⁻⁶ s</text>
+  <line x1="68.0" y1="165.0" x2="492.0" y2="165.0" class="cs-gridline" />
+  <text x="60.0" y="168.5" text-anchor="end" class="cs-tick">10⁻⁵ s</text>
+  <line x1="68.0" y1="136.0" x2="492.0" y2="136.0" class="cs-gridline" />
+  <text x="60.0" y="139.5" text-anchor="end" class="cs-tick">10⁻⁴ s</text>
+  <line x1="68.0" y1="107.0" x2="492.0" y2="107.0" class="cs-gridline" />
+  <text x="60.0" y="110.5" text-anchor="end" class="cs-tick">10⁻³ s</text>
+  <line x1="68.0" y1="78.0" x2="492.0" y2="78.0" class="cs-gridline" />
+  <text x="60.0" y="81.5" text-anchor="end" class="cs-tick">10⁻² s</text>
+  <line x1="68.0" y1="49.0" x2="492.0" y2="49.0" class="cs-gridline" />
+  <text x="60.0" y="52.5" text-anchor="end" class="cs-tick">10⁻¹ s</text>
+  <line x1="68.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="60.0" y="23.5" text-anchor="end" class="cs-tick">1 s</text>
+  <line x1="68.0" y1="20.0" x2="68.0" y2="223.0" class="cs-gridline" />
+  <text x="68.0" y="241.0" text-anchor="middle" class="cs-tick">10³</text>
+  <line x1="174.0" y1="20.0" x2="174.0" y2="223.0" class="cs-gridline" />
+  <text x="174.0" y="241.0" text-anchor="middle" class="cs-tick">10⁴</text>
+  <line x1="280.0" y1="20.0" x2="280.0" y2="223.0" class="cs-gridline" />
+  <text x="280.0" y="241.0" text-anchor="middle" class="cs-tick">10⁵</text>
+  <line x1="386.0" y1="20.0" x2="386.0" y2="223.0" class="cs-gridline" />
+  <text x="386.0" y="241.0" text-anchor="middle" class="cs-tick">10⁶</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">10⁷</text>
+  <text x="280.0" y="264" text-anchor="middle" class="cs-axis-title">vector length p (log scale)</text>
+  <polyline points="68.0,150.8 174.0,120.9 280.0,91.3 386.0,62.4 492.0,33.4" class="cs-line-loop" fill="none" />
+  <polyline points="68.0,199.9 174.0,181.6 280.0,155.7 386.0,121.8 492.0,94.9" class="cs-line-numpy" fill="none" />
+  <line x1="492.0" y1="39.4" x2="492.0" y2="88.9" class="cs-gap-line" />
+  <text x="484.0" y="68.1" text-anchor="end" class="cs-gap-label">132x</text>
+  <circle cx="68.0" cy="150.8" r="4.2" class="cs-dot-loop" />
+  <circle cx="68.0" cy="199.9" r="4.2" class="cs-dot-numpy" />
+  <circle cx="174.0" cy="120.9" r="4.2" class="cs-dot-loop" />
+  <circle cx="174.0" cy="181.6" r="4.2" class="cs-dot-numpy" />
+  <circle cx="280.0" cy="91.3" r="4.2" class="cs-dot-loop" />
+  <circle cx="280.0" cy="155.7" r="4.2" class="cs-dot-numpy" />
+  <circle cx="386.0" cy="62.4" r="4.2" class="cs-dot-loop" />
+  <circle cx="386.0" cy="121.8" r="4.2" class="cs-dot-numpy" />
+  <circle cx="492.0" cy="33.4" r="4.2" class="cs-dot-loop" />
+  <circle cx="492.0" cy="94.9" r="4.2" class="cs-dot-numpy" />
+  <text x="270.0" y="79.3" text-anchor="end" class="cs-series-label cs-series-loop">Python loop</text>
+  <text x="290.0" y="173.7" text-anchor="start" class="cs-series-label cs-series-numpy">NumPy</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">Time for one inner product, on log scales. The loop&#39;s time grows tenfold with each tenfold step in <i>p</i>, as O(<i>p</i>) predicts. NumPy grows about as fast once <i>p</i> passes 10,000; below that, a fixed start-up cost dominates. At ten million entries, NumPy is 132 times faster: the same O(<i>p</i>), with a much smaller constant.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-1.html#station-4">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 1.11</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#ex-1-11">Example 1.11 in Chapter 1</a>
+            </div>
+            <h3 class="gallery-item-title">Inner product, angle, and projection</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-1.html#ex-1-11">Example 1.11</a>
+    </div>
+    <div data-widget="inner-product" data-mode="plane" aria-label="Interactive inner product plane visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-1.html#station-quadratic-contours">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 1.15</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#ex-1-15">Example 1.15 in Chapter 1</a>
+            </div>
+            <h3 class="gallery-item-title">Contours and gradient of a 2D quadratic</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-1.html#ex-1-15">Example 1.15</a>
+    </div>
+    <div data-widget="quadratic-contours" aria-label="Interactive 2D quadratic contours and gradient visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-1.html#station-norm-balls">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Section 1.5.2</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#sec-1-5-2">Section 1.5.2 in Chapter 1</a>
+            </div>
+            <h3 class="gallery-item-title">Unit balls of the three norms</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-1.html#sec-1-5-2">Section 1.5.2</a>
+    </div>
+    <div data-widget="norm-balls" aria-label="Interactive l1, l2, and l-infinity unit balls visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-1.html#station-plane-angles">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 1.26</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#ex-1-26">Example 1.26 in Chapter 1</a>
+            </div>
+            <h3 class="gallery-item-title">Inner product, angle, and projection</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-1.html#ex-1-26">Example 1.26</a>
+    </div>
+    <div data-widget="inner-product" data-mode="plane" data-preset-set="angles" aria-label="Interactive angle and inner product plane visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-1.html#session-similarity-search">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Section 1.5.17</span>
+              <a class="gallery-back-link" href="read/chapter-1.html#session-similarity-search">Code session in Chapter 1</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Similarity search: inner product or distance, same answer</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="similarity-search" viewBox="0 0 520 276" role="img" aria-label="Scatter plot of 1000 unit-length document vectors showing Euclidean distance against inner product on the curve dist = sqrt(2(1 - score))">
+  <rect x="68.0" y="20.0" width="424.0" height="203.0" class="cs-plot-bg" />
+  <line x1="68.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="60.0" y="226.5" text-anchor="end" class="cs-tick">1.0</text>
+  <line x1="68.0" y1="172.2" x2="492.0" y2="172.2" class="cs-gridline" />
+  <text x="60.0" y="175.8" text-anchor="end" class="cs-tick">1.2</text>
+  <line x1="68.0" y1="121.5" x2="492.0" y2="121.5" class="cs-gridline" />
+  <text x="60.0" y="125.0" text-anchor="end" class="cs-tick">1.4</text>
+  <line x1="68.0" y1="70.7" x2="492.0" y2="70.7" class="cs-gridline" />
+  <text x="60.0" y="74.2" text-anchor="end" class="cs-tick">1.6</text>
+  <line x1="68.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="60.0" y="23.5" text-anchor="end" class="cs-tick">1.8</text>
+  <line x1="68.0" y1="20.0" x2="68.0" y2="223.0" class="cs-gridline" />
+  <text x="68.0" y="241.0" text-anchor="middle" class="cs-tick">-0.4</text>
+  <line x1="174.0" y1="20.0" x2="174.0" y2="223.0" class="cs-gridline" />
+  <text x="174.0" y="241.0" text-anchor="middle" class="cs-tick">-0.2</text>
+  <line x1="280.0" y1="20.0" x2="280.0" y2="223.0" class="cs-gridline" />
+  <text x="280.0" y="241.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="386.0" y1="20.0" x2="386.0" y2="223.0" class="cs-gridline" />
+  <text x="386.0" y="241.0" text-anchor="middle" class="cs-tick">0.2</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">0.4</text>
+  <text x="18" y="121.5" text-anchor="middle" transform="rotate(-90 18 121.5)" class="cs-axis-title">distance ‖d − q‖₂</text>
+  <text x="280.0" y="264" text-anchor="middle" class="cs-axis-title">inner product ⟨d, q⟩</text>
+  <polyline points="68.0,52.1 73.3,53.7 78.6,55.2 83.9,56.7 89.2,58.3 94.5,59.8 99.8,61.3 105.1,62.9 110.4,64.5 115.7,66.0 121.0,67.6 126.3,69.2 131.6,70.7 136.9,72.3 142.2,73.9 147.5,75.5 152.8,77.1 158.1,78.8 163.4,80.4 168.7,82.0 174.0,83.6 179.3,85.3 184.6,86.9 189.9,88.6 195.2,90.2 200.5,91.9 205.8,93.6 211.1,95.3 216.4,97.0 221.7,98.7 227.0,100.4 232.3,102.1 237.6,103.8 242.9,105.5 248.2,107.3 253.5,109.0 258.8,110.8 264.1,112.6 269.4,114.3 274.7,116.1 280.0,117.9 285.3,119.7 290.6,121.5 295.9,123.3 301.2,125.1 306.5,127.0 311.8,128.8 317.1,130.7 322.4,132.5 327.7,134.4 333.0,136.3 338.3,138.2 343.6,140.1 348.9,142.0 354.2,144.0 359.5,145.9 364.8,147.9 370.1,149.8 375.4,151.8 380.7,153.8 386.0,155.8 391.3,157.8 396.6,159.8 401.9,161.9 407.2,163.9 412.5,166.0 417.8,168.0 423.1,170.1 428.4,172.2 433.7,174.4 439.0,176.5 444.3,178.7 449.6,180.8 454.9,183.0 460.2,185.2 465.5,187.4 470.8,189.7 476.1,191.9 481.4,194.2 486.7,196.5 492.0,198.8" class="cs-curve-theory" fill="none" />
+  <circle cx="283.0" cy="118.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="255.8" cy="109.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.6" cy="133.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="248.6" cy="107.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="315.1" cy="130.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="450.3" cy="181.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="237.4" cy="103.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="219.3" cy="97.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="384.1" cy="155.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="312.6" cy="129.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="355.5" cy="144.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.3" cy="110.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="320.5" cy="131.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="406.0" cy="163.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="330.6" cy="135.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="168.5" cy="82.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="224.8" cy="99.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="211.1" cy="95.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="244.7" cy="106.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.1" cy="115.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.0" cy="115.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="311.6" cy="128.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="233.3" cy="102.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="330.4" cy="135.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="396.0" cy="159.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="317.5" cy="130.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="334.4" cy="136.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="380.5" cy="153.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.2" cy="116.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="283.1" cy="118.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="244.5" cy="106.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="319.2" cy="131.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="241.3" cy="105.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.9" cy="115.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="243.2" cy="105.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="214.4" cy="96.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="311.4" cy="128.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="261.3" cy="111.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="230.2" cy="101.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="345.9" cy="141.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="399.9" cy="161.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="202.8" cy="92.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="234.9" cy="102.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="259.9" cy="111.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.5" cy="109.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.6" cy="119.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.0" cy="125.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.9" cy="115.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="178.5" cy="85.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="279.1" cy="117.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="314.5" cy="129.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="282.3" cy="118.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.2" cy="110.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="176.7" cy="84.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="176.0" cy="84.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="284.5" cy="119.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.5" cy="120.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="232.2" cy="102.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="332.5" cy="136.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="314.3" cy="129.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="307.1" cy="127.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="392.8" cy="158.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="231.1" cy="101.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="325.0" cy="133.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="420.6" cy="169.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="278.9" cy="117.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="186.2" cy="87.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="255.8" cy="109.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="410.8" cy="165.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="300.1" cy="124.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="361.6" cy="146.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="180.3" cy="85.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="342.0" cy="139.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="278.0" cy="117.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="131.7" cy="70.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="260.2" cy="111.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.9" cy="123.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="227.4" cy="100.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="280.7" cy="118.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="205.4" cy="93.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="328.9" cy="134.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.1" cy="114.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="347.8" cy="141.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="343.7" cy="140.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.3" cy="112.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="287.2" cy="120.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="171.6" cy="82.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.0" cy="115.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="197.1" cy="90.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="225.5" cy="99.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="217.8" cy="97.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.9" cy="116.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="343.8" cy="140.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="364.8" cy="147.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="234.3" cy="102.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="306.6" cy="127.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="328.9" cy="134.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="235.2" cy="103.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.6" cy="125.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="339.4" cy="138.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="330.7" cy="135.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="239.1" cy="104.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="314.6" cy="129.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="281.4" cy="118.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="235.7" cy="103.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.2" cy="112.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="300.9" cy="125.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="338.1" cy="138.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="235.3" cy="103.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="334.9" cy="137.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="352.6" cy="143.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="298.0" cy="124.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.5" cy="133.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="251.0" cy="108.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="259.3" cy="110.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="229.1" cy="101.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="299.5" cy="124.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="377.1" cy="152.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="294.6" cy="122.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="345.2" cy="140.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="213.1" cy="95.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.8" cy="125.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.6" cy="120.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="368.8" cy="149.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.6" cy="110.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="339.8" cy="138.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.3" cy="115.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="237.9" cy="103.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.2" cy="133.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="286.8" cy="120.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="280.6" cy="118.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="327.6" cy="134.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="179.7" cy="85.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="215.2" cy="96.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.2" cy="110.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="284.3" cy="119.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="364.0" cy="147.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="208.4" cy="94.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="394.6" cy="159.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="241.0" cy="104.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.9" cy="109.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="226.7" cy="100.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="282.4" cy="118.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.2" cy="123.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="198.0" cy="91.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="298.5" cy="124.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="373.3" cy="151.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="155.1" cy="77.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="336.1" cy="137.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="184.8" cy="87.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="272.0" cy="115.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.9" cy="110.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="358.0" cy="145.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="176.0" cy="84.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="189.6" cy="88.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="316.0" cy="130.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="246.1" cy="106.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="298.1" cy="124.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="137.8" cy="72.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="394.1" cy="158.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="299.8" cy="124.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="189.2" cy="88.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="188.0" cy="88.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="397.9" cy="160.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="267.5" cy="113.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="301.6" cy="125.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="369.1" cy="149.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="268.6" cy="114.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="248.1" cy="107.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="184.8" cy="87.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="252.1" cy="108.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="124.6" cy="68.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="304.3" cy="126.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="321.3" cy="132.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="230.7" cy="101.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="365.2" cy="148.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="168.6" cy="82.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="374.3" cy="151.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="188.2" cy="88.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.7" cy="123.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="384.3" cy="155.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="246.1" cy="106.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="183.7" cy="86.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="237.0" cy="103.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="255.2" cy="109.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="400.1" cy="161.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="325.2" cy="133.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="258.3" cy="110.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="362.5" cy="147.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="253.9" cy="109.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.7" cy="123.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="348.7" cy="142.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="360.4" cy="146.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="287.4" cy="120.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="206.5" cy="93.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.3" cy="115.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="387.0" cy="156.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="262.1" cy="111.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="430.5" cy="173.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="256.0" cy="109.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.3" cy="135.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="240.3" cy="104.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="263.3" cy="112.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.1" cy="119.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="193.4" cy="89.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="344.0" cy="140.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="241.6" cy="105.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="301.2" cy="125.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="358.4" cy="145.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="234.3" cy="102.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.8" cy="112.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="313.6" cy="129.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="234.0" cy="102.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="154.3" cy="77.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.9" cy="124.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="334.9" cy="137.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.7" cy="119.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="387.2" cy="156.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="308.5" cy="127.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="198.7" cy="91.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="364.1" cy="147.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="326.7" cy="134.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.7" cy="135.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="206.3" cy="93.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="303.5" cy="125.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="331.1" cy="135.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="265.0" cy="112.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="317.8" cy="130.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="322.8" cy="132.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="226.5" cy="100.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="231.4" cy="101.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="391.7" cy="157.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="265.2" cy="112.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="185.3" cy="87.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="194.6" cy="90.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.6" cy="115.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="225.6" cy="99.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="221.0" cy="98.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="275.1" cy="116.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="245.4" cy="106.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="213.9" cy="96.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="255.1" cy="109.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="304.0" cy="126.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="312.0" cy="128.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="231.3" cy="101.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="294.8" cy="122.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="367.6" cy="148.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="225.9" cy="100.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="277.9" cy="117.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="253.1" cy="108.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="340.9" cy="139.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="188.2" cy="88.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="140.7" cy="73.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="214.8" cy="96.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="410.0" cy="165.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="157.7" cy="78.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="313.5" cy="129.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="198.8" cy="91.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="256.0" cy="109.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.2" cy="115.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="217.9" cy="97.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="306.1" cy="126.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="186.9" cy="87.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="215.4" cy="96.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="323.7" cy="133.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.2" cy="115.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="165.0" cy="80.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="337.5" cy="137.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="347.2" cy="141.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="331.3" cy="135.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="164.6" cy="80.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="340.6" cy="139.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.2" cy="123.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="333.0" cy="136.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="242.6" cy="105.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="298.6" cy="124.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.6" cy="116.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.3" cy="135.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="246.0" cy="106.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="223.9" cy="99.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="122.2" cy="67.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="251.3" cy="108.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="155.2" cy="77.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.2" cy="134.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="317.8" cy="130.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="279.7" cy="117.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.2" cy="115.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.8" cy="116.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.3" cy="123.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="189.6" cy="88.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="231.0" cy="101.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="312.5" cy="129.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="265.7" cy="113.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="315.2" cy="130.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.8" cy="109.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="359.9" cy="146.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="223.8" cy="99.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="343.2" cy="139.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="310.4" cy="128.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="316.5" cy="130.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="242.5" cy="105.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="147.9" cy="75.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="292.7" cy="122.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="312.5" cy="129.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.9" cy="123.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="225.7" cy="100.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="259.5" cy="111.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="341.9" cy="139.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.5" cy="120.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="286.7" cy="120.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="308.0" cy="127.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="244.2" cy="106.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="374.2" cy="151.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="341.1" cy="139.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="263.0" cy="112.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="233.3" cy="102.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.3" cy="125.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="299.6" cy="124.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="310.3" cy="128.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="167.6" cy="81.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="217.8" cy="97.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="194.0" cy="89.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.9" cy="133.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="236.0" cy="103.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="191.0" cy="88.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="375.9" cy="152.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="194.0" cy="89.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="198.1" cy="91.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.7" cy="120.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="208.6" cy="94.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.6" cy="112.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="240.9" cy="104.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="335.2" cy="137.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="293.5" cy="122.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="291.6" cy="121.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="238.3" cy="104.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.3" cy="115.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="109.0" cy="64.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="235.1" cy="103.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="318.5" cy="131.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="221.1" cy="98.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="214.9" cy="96.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.7" cy="135.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="239.3" cy="104.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="318.4" cy="131.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="234.4" cy="102.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="317.9" cy="131.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="272.1" cy="115.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="240.5" cy="104.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.2" cy="114.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="258.6" cy="110.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="314.1" cy="129.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="259.3" cy="111.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="265.0" cy="112.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="252.4" cy="108.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="389.3" cy="157.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="314.2" cy="129.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="337.7" cy="138.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="224.0" cy="99.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="269.8" cy="114.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="251.7" cy="108.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="312.8" cy="129.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="170.2" cy="82.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="246.8" cy="106.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="310.3" cy="128.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="310.9" cy="128.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="242.5" cy="105.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="287.5" cy="120.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="220.5" cy="98.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="229.4" cy="101.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="393.3" cy="158.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="250.7" cy="108.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="282.1" cy="118.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="191.4" cy="89.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="246.7" cy="106.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="374.9" cy="151.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="368.8" cy="149.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="283.0" cy="118.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="328.8" cy="134.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="406.4" cy="163.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="218.1" cy="97.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="261.5" cy="111.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="262.7" cy="112.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.8" cy="133.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="304.9" cy="126.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="269.4" cy="114.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="225.4" cy="99.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="306.5" cy="127.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="327.1" cy="134.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.4" cy="115.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="321.2" cy="132.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="250.5" cy="108.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="399.7" cy="161.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="265.2" cy="112.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="357.7" cy="145.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="187.1" cy="87.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="277.2" cy="117.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="247.2" cy="107.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="309.8" cy="128.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="267.4" cy="113.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="315.7" cy="130.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.1" cy="134.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="172.3" cy="83.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="262.8" cy="112.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="188.6" cy="88.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="322.8" cy="132.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="222.2" cy="98.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="278.7" cy="117.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="358.0" cy="145.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="208.6" cy="94.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="249.7" cy="107.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="209.6" cy="94.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.8" cy="110.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="262.6" cy="112.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="342.1" cy="139.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="204.4" cy="93.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.3" cy="123.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="377.2" cy="152.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="140.2" cy="73.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="248.3" cy="107.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="261.8" cy="111.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="226.7" cy="100.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="325.8" cy="133.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="230.2" cy="101.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="295.6" cy="123.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="327.4" cy="134.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="161.8" cy="79.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="278.9" cy="117.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="218.8" cy="97.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="305.3" cy="126.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.8" cy="119.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="416.5" cy="167.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="360.7" cy="146.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="251.6" cy="108.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="357.2" cy="145.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="369.8" cy="149.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="305.4" cy="126.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="289.3" cy="121.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.3" cy="110.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="311.8" cy="128.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="238.7" cy="104.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.9" cy="109.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="403.5" cy="162.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="332.6" cy="136.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="239.3" cy="104.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.4" cy="110.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="282.3" cy="118.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="241.2" cy="105.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="250.6" cy="108.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="241.9" cy="105.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="284.0" cy="119.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="191.5" cy="89.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.2" cy="115.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="291.1" cy="121.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="221.2" cy="98.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="216.9" cy="97.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="249.0" cy="107.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="301.6" cy="125.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="355.4" cy="144.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.4" cy="133.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="363.8" cy="147.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="279.7" cy="117.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="171.4" cy="82.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.8" cy="109.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="229.2" cy="101.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="223.3" cy="99.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="177.0" cy="84.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="185.8" cy="87.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="305.2" cy="126.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="210.6" cy="95.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="303.1" cy="125.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="184.2" cy="86.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="216.5" cy="97.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.5" cy="123.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="289.0" cy="120.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.6" cy="125.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="220.2" cy="98.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="212.7" cy="95.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="252.5" cy="108.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="239.5" cy="104.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.1" cy="120.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="223.3" cy="99.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="316.1" cy="130.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="301.9" cy="125.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="139.1" cy="73.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="218.9" cy="97.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="266.8" cy="113.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="320.3" cy="131.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="187.6" cy="87.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="287.1" cy="120.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.2" cy="112.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="350.2" cy="142.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="304.4" cy="126.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="275.0" cy="116.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="199.2" cy="91.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="318.8" cy="131.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.3" cy="123.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="230.1" cy="101.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="337.9" cy="138.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="261.6" cy="111.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="281.3" cy="118.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="194.4" cy="90.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="244.8" cy="106.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="212.2" cy="95.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="240.7" cy="104.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="187.2" cy="87.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="226.4" cy="100.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="350.9" cy="142.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="293.8" cy="122.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="359.1" cy="145.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="248.3" cy="107.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.4" cy="115.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="350.6" cy="142.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="280.3" cy="118.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="279.8" cy="117.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="370.7" cy="150.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.7" cy="123.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="230.8" cy="101.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="359.5" cy="145.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="250.7" cy="108.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="313.8" cy="129.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="314.3" cy="129.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="261.9" cy="111.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="229.1" cy="101.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="217.0" cy="97.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="255.7" cy="109.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="275.6" cy="116.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="184.5" cy="86.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="317.4" cy="130.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="259.9" cy="111.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="291.8" cy="121.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="355.0" cy="144.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="303.4" cy="125.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="292.7" cy="122.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="237.4" cy="103.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="224.2" cy="99.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="377.5" cy="152.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="299.9" cy="124.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="383.7" cy="154.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="220.5" cy="98.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="207.2" cy="94.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="286.9" cy="120.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="219.0" cy="97.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.0" cy="123.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="337.6" cy="137.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="315.2" cy="130.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="206.1" cy="93.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="332.5" cy="136.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="259.1" cy="110.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="250.2" cy="107.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="294.6" cy="122.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="241.9" cy="105.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="304.6" cy="126.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.2" cy="134.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="233.8" cy="102.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="291.4" cy="121.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="381.3" cy="154.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="198.5" cy="91.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.5" cy="116.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="176.5" cy="84.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="327.6" cy="134.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.0" cy="115.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="323.0" cy="132.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="224.9" cy="99.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="267.0" cy="113.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.5" cy="115.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="234.6" cy="102.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="184.1" cy="86.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="387.6" cy="156.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="354.3" cy="144.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="303.0" cy="125.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="248.9" cy="107.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="340.2" cy="138.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="338.9" cy="138.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="263.8" cy="112.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="262.1" cy="111.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="278.0" cy="117.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="294.0" cy="122.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.6" cy="125.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="354.1" cy="143.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.9" cy="116.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="333.0" cy="136.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="241.9" cy="105.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="189.8" cy="88.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="303.9" cy="126.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="269.8" cy="114.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="338.1" cy="138.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="181.8" cy="86.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="312.1" cy="128.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="238.9" cy="104.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="283.9" cy="119.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="323.9" cy="133.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="305.9" cy="126.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="322.1" cy="132.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="420.3" cy="169.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="251.1" cy="108.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="312.1" cy="128.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="369.5" cy="149.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="282.0" cy="118.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.0" cy="115.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="244.9" cy="106.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="258.7" cy="110.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="303.3" cy="125.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="294.0" cy="122.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="357.6" cy="145.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="215.3" cy="96.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="187.6" cy="87.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="325.2" cy="133.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="352.9" cy="143.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="260.1" cy="111.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="356.5" cy="144.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="263.7" cy="112.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="200.1" cy="91.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="312.0" cy="128.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="192.8" cy="89.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="262.0" cy="111.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="201.0" cy="92.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="169.7" cy="82.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="413.8" cy="166.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="333.1" cy="136.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.4" cy="112.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="291.9" cy="122.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="258.5" cy="110.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="366.6" cy="148.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.4" cy="120.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.5" cy="116.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="411.5" cy="165.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.1" cy="114.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="372.5" cy="150.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.4" cy="119.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="261.9" cy="111.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="368.2" cy="149.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="249.7" cy="107.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="221.6" cy="98.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.8" cy="112.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="206.1" cy="93.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="349.1" cy="142.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.9" cy="133.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="395.8" cy="159.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="217.7" cy="97.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="234.4" cy="102.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="243.0" cy="105.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="259.5" cy="111.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="183.8" cy="86.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="207.0" cy="94.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="260.4" cy="111.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="430.0" cy="172.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="290.7" cy="121.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="318.1" cy="131.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.5" cy="119.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="291.4" cy="121.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="284.7" cy="119.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.7" cy="115.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="236.8" cy="103.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="400.4" cy="161.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="208.9" cy="94.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="209.4" cy="94.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="178.5" cy="85.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="301.9" cy="125.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="303.3" cy="125.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.4" cy="109.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="326.2" cy="133.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.0" cy="120.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="188.9" cy="88.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="308.9" cy="127.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="209.7" cy="94.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="372.7" cy="150.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.7" cy="119.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="265.3" cy="112.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.1" cy="134.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="268.2" cy="113.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="301.5" cy="125.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="270.8" cy="114.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.8" cy="125.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="291.9" cy="122.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="232.9" cy="102.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="369.2" cy="149.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.1" cy="115.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="307.3" cy="127.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="269.4" cy="114.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="235.1" cy="103.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="239.5" cy="104.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="341.1" cy="139.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="194.4" cy="90.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="209.2" cy="94.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="165.6" cy="81.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="360.1" cy="146.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="190.8" cy="88.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="330.3" cy="135.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="268.4" cy="114.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="374.2" cy="151.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="160.6" cy="79.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="351.4" cy="142.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="187.7" cy="87.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.7" cy="123.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="188.8" cy="88.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="216.8" cy="97.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.1" cy="120.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="183.9" cy="86.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="175.8" cy="84.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="322.6" cy="132.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="154.5" cy="77.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="328.7" cy="134.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="385.4" cy="155.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="294.9" cy="123.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="394.6" cy="159.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="270.0" cy="114.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="242.6" cy="105.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="267.7" cy="113.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="280.7" cy="118.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="169.2" cy="82.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.9" cy="116.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="178.1" cy="84.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="348.4" cy="141.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="269.5" cy="114.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="256.3" cy="110.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="303.9" cy="126.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="253.2" cy="108.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.9" cy="124.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="201.7" cy="92.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="275.8" cy="116.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="296.6" cy="123.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="270.6" cy="114.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="341.3" cy="139.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="295.3" cy="123.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="329.2" cy="134.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="355.0" cy="144.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="262.8" cy="112.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="336.0" cy="137.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="327.0" cy="134.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="268.2" cy="113.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="295.2" cy="123.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.3" cy="115.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="321.3" cy="132.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="277.1" cy="116.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="307.9" cy="127.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="295.2" cy="123.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="259.9" cy="111.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.5" cy="123.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="410.1" cy="165.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="367.9" cy="149.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.7" cy="115.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="269.2" cy="114.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="354.7" cy="144.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="205.4" cy="93.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="284.8" cy="119.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="346.7" cy="141.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="229.1" cy="101.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="308.8" cy="127.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="362.6" cy="147.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="272.4" cy="115.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="291.1" cy="121.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="117.8" cy="66.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="305.0" cy="126.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="237.4" cy="103.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="361.2" cy="146.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="290.0" cy="121.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.5" cy="115.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="342.3" cy="139.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="310.9" cy="128.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="394.0" cy="158.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="200.7" cy="92.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="332.2" cy="136.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="337.7" cy="138.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="280.2" cy="118.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="280.7" cy="118.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="350.4" cy="142.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="225.4" cy="99.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="366.4" cy="148.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="321.3" cy="132.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="242.8" cy="105.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="350.9" cy="142.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="266.0" cy="113.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="229.3" cy="101.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="305.2" cy="126.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="286.8" cy="120.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="317.6" cy="130.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="279.3" cy="117.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="249.7" cy="107.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="274.2" cy="115.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.2" cy="116.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="224.8" cy="99.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="385.1" cy="155.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="357.7" cy="145.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="195.1" cy="90.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="340.6" cy="139.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="342.2" cy="139.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="367.2" cy="148.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="354.3" cy="144.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="284.8" cy="119.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="292.9" cy="122.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="314.9" cy="129.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="328.8" cy="134.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="309.5" cy="128.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="292.0" cy="122.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="128.0" cy="69.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="351.8" cy="143.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="319.2" cy="131.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.8" cy="115.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="236.0" cy="103.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="280.6" cy="118.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="323.2" cy="132.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="218.8" cy="97.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="284.3" cy="119.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="316.3" cy="130.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="235.4" cy="103.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="122.2" cy="67.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="261.8" cy="111.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="272.5" cy="115.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="261.3" cy="111.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="258.4" cy="110.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="315.0" cy="129.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="365.2" cy="148.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="260.4" cy="111.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="339.3" cy="138.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="344.4" cy="140.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="381.7" cy="154.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.7" cy="123.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="165.5" cy="81.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="199.1" cy="91.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="231.2" cy="101.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="220.0" cy="98.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="171.3" cy="82.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="289.4" cy="121.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="171.8" cy="83.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="337.6" cy="137.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="286.3" cy="120.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="321.1" cy="132.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="199.8" cy="91.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="292.5" cy="122.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="365.1" cy="148.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="251.5" cy="108.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.8" cy="133.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="337.2" cy="137.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.6" cy="115.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="328.2" cy="134.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="370.1" cy="149.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="367.1" cy="148.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="266.9" cy="113.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="324.1" cy="133.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="273.9" cy="115.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="389.0" cy="156.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="308.5" cy="127.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.0" cy="119.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="248.6" cy="107.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.0" cy="125.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="322.9" cy="132.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="276.0" cy="116.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="283.2" cy="119.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.2" cy="109.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="309.6" cy="128.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="332.3" cy="136.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="356.2" cy="144.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="249.4" cy="107.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="289.2" cy="121.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="335.8" cy="137.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="263.1" cy="112.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="284.3" cy="119.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="317.5" cy="130.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="346.6" cy="141.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="339.6" cy="138.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="364.1" cy="147.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="258.3" cy="110.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="265.8" cy="113.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="176.5" cy="84.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="293.5" cy="122.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="268.6" cy="114.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="141.8" cy="73.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="305.8" cy="126.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="263.1" cy="112.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="130.2" cy="70.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="327.3" cy="134.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="294.3" cy="122.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.3" cy="125.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="305.0" cy="126.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="169.8" cy="82.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="113.1" cy="65.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="242.1" cy="105.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="269.8" cy="114.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="322.2" cy="132.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="191.1" cy="89.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="356.6" cy="144.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="238.0" cy="103.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.0" cy="112.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="336.7" cy="137.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="222.2" cy="98.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="257.3" cy="110.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="207.9" cy="94.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="321.8" cy="132.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="360.3" cy="146.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="373.9" cy="151.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="167.1" cy="81.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="252.8" cy="108.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="260.2" cy="111.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="253.2" cy="108.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="239.1" cy="104.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="202.7" cy="92.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="247.6" cy="107.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="232.9" cy="102.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="372.2" cy="150.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="288.6" cy="120.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="209.0" cy="94.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="353.8" cy="143.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="373.2" cy="151.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="304.6" cy="126.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="264.3" cy="112.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="129.3" cy="70.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="227.5" cy="100.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="353.7" cy="143.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.0" cy="123.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="315.2" cy="130.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="307.7" cy="127.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="199.3" cy="91.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="253.3" cy="109.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="224.8" cy="99.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="325.7" cy="133.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="211.2" cy="95.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="217.8" cy="97.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="283.6" cy="119.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.1" cy="109.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="347.2" cy="141.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="374.3" cy="151.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="313.7" cy="129.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="281.6" cy="118.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="342.5" cy="139.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="350.1" cy="142.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="260.0" cy="111.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="206.2" cy="93.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="290.9" cy="121.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="386.2" cy="155.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="149.8" cy="76.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="254.7" cy="109.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="330.9" cy="135.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="302.4" cy="125.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="282.4" cy="118.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="245.3" cy="106.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="167.1" cy="81.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="280.6" cy="118.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="182.9" cy="86.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="177.9" cy="84.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="231.8" cy="101.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="297.8" cy="124.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="216.8" cy="97.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="306.6" cy="127.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="453.2" cy="182.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="341.9" cy="139.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="323.0" cy="132.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="323.7" cy="133.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="167.4" cy="81.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="184.4" cy="86.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="358.0" cy="145.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="354.4" cy="144.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="294.2" cy="122.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="171.1" cy="82.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="197.8" cy="91.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="336.9" cy="137.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="200.6" cy="91.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="220.2" cy="98.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="306.8" cy="127.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="228.7" cy="100.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="282.0" cy="118.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="205.9" cy="93.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="262.6" cy="112.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="416.5" cy="167.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="344.7" cy="140.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="191.3" cy="89.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="330.0" cy="135.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="217.5" cy="97.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="248.7" cy="107.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="258.0" cy="110.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="350.8" cy="142.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="226.7" cy="100.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="426.0" cy="171.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="272.7" cy="115.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="153.1" cy="77.2" r="2.1" class="cs-dot-doc" />
+  <circle cx="249.6" cy="107.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="237.4" cy="103.7" r="2.1" class="cs-dot-doc" />
+  <circle cx="271.2" cy="114.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="195.3" cy="90.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="333.1" cy="136.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="202.8" cy="92.6" r="2.1" class="cs-dot-doc" />
+  <circle cx="275.7" cy="116.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="418.0" cy="168.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="211.2" cy="95.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="336.2" cy="137.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="245.9" cy="106.5" r="2.1" class="cs-dot-doc" />
+  <circle cx="225.0" cy="99.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="283.3" cy="119.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="321.7" cy="132.3" r="2.1" class="cs-dot-doc" />
+  <circle cx="393.0" cy="158.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="229.4" cy="101.1" r="2.1" class="cs-dot-doc" />
+  <circle cx="285.6" cy="119.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="328.9" cy="134.8" r="2.1" class="cs-dot-doc" />
+  <circle cx="340.2" cy="138.9" r="2.1" class="cs-dot-doc" />
+  <circle cx="307.7" cy="127.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="98.6" cy="61.0" r="2.1" class="cs-dot-doc" />
+  <circle cx="313.3" cy="129.4" r="2.1" class="cs-dot-doc" />
+  <circle cx="456.3" cy="183.6" r="4.3" class="cs-dot-top" />
+  <circle cx="458.7" cy="184.6" r="4.3" class="cs-dot-top" />
+  <circle cx="473.7" cy="190.9" r="4.3" class="cs-dot-top" />
+  <text x="311.8" y="91.0" text-anchor="start" class="cs-series-label cs-series-numpy">dist = √(2(1 − score))</text>
+  <text x="465.7" y="208.9" text-anchor="end" class="cs-gap-label">top 3 (#51, #960, #378)</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">Each dot is one document: its inner product with the query (across) and its distance from the query (up). All 1000 dots lie on one falling curve, \(\text{dist} = \sqrt{2(1 - \text{score})}\): the document with the highest inner product is always the closest.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="gallery-chapter-2" class="gallery-chapter" aria-labelledby="gallery-ch-2-title">
+        <header class="gallery-chapter-head">
+          <h2 id="gallery-ch-2-title">Chapter 2 · Optimization: from problems to gradient descent</h2>
+        </header>
+        <div class="gallery-items">
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-2.html#station-gd-1d">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 2.1</span>
+              <a class="gallery-back-link" href="read/chapter-2.html#ex-2-1">Example 2.1 in Chapter 2</a>
+            </div>
+            <h3 class="gallery-item-title">Gradient descent on a 1D quadratic</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-2.html#ex-2-1">Example 2.1</a>
+    </div>
+    <div data-widget="gd-1d" aria-label="Interactive 1D gradient descent visualizer for Example 2.1"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-2.html#session-three-best-constants">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Section 2.2.4</span>
+              <a class="gallery-back-link" href="read/chapter-2.html#session-three-best-constants">Code session in Chapter 2</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Three norms, three best constants</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="three-best-constants" viewBox="0 0 520 296" role="img" aria-label="Three small panels plotting squared l2, l1, and l-infinity residual losses against constant w from -10 to 110 with minima at 22, 3, and 50.5">
+  <rect x="64.0" y="14.0" width="432.0" height="70.0" class="cs-plot-bg" />
+  <line x1="64.0" y1="84.0" x2="496.0" y2="84.0" class="cs-axis" />
+  <text x="56.0" y="87.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="64.0" y1="49.0" x2="496.0" y2="49.0" class="cs-gridline" />
+  <text x="56.0" y="52.5" text-anchor="end" class="cs-tick">25k</text>
+  <line x1="64.0" y1="14.0" x2="496.0" y2="14.0" class="cs-axis" />
+  <text x="56.0" y="17.5" text-anchor="end" class="cs-tick">50k</text>
+  <line x1="100.0" y1="14.0" x2="100.0" y2="84.0" class="cs-gridline" />
+  <line x1="172.0" y1="14.0" x2="172.0" y2="84.0" class="cs-gridline" />
+  <line x1="244.0" y1="14.0" x2="244.0" y2="84.0" class="cs-gridline" />
+  <line x1="316.0" y1="14.0" x2="316.0" y2="84.0" class="cs-gridline" />
+  <line x1="388.0" y1="14.0" x2="388.0" y2="84.0" class="cs-gridline" />
+  <line x1="460.0" y1="14.0" x2="460.0" y2="84.0" class="cs-gridline" />
+  <polyline points="64.0,66.2 67.6,66.6 71.2,67.0 74.8,67.5 78.4,67.9 82.0,68.2 85.6,68.6 89.2,69.0 92.8,69.3 96.4,69.6 100.0,70.0 103.6,70.3 107.2,70.5 110.8,70.8 114.4,71.1 118.0,71.3 121.6,71.6 125.2,71.8 128.8,72.0 132.4,72.2 136.0,72.3 139.6,72.5 143.2,72.6 146.8,72.8 150.4,72.9 154.0,73.0 157.6,73.1 161.2,73.2 164.8,73.2 168.4,73.3 172.0,73.3 175.6,73.3 179.2,73.3 182.8,73.3 186.4,73.3 190.0,73.3 193.6,73.2 197.2,73.2 200.8,73.1 204.4,73.0 208.0,72.9 211.6,72.8 215.2,72.6 218.8,72.5 222.4,72.3 226.0,72.2 229.6,72.0 233.2,71.8 236.8,71.6 240.4,71.3 244.0,71.1 247.6,70.8 251.2,70.5 254.8,70.3 258.4,70.0 262.0,69.6 265.6,69.3 269.2,69.0 272.8,68.6 276.4,68.2 280.0,67.9 283.6,67.5 287.2,67.0 290.8,66.6 294.4,66.2 298.0,65.7 301.6,65.3 305.2,64.8 308.8,64.3 312.4,63.8 316.0,63.2 319.6,62.7 323.2,62.1 326.8,61.6 330.4,61.0 334.0,60.4 337.6,59.8 341.2,59.2 344.8,58.5 348.4,57.9 352.0,57.2 355.6,56.5 359.2,55.8 362.8,55.1 366.4,54.4 370.0,53.7 373.6,52.9 377.2,52.2 380.8,51.4 384.4,50.6 388.0,49.8 391.6,49.0 395.2,48.1 398.8,47.3 402.4,46.4 406.0,45.6 409.6,44.7 413.2,43.8 416.8,42.9 420.4,41.9 424.0,41.0 427.6,40.0 431.2,39.0 434.8,38.1 438.4,37.1 442.0,36.0 445.6,35.0 449.2,34.0 452.8,32.9 456.4,31.8 460.0,30.8 463.6,29.7 467.2,28.5 470.8,27.4 474.4,26.3 478.0,25.1 481.6,24.0 485.2,22.8 488.8,21.6 492.4,20.4 496.0,19.1" class="cs-line-numpy" fill="none" />
+  <line x1="179.2" y1="14.0" x2="179.2" y2="84.0" class="cs-gap-line" />
+  <circle cx="179.2" cy="73.3" r="4.0" class="cs-dot-top" />
+  <text x="185.7" y="30.0" text-anchor="start" class="cs-gap-label">best w = 22</text>
+  <text x="72.0" y="28.0" text-anchor="start" class="cs-series-label cs-series-numpy">ℓ₂² loss</text>
+  <rect x="64.0" y="100.0" width="432.0" height="70.0" class="cs-plot-bg" />
+  <line x1="64.0" y1="170.0" x2="496.0" y2="170.0" class="cs-axis" />
+  <text x="56.0" y="173.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="64.0" y1="135.0" x2="496.0" y2="135.0" class="cs-gridline" />
+  <text x="56.0" y="138.5" text-anchor="end" class="cs-tick">240</text>
+  <line x1="64.0" y1="100.0" x2="496.0" y2="100.0" class="cs-axis" />
+  <text x="56.0" y="103.5" text-anchor="end" class="cs-tick">480</text>
+  <line x1="100.0" y1="100.0" x2="100.0" y2="170.0" class="cs-gridline" />
+  <line x1="172.0" y1="100.0" x2="172.0" y2="170.0" class="cs-gridline" />
+  <line x1="244.0" y1="100.0" x2="244.0" y2="170.0" class="cs-gridline" />
+  <line x1="316.0" y1="100.0" x2="316.0" y2="170.0" class="cs-gridline" />
+  <line x1="388.0" y1="100.0" x2="388.0" y2="170.0" class="cs-gridline" />
+  <line x1="460.0" y1="100.0" x2="460.0" y2="170.0" class="cs-gridline" />
+  <polyline points="64.0,146.7 67.6,147.4 71.2,148.1 74.8,148.9 78.4,149.6 82.0,150.3 85.6,151.0 89.2,151.8 92.8,152.5 96.4,153.2 100.0,154.0 103.6,154.7 107.2,155.1 110.8,155.3 114.4,155.1 118.0,154.7 121.6,154.2 125.2,153.8 128.8,153.4 132.4,152.9 136.0,152.5 139.6,152.1 143.2,151.6 146.8,151.2 150.4,150.8 154.0,150.3 157.6,149.9 161.2,149.4 164.8,149.0 168.4,148.6 172.0,148.1 175.6,147.7 179.2,147.2 182.8,146.8 186.4,146.4 190.0,145.9 193.6,145.5 197.2,145.1 200.8,144.6 204.4,144.2 208.0,143.8 211.6,143.3 215.2,142.9 218.8,142.4 222.4,142.0 226.0,141.6 229.6,141.1 233.2,140.7 236.8,140.2 240.4,139.8 244.0,139.4 247.6,138.9 251.2,138.5 254.8,138.1 258.4,137.6 262.0,137.2 265.6,136.8 269.2,136.3 272.8,135.9 276.4,135.4 280.0,135.0 283.6,134.6 287.2,134.1 290.8,133.7 294.4,133.2 298.0,132.8 301.6,132.4 305.2,131.9 308.8,131.5 312.4,131.1 316.0,130.6 319.6,130.2 323.2,129.8 326.8,129.3 330.4,128.9 334.0,128.4 337.6,128.0 341.2,127.6 344.8,127.1 348.4,126.7 352.0,126.2 355.6,125.8 359.2,125.4 362.8,124.9 366.4,124.5 370.0,124.1 373.6,123.6 377.2,123.2 380.8,122.8 384.4,122.3 388.0,121.9 391.6,121.4 395.2,121.0 398.8,120.6 402.4,120.1 406.0,119.7 409.6,119.2 413.2,118.8 416.8,118.4 420.4,117.9 424.0,117.5 427.6,117.1 431.2,116.6 434.8,116.2 438.4,115.8 442.0,115.3 445.6,114.9 449.2,114.4 452.8,114.0 456.4,113.6 460.0,113.1 463.6,112.4 467.2,111.7 470.8,110.9 474.4,110.2 478.0,109.5 481.6,108.8 485.2,108.0 488.8,107.3 492.4,106.6 496.0,105.8" class="cs-line-loop" fill="none" />
+  <line x1="110.8" y1="100.0" x2="110.8" y2="170.0" class="cs-gap-line" />
+  <circle cx="110.8" cy="155.3" r="4.0" class="cs-dot-top" />
+  <text x="117.3" y="116.0" text-anchor="start" class="cs-gap-label">best w = 3</text>
+  <text x="488.0" y="162.0" text-anchor="end" class="cs-series-label cs-series-loop">ℓ₁ loss</text>
+  <rect x="64.0" y="186.0" width="432.0" height="70.0" class="cs-plot-bg" />
+  <line x1="64.0" y1="256.0" x2="496.0" y2="256.0" class="cs-axis" />
+  <text x="56.0" y="259.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="64.0" y1="221.0" x2="496.0" y2="221.0" class="cs-gridline" />
+  <text x="56.0" y="224.5" text-anchor="end" class="cs-tick">60</text>
+  <line x1="64.0" y1="186.0" x2="496.0" y2="186.0" class="cs-axis" />
+  <text x="56.0" y="189.5" text-anchor="end" class="cs-tick">120</text>
+  <line x1="100.0" y1="186.0" x2="100.0" y2="256.0" class="cs-gridline" />
+  <line x1="172.0" y1="186.0" x2="172.0" y2="256.0" class="cs-gridline" />
+  <line x1="244.0" y1="186.0" x2="244.0" y2="256.0" class="cs-gridline" />
+  <line x1="316.0" y1="186.0" x2="316.0" y2="256.0" class="cs-gridline" />
+  <line x1="388.0" y1="186.0" x2="388.0" y2="256.0" class="cs-gridline" />
+  <line x1="460.0" y1="186.0" x2="460.0" y2="256.0" class="cs-gridline" />
+  <polyline points="64.0,191.8 67.6,192.4 71.2,193.0 74.8,193.6 78.4,194.2 82.0,194.8 85.6,195.3 89.2,195.9 92.8,196.5 96.4,197.1 100.0,197.7 103.6,198.2 107.2,198.8 110.8,199.4 114.4,200.0 118.0,200.6 121.6,201.2 125.2,201.8 128.8,202.3 132.4,202.9 136.0,203.5 139.6,204.1 143.2,204.7 146.8,205.2 150.4,205.8 154.0,206.4 157.6,207.0 161.2,207.6 164.8,208.2 168.4,208.8 172.0,209.3 175.6,209.9 179.2,210.5 182.8,211.1 186.4,211.7 190.0,212.2 193.6,212.8 197.2,213.4 200.8,214.0 204.4,214.6 208.0,215.2 211.6,215.8 215.2,216.3 218.8,216.9 222.4,217.5 226.0,218.1 229.6,218.7 233.2,219.2 236.8,219.8 240.4,220.4 244.0,221.0 247.6,221.6 251.2,222.2 254.8,222.8 258.4,223.3 262.0,223.9 265.6,224.5 269.2,225.1 272.8,225.7 276.4,226.2 280.0,226.8 283.6,226.8 287.2,226.2 290.8,225.7 294.4,225.1 298.0,224.5 301.6,223.9 305.2,223.3 308.8,222.8 312.4,222.2 316.0,221.6 319.6,221.0 323.2,220.4 326.8,219.8 330.4,219.2 334.0,218.7 337.6,218.1 341.2,217.5 344.8,216.9 348.4,216.3 352.0,215.8 355.6,215.2 359.2,214.6 362.8,214.0 366.4,213.4 370.0,212.8 373.6,212.2 377.2,211.7 380.8,211.1 384.4,210.5 388.0,209.9 391.6,209.3 395.2,208.8 398.8,208.2 402.4,207.6 406.0,207.0 409.6,206.4 413.2,205.8 416.8,205.2 420.4,204.7 424.0,204.1 427.6,203.5 431.2,202.9 434.8,202.3 438.4,201.8 442.0,201.2 445.6,200.6 449.2,200.0 452.8,199.4 456.4,198.8 460.0,198.2 463.6,197.7 467.2,197.1 470.8,196.5 474.4,195.9 478.0,195.3 481.6,194.8 485.2,194.2 488.8,193.6 492.4,193.0 496.0,192.4" class="cs-line-alt" fill="none" />
+  <line x1="281.8" y1="186.0" x2="281.8" y2="256.0" class="cs-gap-line" />
+  <circle cx="281.8" cy="226.8" r="4.0" class="cs-dot-top" />
+  <text x="288.3" y="248.0" text-anchor="start" class="cs-gap-label">best w = 50.5</text>
+  <text x="72.0" y="248.0" text-anchor="start" class="cs-series-label cs-series-alt">ℓ∞ loss</text>
+  <text x="100.0" y="272.0" text-anchor="middle" class="cs-tick">0</text>
+  <text x="172.0" y="272.0" text-anchor="middle" class="cs-tick">20</text>
+  <text x="244.0" y="272.0" text-anchor="middle" class="cs-tick">40</text>
+  <text x="316.0" y="272.0" text-anchor="middle" class="cs-tick">60</text>
+  <text x="388.0" y="272.0" text-anchor="middle" class="cs-tick">80</text>
+  <text x="460.0" y="272.0" text-anchor="middle" class="cs-tick">100</text>
+  <text x="280.0" y="289" text-anchor="middle" class="cs-axis-title">candidate constant w</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">Each panel is one loss against w, with its best w marked. Squared residuals pick the mean, 22: the outlier pulls the answer far from the other four numbers. Absolute residuals pick the median, 3. The largest residual picks the midrange, 50.5, halfway between 1 and 100.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-2.html#station-taylor-1d">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 2.7</span>
+              <a class="gallery-back-link" href="read/chapter-2.html#ex-2-7">Example 2.7 in Chapter 2</a>
+            </div>
+            <h3 class="gallery-item-title">Taylor polynomials of ln(1 + x)</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-2.html#ex-2-7">Example 2.7</a>
+    </div>
+    <div data-widget="taylor-1d" aria-label="Interactive Taylor polynomial visualizer for ln(1 + x)"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-2.html#station-gd-2d">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Section 2.3.14</span>
+              <a class="gallery-back-link" href="read/chapter-2.html#sec-2-3-14">Section 2.3.14 in Chapter 2</a>
+            </div>
+            <h3 class="gallery-item-title">Gradient descent on 2D contours</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-2.html#sec-2-3-14">Section 2.3.14</a>
+    </div>
+    <div data-widget="gd-2d" data-preset-set="quadratic" aria-label="Interactive 2D quadratic gradient descent visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-2.html#session-ls-gd">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Section 2.4.1</span>
+              <a class="gallery-back-link" href="read/chapter-2.html#session-ls-gd">Code session in Chapter 2</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Gradient descent on least squares: three step sizes</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="ls-gd" viewBox="0 0 520 276" role="img" aria-label="Log-scale chart of least-squares loss over 40 gradient descent steps for step sizes 0.02, 0.3, and 1.2">
+  <rect x="68.0" y="20.0" width="424.0" height="203.0" class="cs-plot-bg" />
+  <line x1="68.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <line x1="68.0" y1="200.4" x2="492.0" y2="200.4" class="cs-gridline" />
+  <text x="60.0" y="203.9" text-anchor="end" class="cs-tick">10⁻²</text>
+  <line x1="68.0" y1="177.9" x2="492.0" y2="177.9" class="cs-gridline" />
+  <line x1="68.0" y1="155.3" x2="492.0" y2="155.3" class="cs-gridline" />
+  <text x="60.0" y="158.8" text-anchor="end" class="cs-tick">1</text>
+  <line x1="68.0" y1="132.8" x2="492.0" y2="132.8" class="cs-gridline" />
+  <line x1="68.0" y1="110.2" x2="492.0" y2="110.2" class="cs-gridline" />
+  <text x="60.0" y="113.7" text-anchor="end" class="cs-tick">10²</text>
+  <line x1="68.0" y1="87.7" x2="492.0" y2="87.7" class="cs-gridline" />
+  <line x1="68.0" y1="65.1" x2="492.0" y2="65.1" class="cs-gridline" />
+  <text x="60.0" y="68.6" text-anchor="end" class="cs-tick">10⁴</text>
+  <line x1="68.0" y1="42.6" x2="492.0" y2="42.6" class="cs-gridline" />
+  <line x1="68.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="60.0" y="23.5" text-anchor="end" class="cs-tick">10⁶</text>
+  <line x1="68.0" y1="20.0" x2="68.0" y2="223.0" class="cs-gridline" />
+  <text x="68.0" y="241.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="174.0" y1="20.0" x2="174.0" y2="223.0" class="cs-gridline" />
+  <text x="174.0" y="241.0" text-anchor="middle" class="cs-tick">10</text>
+  <line x1="280.0" y1="20.0" x2="280.0" y2="223.0" class="cs-gridline" />
+  <text x="280.0" y="241.0" text-anchor="middle" class="cs-tick">20</text>
+  <line x1="386.0" y1="20.0" x2="386.0" y2="223.0" class="cs-gridline" />
+  <text x="386.0" y="241.0" text-anchor="middle" class="cs-tick">30</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">40</text>
+  <text x="18" y="121.5" text-anchor="middle" transform="rotate(-90 18 121.5)" class="cs-axis-title">loss (log scale)</text>
+  <text x="280.0" y="264" text-anchor="middle" class="cs-axis-title">step t</text>
+  <polyline points="68.0,142.0 78.6,142.6 89.2,143.2 99.8,143.8 110.4,144.3 121.0,144.9 131.6,145.5 142.2,146.1 152.8,146.7 163.4,147.2 174.0,147.8 184.6,148.4 195.2,149.0 205.8,149.6 216.4,150.1 227.0,150.7 237.6,151.3 248.2,151.8 258.8,152.4 269.4,153.0 280.0,153.5 290.6,154.1 301.2,154.7 311.8,155.2 322.4,155.8 333.0,156.4 343.6,156.9 354.2,157.5 364.8,158.1 375.4,158.6 386.0,159.2 396.6,159.7 407.2,160.3 417.8,160.8 428.4,161.4 439.0,161.9 449.6,162.5 460.2,163.0 470.8,163.6 481.4,164.1 492.0,164.7" class="cs-line-alt" fill="none" />
+  <circle cx="68.0" cy="142.0" r="3.4" class="cs-dot-alt" />
+  <circle cx="174.0" cy="147.8" r="3.4" class="cs-dot-alt" />
+  <circle cx="280.0" cy="153.5" r="3.4" class="cs-dot-alt" />
+  <circle cx="386.0" cy="159.2" r="3.4" class="cs-dot-alt" />
+  <circle cx="492.0" cy="164.7" r="3.4" class="cs-dot-alt" />
+  <text x="347.6" y="146.9" text-anchor="start" class="cs-series-label cs-series-alt">η = 0.02</text>
+  <polyline points="68.0,142.0 78.6,153.3 89.2,163.9 99.8,174.0 110.4,183.2 121.0,190.9 131.6,196.2 142.2,199.2 152.8,200.6 163.4,201.1 174.0,201.4 184.6,201.4 195.2,201.5 205.8,201.5 216.4,201.5 227.0,201.5 237.6,201.5 248.2,201.5 258.8,201.5 269.4,201.5 280.0,201.5 290.6,201.5 301.2,201.5 311.8,201.5 322.4,201.5 333.0,201.5 343.6,201.5 354.2,201.5 364.8,201.5 375.4,201.5 386.0,201.5 396.6,201.5 407.2,201.5 417.8,201.5 428.4,201.5 439.0,201.5 449.6,201.5 460.2,201.5 470.8,201.5 481.4,201.5 492.0,201.5" class="cs-line-numpy" fill="none" />
+  <circle cx="68.0" cy="142.0" r="3.4" class="cs-dot-numpy" />
+  <circle cx="174.0" cy="201.4" r="3.4" class="cs-dot-numpy" />
+  <circle cx="280.0" cy="201.5" r="3.4" class="cs-dot-numpy" />
+  <circle cx="386.0" cy="201.5" r="3.4" class="cs-dot-numpy" />
+  <circle cx="492.0" cy="201.5" r="3.4" class="cs-dot-numpy" />
+  <text x="284.0" y="191.5" text-anchor="start" class="cs-series-label cs-series-numpy">η = 0.3</text>
+  <polyline points="68.0,142.0 78.6,145.9 89.2,145.9 99.8,143.8 110.4,141.1 121.0,138.1 131.6,135.1 142.2,132.1 152.8,129.1 163.4,126.1 174.0,123.0 184.6,120.0 195.2,116.9 205.8,113.9 216.4,110.9 227.0,107.8 237.6,104.8 248.2,101.8 258.8,98.7 269.4,95.7 280.0,92.6 290.6,89.6 301.2,86.6 311.8,83.5 322.4,80.5 333.0,77.4 343.6,74.4 354.2,71.4 364.8,68.3 375.4,65.3 386.0,62.3 396.6,59.2 407.2,56.2 417.8,53.1 428.4,50.1 439.0,47.1 449.6,44.0 460.2,41.0 470.8,37.9 481.4,34.9 492.0,31.9" class="cs-line-loop" fill="none" />
+  <circle cx="68.0" cy="142.0" r="3.4" class="cs-dot-loop" />
+  <circle cx="174.0" cy="123.0" r="3.4" class="cs-dot-loop" />
+  <circle cx="280.0" cy="92.6" r="3.4" class="cs-dot-loop" />
+  <circle cx="386.0" cy="62.3" r="3.4" class="cs-dot-loop" />
+  <circle cx="492.0" cy="31.9" r="3.4" class="cs-dot-loop" />
+  <text x="293.2" y="80.6" text-anchor="end" class="cs-series-label cs-series-loop">η = 1.2</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">Loss against step, on a log scale. With a step of 0.02 the loss falls slowly, from 3.9 at the start to 0.39 after 40 steps. With 0.3 it reaches the best possible loss for this data, about 0.009, within 40 steps. With 1.2 each step overshoots by more than the last, and the loss explodes to about 300,000. Steps above about 1.1 diverge on this problem; Chapter 6 shows where that limit comes from.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-2.html#station-autodiff-diamond">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 2.19</span>
+              <a class="gallery-back-link" href="read/chapter-2.html#ex-2-19">Example 2.19 in Chapter 2</a>
+            </div>
+            <h3 class="gallery-item-title">Sending messages back along the arrows</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-2.html#ex-2-19">Example 2.19</a>
+    </div>
+    <div data-widget="autodiff-diamond" aria-label="Interactive computation graph stepper for Example 2.19"></div>
+  </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="gallery-chapter-3" class="gallery-chapter" aria-labelledby="gallery-ch-3-title">
+        <header class="gallery-chapter-head">
+          <h2 id="gallery-ch-3-title">Chapter 3 · Matrices: operations, norms, and geometry</h2>
+        </header>
+        <div class="gallery-items">
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-3.html#station-linear-map">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Section 3.2.1</span>
+              <a class="gallery-back-link" href="read/chapter-3.html#sec-3-2-1">Section 3.2.1 in Chapter 3</a>
+            </div>
+            <h3 class="gallery-item-title">Column and row views of Ax</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-3.html#sec-3-2-1">Section 3.2.1</a>
+    </div>
+    <div data-widget="linear-map" data-preset-set="default" aria-label="Interactive 2x2 matrix linear map visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-3.html#session-anisotropic-gd">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Example 3.10</span>
+              <a class="gallery-back-link" href="read/chapter-3.html#session-anisotropic-gd">Code session in Chapter 3</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">One step size or one per coordinate</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="anisotropic-gd" viewBox="0 0 520 276" role="img" aria-label="Log-scale chart of objective f over 30 gradient descent steps comparing one step size 0.015 with per-coordinate step sizes 0.015 and 0.5">
+  <rect x="72.0" y="20.0" width="420.0" height="203.0" class="cs-plot-bg" />
+  <line x1="72.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="64.0" y="226.5" text-anchor="end" class="cs-tick">10⁻¹⁸</text>
+  <line x1="72.0" y1="194.0" x2="492.0" y2="194.0" class="cs-gridline" />
+  <text x="64.0" y="197.5" text-anchor="end" class="cs-tick">10⁻¹⁵</text>
+  <line x1="72.0" y1="165.0" x2="492.0" y2="165.0" class="cs-gridline" />
+  <text x="64.0" y="168.5" text-anchor="end" class="cs-tick">10⁻¹²</text>
+  <line x1="72.0" y1="136.0" x2="492.0" y2="136.0" class="cs-gridline" />
+  <text x="64.0" y="139.5" text-anchor="end" class="cs-tick">10⁻⁹</text>
+  <line x1="72.0" y1="107.0" x2="492.0" y2="107.0" class="cs-gridline" />
+  <text x="64.0" y="110.5" text-anchor="end" class="cs-tick">10⁻⁶</text>
+  <line x1="72.0" y1="78.0" x2="492.0" y2="78.0" class="cs-gridline" />
+  <text x="64.0" y="81.5" text-anchor="end" class="cs-tick">10⁻³</text>
+  <line x1="72.0" y1="49.0" x2="492.0" y2="49.0" class="cs-gridline" />
+  <text x="64.0" y="52.5" text-anchor="end" class="cs-tick">1</text>
+  <line x1="72.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="64.0" y="23.5" text-anchor="end" class="cs-tick">10³</text>
+  <line x1="72.0" y1="20.0" x2="72.0" y2="223.0" class="cs-gridline" />
+  <text x="72.0" y="241.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="142.0" y1="20.0" x2="142.0" y2="223.0" class="cs-gridline" />
+  <text x="142.0" y="241.0" text-anchor="middle" class="cs-tick">5</text>
+  <line x1="212.0" y1="20.0" x2="212.0" y2="223.0" class="cs-gridline" />
+  <text x="212.0" y="241.0" text-anchor="middle" class="cs-tick">10</text>
+  <line x1="282.0" y1="20.0" x2="282.0" y2="223.0" class="cs-gridline" />
+  <text x="282.0" y="241.0" text-anchor="middle" class="cs-tick">15</text>
+  <line x1="352.0" y1="20.0" x2="352.0" y2="223.0" class="cs-gridline" />
+  <text x="352.0" y="241.0" text-anchor="middle" class="cs-tick">20</text>
+  <line x1="422.0" y1="20.0" x2="422.0" y2="223.0" class="cs-gridline" />
+  <text x="422.0" y="241.0" text-anchor="middle" class="cs-tick">25</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">30</text>
+  <text x="16" y="121.5" text-anchor="middle" transform="rotate(-90 16 121.5)" class="cs-axis-title">f(x) (log scale)</text>
+  <text x="282.0" y="264" text-anchor="middle" class="cs-axis-title">step k</text>
+  <polyline points="72.0,29.7 86.0,31.7 100.0,32.6 114.0,32.9 128.0,33.1 142.0,33.2 156.0,33.3 170.0,33.5 184.0,33.6 198.0,33.7 212.0,33.8 226.0,34.0 240.0,34.1 254.0,34.2 268.0,34.4 282.0,34.5 296.0,34.6 310.0,34.7 324.0,34.9 338.0,35.0 352.0,35.1 366.0,35.2 380.0,35.4 394.0,35.5 408.0,35.6 422.0,35.7 436.0,35.9 450.0,36.0 464.0,36.1 478.0,36.3 492.0,36.4" class="cs-line-loop" fill="none" />
+  <circle cx="72.0" cy="29.7" r="3.5" class="cs-dot-loop" />
+  <circle cx="142.0" cy="33.2" r="3.5" class="cs-dot-loop" />
+  <circle cx="212.0" cy="33.8" r="3.5" class="cs-dot-loop" />
+  <circle cx="282.0" cy="34.5" r="3.5" class="cs-dot-loop" />
+  <circle cx="352.0" cy="35.1" r="3.5" class="cs-dot-loop" />
+  <circle cx="422.0" cy="35.7" r="3.5" class="cs-dot-loop" />
+  <circle cx="492.0" cy="36.4" r="3.5" class="cs-dot-loop" />
+  <text x="268.0" y="54.4" text-anchor="start" class="cs-series-label cs-series-loop">one step size (η = 0.015)</text>
+  <polyline points="72.0,29.7 86.0,35.5 100.0,41.3 114.0,47.1 128.0,52.9 142.0,58.8 156.0,64.6 170.0,70.4 184.0,76.2 198.0,82.0 212.0,87.9 226.0,93.7 240.0,99.5 254.0,105.3 268.0,111.1 282.0,117.0 296.0,122.8 310.0,128.6 324.0,134.4 338.0,140.2 352.0,146.1 366.0,151.9 380.0,157.7 394.0,163.5 408.0,169.3 422.0,175.2 436.0,181.0 450.0,186.8 464.0,192.6 478.0,198.4 492.0,204.3" class="cs-line-numpy" fill="none" />
+  <circle cx="72.0" cy="29.7" r="3.5" class="cs-dot-numpy" />
+  <circle cx="142.0" cy="58.8" r="3.5" class="cs-dot-numpy" />
+  <circle cx="212.0" cy="87.9" r="3.5" class="cs-dot-numpy" />
+  <circle cx="282.0" cy="117.0" r="3.5" class="cs-dot-numpy" />
+  <circle cx="352.0" cy="146.1" r="3.5" class="cs-dot-numpy" />
+  <circle cx="422.0" cy="175.2" r="3.5" class="cs-dot-numpy" />
+  <circle cx="492.0" cy="204.3" r="3.5" class="cs-dot-numpy" />
+  <text x="268.0" y="141.0" text-anchor="end" class="cs-series-label cs-series-numpy">per-coordinate (0.015, 0.5)</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">f against step, on a log scale. The first three values of each run are Table 3.1. Both runs take the same step along the steep coordinate, which halves and flips sign at every step. With one shared step size the flat coordinate shrinks by only 1.5% per step, so f is still 20.2 after 30 steps. With its own step of 0.5 the flat coordinate halves too, and f is divided by 4 at every step.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-3.html#session-chain-order">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Example 3.18</span>
+              <a class="gallery-back-link" href="read/chapter-3.html#session-chain-order">Code session in Chapter 3</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Same product, two orders</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="chain-order" viewBox="0 0 520 264" role="img" aria-label="Two bar panels comparing (AB)C and A(BC) multiplication counts and execution time in microseconds">
+  <text x="147.0" y="21" text-anchor="middle" class="cs-axis-title">Multiplications</text>
+  <rect x="56.0" y="34.0" width="182.0" height="180.0" class="cs-plot-bg" />
+  <line x1="56.0" y1="214.0" x2="238.0" y2="214.0" class="cs-axis" />
+  <text x="48.0" y="217.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="56.0" y1="154.0" x2="238.0" y2="154.0" class="cs-gridline" />
+  <text x="48.0" y="157.5" text-anchor="end" class="cs-tick">300k</text>
+  <line x1="56.0" y1="94.0" x2="238.0" y2="94.0" class="cs-gridline" />
+  <text x="48.0" y="97.5" text-anchor="end" class="cs-tick">600k</text>
+  <line x1="56.0" y1="34.0" x2="238.0" y2="34.0" class="cs-axis" />
+  <text x="48.0" y="37.5" text-anchor="end" class="cs-tick">900k</text>
+  <rect x="88.0" y="203.5" width="42.0" height="10.5" class="cs-bar-fast" />
+  <text x="109.0" y="196.5" text-anchor="middle" class="cs-bar-val cs-bar-val-fast">52,500</text>
+  <text x="109.0" y="232.0" text-anchor="middle" class="cs-tick">(AB)C</text>
+  <rect x="164.0" y="64.0" width="42.0" height="150.0" class="cs-bar-slow" />
+  <text x="185.0" y="57.0" text-anchor="middle" class="cs-bar-val cs-bar-val-slow">750,000</text>
+  <text x="185.0" y="232.0" text-anchor="middle" class="cs-tick">A(BC)</text>
+  <text x="147.0" y="252" text-anchor="middle" class="cs-gap-label">14× multiplications</text>
+  <text x="403.0" y="21" text-anchor="middle" class="cs-axis-title">Time (microseconds)</text>
+  <rect x="312.0" y="34.0" width="182.0" height="180.0" class="cs-plot-bg" />
+  <line x1="312.0" y1="214.0" x2="494.0" y2="214.0" class="cs-axis" />
+  <text x="304.0" y="217.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="312.0" y1="154.0" x2="494.0" y2="154.0" class="cs-gridline" />
+  <text x="304.0" y="157.5" text-anchor="end" class="cs-tick">15</text>
+  <line x1="312.0" y1="94.0" x2="494.0" y2="94.0" class="cs-gridline" />
+  <text x="304.0" y="97.5" text-anchor="end" class="cs-tick">30</text>
+  <line x1="312.0" y1="34.0" x2="494.0" y2="34.0" class="cs-axis" />
+  <text x="304.0" y="37.5" text-anchor="end" class="cs-tick">45</text>
+  <rect x="344.0" y="192.2" width="42.0" height="21.8" class="cs-bar-fast" />
+  <text x="365.0" y="185.2" text-anchor="middle" class="cs-bar-val cs-bar-val-fast">5.45 µs</text>
+  <text x="365.0" y="232.0" text-anchor="middle" class="cs-tick">(AB)C</text>
+  <rect x="420.0" y="74.2" width="42.0" height="139.8" class="cs-bar-slow" />
+  <text x="441.0" y="67.2" text-anchor="middle" class="cs-bar-val cs-bar-val-slow">34.95 µs</text>
+  <text x="441.0" y="232.0" text-anchor="middle" class="cs-tick">A(BC)</text>
+  <text x="403.0" y="252" text-anchor="middle" class="cs-gap-label">6.4× runtime</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">Both orders give the same 10 x 50 matrix. A(BC) does 14 times as many multiplications as (AB)C and takes about 6 times as long on this laptop. The big products run faster per multiplication than the small ones, so time grows more slowly than the count; the order still decides the cost.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="gallery-chapter-4" class="gallery-chapter" aria-labelledby="gallery-ch-4-title">
+        <header class="gallery-chapter-head">
+          <h2 id="gallery-ch-4-title">Chapter 4 · Matrix inverse and eigendecomposition</h2>
+        </header>
+        <div class="gallery-items">
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-4.html#session-perturbation">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Example 4.7</span>
+              <a class="gallery-back-link" href="read/chapter-4.html#session-perturbation">Code session in Chapter 4</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">One entry changes, the answer jumps</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="perturbation" viewBox="0 0 520 276" role="img" aria-label="Line chart of the second coordinate of the solution x2 against the bottom-right entry of A from 1.00005 to 1.0003">
+  <rect x="64.0" y="20.0" width="428.0" height="203.0" class="cs-plot-bg" />
+  <line x1="64.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="56.0" y="226.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="64.0" y1="172.2" x2="492.0" y2="172.2" class="cs-gridline" />
+  <text x="56.0" y="175.8" text-anchor="end" class="cs-tick">0.5</text>
+  <line x1="64.0" y1="121.5" x2="492.0" y2="121.5" class="cs-gridline" />
+  <text x="56.0" y="125.0" text-anchor="end" class="cs-tick">1</text>
+  <line x1="64.0" y1="70.8" x2="492.0" y2="70.8" class="cs-gridline" />
+  <text x="56.0" y="74.2" text-anchor="end" class="cs-tick">1.5</text>
+  <line x1="64.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="56.0" y="23.5" text-anchor="end" class="cs-tick">2</text>
+  <line x1="64.0" y1="20.0" x2="64.0" y2="223.0" class="cs-gridline" />
+  <text x="64.0" y="241.0" text-anchor="middle" class="cs-tick">1.00005</text>
+  <line x1="149.6" y1="20.0" x2="149.6" y2="223.0" class="cs-gridline" />
+  <text x="149.6" y="241.0" text-anchor="middle" class="cs-tick">1.0001</text>
+  <line x1="235.2" y1="20.0" x2="235.2" y2="223.0" class="cs-gridline" />
+  <text x="235.2" y="241.0" text-anchor="middle" class="cs-tick">1.00015</text>
+  <line x1="320.8" y1="20.0" x2="320.8" y2="223.0" class="cs-gridline" />
+  <text x="320.8" y="241.0" text-anchor="middle" class="cs-tick">1.0002</text>
+  <line x1="406.4" y1="20.0" x2="406.4" y2="223.0" class="cs-gridline" />
+  <text x="406.4" y="241.0" text-anchor="middle" class="cs-tick">1.00025</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">1.0003</text>
+  <text x="18" y="121.5" text-anchor="middle" transform="rotate(-90 18 121.5)" class="cs-axis-title">second coordinate x₂</text>
+  <text x="278.0" y="264" text-anchor="middle" class="cs-axis-title">bottom-right entry of A</text>
+  <polyline points="64.0,20.0 66.2,25.0 68.3,29.7 70.5,34.2 72.6,38.5 74.8,42.7 76.9,46.6 79.0,50.4 81.2,54.0 83.4,57.4 85.5,60.8 87.7,64.0 89.8,67.0 92.0,70.0 94.1,72.8 96.3,75.6 98.4,78.2 100.6,80.8 102.7,83.2 104.9,85.6 107.0,87.9 109.2,90.1 111.3,92.3 113.5,94.3 115.6,96.4 117.8,98.3 119.9,100.2 122.1,102.1 124.2,103.8 126.4,105.6 128.5,107.2 130.7,108.9 132.8,110.5 135.0,112.0 137.1,113.5 139.3,115.0 141.4,116.4 143.6,117.8 145.7,119.2 147.9,120.5 150.0,121.8 152.2,123.0 154.3,124.2 156.5,125.4 158.6,126.6 160.8,127.7 162.9,128.8 165.1,129.9 167.2,131.0 169.4,132.0 171.5,133.0 173.7,134.0 175.8,135.0 178.0,135.9 180.1,136.9 182.3,137.8 184.4,138.7 186.6,139.5 188.7,140.4 190.9,141.2 193.1,142.0 195.2,142.8 197.3,143.6 199.5,144.4 201.6,145.2 203.8,145.9 205.9,146.6 208.1,147.4 210.3,148.1 212.4,148.7 214.6,149.4 216.7,150.1 218.9,150.7 221.0,151.4 223.1,152.0 225.3,152.6 227.5,153.2 229.6,153.8 231.8,154.4 233.9,155.0 236.1,155.6 238.2,156.1 240.4,156.7 242.5,157.2 244.7,157.7 246.8,158.3 249.0,158.8 251.1,159.3 253.3,159.8 255.4,160.3 257.6,160.8 259.7,161.2 261.9,161.7 264.0,162.2 266.2,162.6 268.3,163.1 270.5,163.5 272.6,163.9 274.8,164.4 276.9,164.8 279.1,165.2 281.2,165.6 283.4,166.0 285.5,166.4 287.7,166.8 289.8,167.2 292.0,167.6 294.1,168.0 296.3,168.3 298.4,168.7 300.6,169.1 302.7,169.4 304.9,169.8 307.0,170.1 309.2,170.5 311.3,170.8 313.5,171.1 315.6,171.5 317.8,171.8 319.9,172.1 322.1,172.4 324.2,172.8 326.4,173.1 328.5,173.4 330.7,173.7 332.9,174.0 335.0,174.3 337.1,174.6 339.3,174.9 341.4,175.1 343.6,175.4 345.7,175.7 347.9,176.0 350.1,176.2 352.2,176.5 354.4,176.8 356.5,177.0 358.7,177.3 360.8,177.6 362.9,177.8 365.1,178.1 367.3,178.3 369.4,178.6 371.6,178.8 373.7,179.0 375.9,179.3 378.0,179.5 380.2,179.7 382.3,180.0 384.5,180.2 386.6,180.4 388.8,180.7 390.9,180.9 393.1,181.1 395.2,181.3 397.4,181.5 399.5,181.7 401.7,181.9 403.8,182.2 406.0,182.4 408.1,182.6 410.3,182.8 412.4,183.0 414.6,183.2 416.7,183.4 418.9,183.5 421.0,183.7 423.2,183.9 425.3,184.1 427.5,184.3 429.6,184.5 431.8,184.7 433.9,184.9 436.1,185.0 438.2,185.2 440.4,185.4 442.5,185.6 444.7,185.7 446.8,185.9 449.0,186.1 451.1,186.2 453.3,186.4 455.4,186.6 457.6,186.7 459.7,186.9 461.9,187.1 464.0,187.2 466.2,187.4 468.3,187.5 470.5,187.7 472.6,187.8 474.8,188.0 477.0,188.1 479.1,188.3 481.2,188.4 483.4,188.6 485.5,188.7 487.7,188.9 489.8,189.0 492.0,189.2" class="cs-line-numpy" fill="none" />
+  <circle cx="149.6" cy="121.5" r="4.4" class="cs-dot-numpy" />
+  <text x="158.6" y="112.5" text-anchor="start" class="cs-series-label cs-series-numpy">1.0001: x₂ = 1</text>
+  <circle cx="320.8" cy="172.2" r="4.4" class="cs-dot-loop" />
+  <text x="329.8" y="163.2" text-anchor="start" class="cs-series-label cs-series-loop">1.0002: x₂ = 0.5</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">The second coordinate of the solution as the bottom-right entry of A moves from 1.00005 to 1.0003. Moving that entry by 0.0001, from 1.0001 to 1.0002, moves the solution from (1, 1) to (1.5, 0.5) and changes the entries of the inverse by about 5000, half their size. NumPy puts the condition number of A at about 40,000, the value Section 4.3.2 computes from the eigenvalues; a large condition number is the warning sign for this behavior.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-4.html#station-eigen-directions">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Section 4.3</span>
+              <a class="gallery-back-link" href="read/chapter-4.html#sec-4-3">Section 4.3 in Chapter 4</a>
+            </div>
+            <h3 class="gallery-item-title">Vectors scaled without changing direction</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-4.html#sec-4-3">Section 4.3</a>
+    </div>
+    <div data-widget="eigen-directions" aria-label="Interactive unit-circle eigenvector directions visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-4.html#station-orthogonal-map">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 4.11</span>
+              <a class="gallery-back-link" href="read/chapter-4.html#ex-4-11">Example 4.11 in Chapter 4</a>
+            </div>
+            <h3 class="gallery-item-title">Energy under orthogonal transformations</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-4.html#ex-4-11">Example 4.11</a>
+    </div>
+    <div data-widget="linear-map" data-preset-set="orthogonal" aria-label="Interactive 2x2 orthogonal transformation and energy visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-4.html#session-pca-by-hand">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Example 4.16</span>
+              <a class="gallery-back-link" href="read/chapter-4.html#session-pca-by-hand">Code session in Chapter 4</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Principal components: Example 4.16, then a cloud</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <div class="cs-pca-panels" data-chart="pca-by-hand" role="group" aria-label="Two panels showing Example 4.16&#x27;s three collinear points along q1 and a 200-point cloud with principal axes along q1 and q2 scaled by the square roots of their eigenvalues">
+<svg class="cs-chart cs-pca-panel" data-pca-panel="example" viewBox="0 0 256 236" role="img" aria-label="Example 4.16: three points and first principal component line">
+  <defs>
+    <marker id="pca-arr-ex-q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" class="lm-arrow-ax" />
+    </marker>
+  </defs>
+  <text x="142.0" y="18" text-anchor="middle" class="cs-axis-title">Example 4.16 (3 points)</text>
+  <rect x="40.0" y="28.0" width="204.0" height="163.2" class="cs-plot-bg" />
+  <line x1="40.0" y1="177.6" x2="244.0" y2="177.6" class="cs-gridline" />
+  <text x="33.0" y="181.1" text-anchor="end" class="cs-tick">0</text>
+  <line x1="40.0" y1="143.6" x2="244.0" y2="143.6" class="cs-gridline" />
+  <text x="33.0" y="147.1" text-anchor="end" class="cs-tick">1</text>
+  <line x1="40.0" y1="109.6" x2="244.0" y2="109.6" class="cs-gridline" />
+  <text x="33.0" y="113.1" text-anchor="end" class="cs-tick">2</text>
+  <line x1="40.0" y1="75.6" x2="244.0" y2="75.6" class="cs-gridline" />
+  <text x="33.0" y="79.1" text-anchor="end" class="cs-tick">3</text>
+  <line x1="40.0" y1="41.6" x2="244.0" y2="41.6" class="cs-gridline" />
+  <text x="33.0" y="45.1" text-anchor="end" class="cs-tick">4</text>
+  <line x1="40.0" y1="28.0" x2="40.0" y2="191.2" class="cs-axis" />
+  <text x="40.0" y="208.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="108.0" y1="28.0" x2="108.0" y2="191.2" class="cs-gridline" />
+  <text x="108.0" y="208.0" text-anchor="middle" class="cs-tick">2</text>
+  <line x1="176.0" y1="28.0" x2="176.0" y2="191.2" class="cs-gridline" />
+  <text x="176.0" y="208.0" text-anchor="middle" class="cs-tick">4</text>
+  <line x1="244.0" y1="28.0" x2="244.0" y2="191.2" class="cs-axis" />
+  <text x="244.0" y="208.0" text-anchor="middle" class="cs-tick">6</text>
+  <line x1="40.0" y1="28.0" x2="244.0" y2="28.0" class="cs-axis" />
+  <line x1="40.0" y1="191.2" x2="244.0" y2="191.2" class="cs-axis" />
+  <text x="13" y="109.6" text-anchor="middle" transform="rotate(-90 13 109.6)" class="cs-axis-title">x₂</text>
+  <text x="142.0" y="228" text-anchor="middle" class="cs-axis-title">x₁</text>
+  <line x1="40.0" y1="160.6" x2="244.0" y2="58.6" class="cs-pca-line" />
+  <line x1="142.0" y1="109.6" x2="187.6" y2="86.8" class="cs-pca-axis1" marker-end="url(#pca-arr-ex-q1)" />
+  <text x="160.0" y="82.0" text-anchor="end" class="cs-series-label cs-series-loop">q₁</text>
+  <circle cx="74.0" cy="143.6" r="4.2" class="cs-dot-numpy" />
+  <text x="80.0" y="158.6" text-anchor="start" class="cs-tick">(1, 1)</text>
+  <circle cx="142.0" cy="109.6" r="4.2" class="cs-dot-numpy" />
+  <text x="148.0" y="124.6" text-anchor="start" class="cs-tick">(3, 2)</text>
+  <circle cx="210.0" cy="75.6" r="4.2" class="cs-dot-numpy" />
+  <text x="205.0" y="63.6" text-anchor="end" class="cs-tick">(5, 3)</text>
+</svg>
+<svg class="cs-chart cs-pca-panel" data-pca-panel="cloud" viewBox="0 0 256 236" role="img" aria-label="200-point cloud with principal axes along q1 and q2 scaled by the square roots of their eigenvalues">
+  <defs>
+    <marker id="pca-arr-cl-q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" class="lm-arrow-ax" />
+    </marker>
+    <marker id="pca-arr-cl-q2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" class="lm-arrow-a2" />
+    </marker>
+  </defs>
+  <text x="142.0" y="18" text-anchor="middle" class="cs-axis-title">Cloud (200 points)</text>
+  <rect x="40.0" y="28.0" width="204.0" height="163.2" class="cs-plot-bg" />
+  <line x1="40.0" y1="191.2" x2="244.0" y2="191.2" class="cs-axis" />
+  <text x="33.0" y="194.7" text-anchor="end" class="cs-tick">-8</text>
+  <line x1="40.0" y1="150.4" x2="244.0" y2="150.4" class="cs-gridline" />
+  <text x="33.0" y="153.9" text-anchor="end" class="cs-tick">-4</text>
+  <line x1="40.0" y1="109.6" x2="244.0" y2="109.6" class="cs-gridline" />
+  <text x="33.0" y="113.1" text-anchor="end" class="cs-tick">0</text>
+  <line x1="40.0" y1="68.8" x2="244.0" y2="68.8" class="cs-gridline" />
+  <text x="33.0" y="72.3" text-anchor="end" class="cs-tick">4</text>
+  <line x1="40.0" y1="28.0" x2="244.0" y2="28.0" class="cs-axis" />
+  <text x="33.0" y="31.5" text-anchor="end" class="cs-tick">8</text>
+  <line x1="40.0" y1="28.0" x2="40.0" y2="191.2" class="cs-axis" />
+  <text x="40.0" y="208.0" text-anchor="middle" class="cs-tick">-10</text>
+  <line x1="91.0" y1="28.0" x2="91.0" y2="191.2" class="cs-gridline" />
+  <text x="91.0" y="208.0" text-anchor="middle" class="cs-tick">-5</text>
+  <line x1="142.0" y1="28.0" x2="142.0" y2="191.2" class="cs-gridline" />
+  <text x="142.0" y="208.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="193.0" y1="28.0" x2="193.0" y2="191.2" class="cs-gridline" />
+  <text x="193.0" y="208.0" text-anchor="middle" class="cs-tick">5</text>
+  <line x1="244.0" y1="28.0" x2="244.0" y2="191.2" class="cs-axis" />
+  <text x="244.0" y="208.0" text-anchor="middle" class="cs-tick">10</text>
+  <text x="13" y="109.6" text-anchor="middle" transform="rotate(-90 13 109.6)" class="cs-axis-title">x₂</text>
+  <text x="142.0" y="228" text-anchor="middle" class="cs-axis-title">x₁</text>
+  <circle cx="145.8" cy="109.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="161.6" cy="102.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="125.6" cy="113.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="181.9" cy="91.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="120.5" cy="123.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="122.9" cy="115.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="70.9" cy="134.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="103.9" cy="126.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="125.3" cy="116.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="154.6" cy="100.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="138.1" cy="103.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="121.6" cy="114.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="169.6" cy="99.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="119.2" cy="121.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="128.0" cy="113.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="111.1" cy="121.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="137.1" cy="108.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="148.6" cy="105.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="122.0" cy="116.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.0" cy="94.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="103.5" cy="114.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="183.2" cy="91.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="150.1" cy="108.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="186.6" cy="84.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="197.1" cy="84.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.9" cy="112.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.9" cy="106.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="102.6" cy="120.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="155.2" cy="101.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="105.8" cy="125.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="128.6" cy="120.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="195.2" cy="94.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.1" cy="107.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="190.5" cy="86.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="161.4" cy="114.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="143.6" cy="105.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="172.7" cy="102.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="197.8" cy="97.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="121.8" cy="111.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="143.5" cy="98.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="147.8" cy="110.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="130.4" cy="119.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="102.9" cy="119.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="159.8" cy="97.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="118.9" cy="108.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.2" cy="104.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="128.8" cy="117.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="149.6" cy="101.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="146.9" cy="110.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="101.0" cy="130.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="157.4" cy="99.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="137.0" cy="116.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="168.7" cy="107.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="120.2" cy="113.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="73.1" cy="130.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="124.2" cy="115.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="139.7" cy="109.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="163.2" cy="106.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="185.5" cy="91.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="167.8" cy="95.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.1" cy="97.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="144.3" cy="116.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="137.9" cy="114.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="98.5" cy="122.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="124.6" cy="120.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="110.1" cy="118.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.0" cy="99.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.6" cy="104.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="184.9" cy="89.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="69.6" cy="127.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.4" cy="104.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.4" cy="103.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="151.8" cy="108.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="83.8" cy="129.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="117.4" cy="112.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.2" cy="112.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="116.0" cy="120.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.6" cy="117.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="151.2" cy="107.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="105.7" cy="133.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="157.7" cy="105.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="125.8" cy="116.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="197.6" cy="91.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="144.7" cy="116.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="192.4" cy="88.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="174.6" cy="98.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="170.0" cy="98.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="160.8" cy="104.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="96.9" cy="119.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="82.8" cy="130.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="135.7" cy="117.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="160.8" cy="104.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="128.6" cy="111.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="127.4" cy="107.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.8" cy="108.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="82.5" cy="136.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="175.3" cy="98.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.3" cy="104.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="102.8" cy="125.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="127.5" cy="111.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="121.7" cy="119.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="92.9" cy="122.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.7" cy="103.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="147.0" cy="114.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="127.6" cy="107.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="146.2" cy="96.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="117.9" cy="114.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="136.0" cy="108.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.8" cy="112.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="115.5" cy="102.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="139.6" cy="120.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="122.2" cy="112.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="126.7" cy="107.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="172.7" cy="100.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="127.6" cy="119.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="120.6" cy="124.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="178.9" cy="89.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="103.6" cy="128.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="87.9" cy="132.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="46.9" cy="147.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="181.7" cy="98.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="168.2" cy="103.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="195.9" cy="90.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="130.3" cy="100.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="132.1" cy="119.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="148.2" cy="107.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="174.6" cy="103.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.6" cy="97.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="121.6" cy="115.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="116.6" cy="106.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="120.5" cy="119.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="109.4" cy="122.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.8" cy="105.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="123.3" cy="116.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="98.7" cy="128.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="226.3" cy="76.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="118.1" cy="124.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="112.1" cy="119.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="143.1" cy="113.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="102.6" cy="115.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="155.8" cy="106.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="135.2" cy="114.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="52.2" cy="139.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="109.2" cy="125.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="122.4" cy="112.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="106.2" cy="128.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="161.6" cy="99.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="112.7" cy="116.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.1" cy="111.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="103.4" cy="118.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="178.8" cy="94.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="159.1" cy="123.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="150.0" cy="107.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="137.5" cy="114.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="143.7" cy="106.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.9" cy="114.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="179.6" cy="102.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="173.5" cy="98.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="117.4" cy="119.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="113.8" cy="115.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.6" cy="108.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="108.3" cy="119.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="171.3" cy="100.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="154.8" cy="107.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="144.1" cy="110.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="151.0" cy="114.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="161.7" cy="104.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.0" cy="107.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="151.8" cy="111.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="178.4" cy="106.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="110.2" cy="119.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="186.8" cy="93.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="134.4" cy="119.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="136.1" cy="111.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="193.7" cy="89.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="95.2" cy="114.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="129.9" cy="118.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="187.1" cy="94.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="130.8" cy="112.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="167.9" cy="95.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="99.9" cy="113.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="171.0" cy="101.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="116.9" cy="122.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="145.8" cy="111.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="118.6" cy="113.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.2" cy="107.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="164.5" cy="95.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="108.5" cy="123.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="170.8" cy="96.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="148.9" cy="101.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="108.7" cy="128.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="115.5" cy="117.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="117.6" cy="120.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="112.2" cy="122.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="111.3" cy="118.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.3" cy="103.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="135.7" cy="114.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="158.3" cy="103.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="190.8" cy="98.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.1" cy="103.6" r="1.9" class="cs-pca-dot" />
+  <line x1="77.6" y1="132.1" x2="200.4" y2="88.9" class="cs-pca-axis1" marker-end="url(#pca-arr-cl-q1)" />
+  <line x1="135.7" y1="101.1" x2="142.3" y2="119.8" class="cs-pca-axis2" marker-end="url(#pca-arr-cl-q2)" />
+  <circle cx="139.0" cy="110.5" r="2.8" class="cs-pca-mean" />
+  <line x1="200.4" y1="85.9" x2="198.0" y2="66.0" class="cs-pca-leader" />
+  <text x="198.0" y="62.0" text-anchor="middle" class="cs-series-label cs-series-loop">q₁</text>
+  <line x1="143.3" y1="122.3" x2="154.5" y2="149.0" class="cs-pca-leader" />
+  <text x="156.0" y="154.0" text-anchor="start" class="cs-gap-label">q₂</text>
+</svg>
+</div>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">In the first panel, Example 4.16's three points lie on one line, so the second eigenvalue is 0 and the first component, (2, 1)/√5 ≈ (0.894, 0.447), describes them exactly. The second panel shows the cloud with its two principal axes. The first eigenvalue is about 43 times the second, so the first component carries 98% of the variance.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="gallery-chapter-5" class="gallery-chapter" aria-labelledby="gallery-ch-5-title">
+        <header class="gallery-chapter-head">
+          <h2 id="gallery-ch-5-title">Chapter 5 · The power method</h2>
+        </header>
+        <div class="gallery-items">
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-5.html#station-svd-image">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Section 5.1.4</span>
+              <a class="gallery-back-link" href="read/chapter-5.html#sec-5-1-4">Section 5.1.4 in Chapter 5</a>
+            </div>
+            <h3 class="gallery-item-title">Rank-k truncation of an image</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-5.html#sec-5-1-4">Section 5.1.4</a>
+    </div>
+    <div data-widget="svd-image" aria-label="Interactive 64 by 64 rank-k SVD image truncation visualizer"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-5.html#session-low-rank-image">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Section 5.1.4</span>
+              <a class="gallery-back-link" href="read/chapter-5.html#session-low-rank-image">Code session in Chapter 5</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Low-rank approximations of an image</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="low-rank-image" viewBox="0 0 520 276" role="img" aria-label="Log-scale chart of relative error of the best rank-k image approximation against rank k from 0 to 64 with markers at k = 1, 5, 10, and 20">
+  <rect x="72.0" y="20.0" width="420.0" height="203.0" class="cs-plot-bg" />
+  <line x1="72.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="64.0" y="226.5" text-anchor="end" class="cs-tick">10⁻¹²</text>
+  <line x1="72.0" y1="189.2" x2="492.0" y2="189.2" class="cs-gridline" />
+  <text x="64.0" y="192.7" text-anchor="end" class="cs-tick">10⁻¹⁰</text>
+  <line x1="72.0" y1="155.3" x2="492.0" y2="155.3" class="cs-gridline" />
+  <text x="64.0" y="158.8" text-anchor="end" class="cs-tick">10⁻⁸</text>
+  <line x1="72.0" y1="121.5" x2="492.0" y2="121.5" class="cs-gridline" />
+  <text x="64.0" y="125.0" text-anchor="end" class="cs-tick">10⁻⁶</text>
+  <line x1="72.0" y1="87.7" x2="492.0" y2="87.7" class="cs-gridline" />
+  <text x="64.0" y="91.2" text-anchor="end" class="cs-tick">10⁻⁴</text>
+  <line x1="72.0" y1="53.8" x2="492.0" y2="53.8" class="cs-gridline" />
+  <text x="64.0" y="57.3" text-anchor="end" class="cs-tick">10⁻²</text>
+  <line x1="72.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="64.0" y="23.5" text-anchor="end" class="cs-tick">1</text>
+  <line x1="72.0" y1="20.0" x2="72.0" y2="223.0" class="cs-axis" />
+  <text x="72.0" y="241.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="177.0" y1="20.0" x2="177.0" y2="223.0" class="cs-gridline" />
+  <text x="177.0" y="241.0" text-anchor="middle" class="cs-tick">16</text>
+  <line x1="282.0" y1="20.0" x2="282.0" y2="223.0" class="cs-gridline" />
+  <text x="282.0" y="241.0" text-anchor="middle" class="cs-tick">32</text>
+  <line x1="387.0" y1="20.0" x2="387.0" y2="223.0" class="cs-gridline" />
+  <text x="387.0" y="241.0" text-anchor="middle" class="cs-tick">48</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">64</text>
+  <text x="16" y="121.5" text-anchor="middle" transform="rotate(-90 16 121.5)" class="cs-axis-title">relative error (log scale)</text>
+  <text x="282.0" y="264" text-anchor="middle" class="cs-axis-title">rank k</text>
+  <polyline points="72.0,20.0 78.6,36.1 85.1,42.5 91.7,44.4 98.2,45.5 104.8,46.6 111.4,47.8 117.9,49.0 124.5,50.0 131.1,50.9 137.6,52.0 144.2,53.0 150.8,54.2 157.3,55.6 163.9,56.8 170.4,58.0 177.0,58.8 183.6,59.6 190.1,60.4 196.7,61.3 203.2,62.0 209.8,62.6 216.4,63.2 222.9,63.7 229.5,64.3 236.1,64.9 242.6,65.5 249.2,66.1 255.8,66.7 262.3,67.3 268.9,67.8 275.4,68.4 282.0,69.0 288.6,69.6 295.1,70.2 301.7,70.8 308.2,71.4 314.8,72.1 321.4,72.9 327.9,73.7 334.5,74.5 341.1,75.4 347.6,76.3 354.2,77.3 360.8,78.4 367.3,79.5 373.9,80.5 380.4,81.7 387.0,82.9 393.6,84.3 400.1,85.8 406.7,87.6 413.2,89.5 419.8,91.4 426.4,93.7 432.9,96.5 439.5,100.2 446.1,103.8 452.6,110.3 459.2,116.7 465.8,121.6 472.3,139.3 478.9,154.2 485.4,191.8 492.0,223.0" class="cs-line-numpy" fill="none" />
+  <line x1="78.6" y1="41.3" x2="84.0" y2="78.0" class="cs-pca-leader" />
+  <circle cx="78.6" cy="36.1" r="4.3" class="cs-dot-top" />
+  <text x="84.0" y="89.0" text-anchor="start" class="cs-gap-label">k = 1</text>
+  <line x1="108.3" y1="42.8" x2="120.0" y2="31.0" class="cs-pca-leader" />
+  <circle cx="104.8" cy="46.6" r="4.3" class="cs-dot-top" />
+  <text x="123.0" y="34.0" text-anchor="start" class="cs-gap-label">k = 5</text>
+  <line x1="139.6" y1="57.0" x2="148.0" y2="74.0" class="cs-pca-leader" />
+  <circle cx="137.6" cy="52.0" r="4.3" class="cs-dot-top" />
+  <text x="148.0" y="85.0" text-anchor="start" class="cs-gap-label">k = 10</text>
+  <line x1="206.8" y1="58.2" x2="218.0" y2="44.0" class="cs-pca-leader" />
+  <circle cx="203.2" cy="62.0" r="4.3" class="cs-dot-top" />
+  <text x="221.0" y="47.0" text-anchor="start" class="cs-gap-label">k = 20</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">The relative error of the best rank-k approximation against k, on a log scale. Rank 10 keeps 1,290 numbers instead of 4,096 and misses 1.3% of the image (measured by the sum of squared entries). The error is exactly the share of the squared singular values left out, as the Eckart–Young theorem says (Example 5.2).</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-5.html#station-power-method">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 5.13</span>
+              <a class="gallery-back-link" href="read/chapter-5.html#ex-5-13">Example 5.13 in Chapter 5</a>
+            </div>
+            <h3 class="gallery-item-title">Power method iterates on the unit circle</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-5.html#ex-5-13">Example 5.13</a>
+    </div>
+    <div data-widget="power-method" aria-label="Interactive power method unit-circle stepper for Example 5.13 and Example 5.15"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-5.html#session-spectral-gap">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Example 5.15</span>
+              <a class="gallery-back-link" href="read/chapter-5.html#session-spectral-gap">Code session in Chapter 5</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">The spectral gap sets the speed</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="spectral-gap" viewBox="0 0 520 276" role="img" aria-label="Log-scale chart of the angle in degrees between the iterate and the dominant eigenvector over 30 power-method steps for matrices A and B">
+  <rect x="72.0" y="20.0" width="420.0" height="203.0" class="cs-plot-bg" />
+  <line x1="72.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="64.0" y="226.5" text-anchor="end" class="cs-tick">10⁻⁸</text>
+  <line x1="72.0" y1="182.4" x2="492.0" y2="182.4" class="cs-gridline" />
+  <text x="64.0" y="185.9" text-anchor="end" class="cs-tick">10⁻⁶</text>
+  <line x1="72.0" y1="141.8" x2="492.0" y2="141.8" class="cs-gridline" />
+  <text x="64.0" y="145.3" text-anchor="end" class="cs-tick">10⁻⁴</text>
+  <line x1="72.0" y1="101.2" x2="492.0" y2="101.2" class="cs-gridline" />
+  <text x="64.0" y="104.7" text-anchor="end" class="cs-tick">10⁻²</text>
+  <line x1="72.0" y1="60.6" x2="492.0" y2="60.6" class="cs-gridline" />
+  <text x="64.0" y="64.1" text-anchor="end" class="cs-tick">1</text>
+  <line x1="72.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="64.0" y="23.5" text-anchor="end" class="cs-tick">10²</text>
+  <line x1="72.0" y1="20.0" x2="72.0" y2="223.0" class="cs-axis" />
+  <text x="72.0" y="241.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="142.0" y1="20.0" x2="142.0" y2="223.0" class="cs-gridline" />
+  <text x="142.0" y="241.0" text-anchor="middle" class="cs-tick">5</text>
+  <line x1="212.0" y1="20.0" x2="212.0" y2="223.0" class="cs-gridline" />
+  <text x="212.0" y="241.0" text-anchor="middle" class="cs-tick">10</text>
+  <line x1="282.0" y1="20.0" x2="282.0" y2="223.0" class="cs-gridline" />
+  <text x="282.0" y="241.0" text-anchor="middle" class="cs-tick">15</text>
+  <line x1="352.0" y1="20.0" x2="352.0" y2="223.0" class="cs-gridline" />
+  <text x="352.0" y="241.0" text-anchor="middle" class="cs-tick">20</text>
+  <line x1="422.0" y1="20.0" x2="422.0" y2="223.0" class="cs-gridline" />
+  <text x="422.0" y="241.0" text-anchor="middle" class="cs-tick">25</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">30</text>
+  <text x="16" y="121.5" text-anchor="middle" transform="rotate(-90 16 121.5)" class="cs-axis-title">angle in degrees (log scale)</text>
+  <text x="282.0" y="264" text-anchor="middle" class="cs-axis-title">step t</text>
+  <polyline points="72.0,27.0 86.0,27.3 100.0,27.6 114.0,27.9 128.0,28.3 142.0,28.6 156.0,28.9 170.0,29.3 184.0,29.6 198.0,30.0 212.0,30.4 226.0,30.7 240.0,31.1 254.0,31.5 268.0,31.9 282.0,32.3 296.0,32.7 310.0,33.1 324.0,33.5 338.0,33.9 352.0,34.3 366.0,34.7 380.0,35.2 394.0,35.6 408.0,36.0 422.0,36.4 436.0,36.9 450.0,37.3 464.0,37.7 478.0,38.2 492.0,38.6" class="cs-line-loop" fill="none" />
+  <circle cx="72.0" cy="27.0" r="3.5" class="cs-dot-loop" />
+  <circle cx="100.0" cy="27.6" r="3.5" class="cs-dot-loop" />
+  <circle cx="142.0" cy="28.6" r="3.5" class="cs-dot-loop" />
+  <circle cx="212.0" cy="30.4" r="3.5" class="cs-dot-loop" />
+  <circle cx="282.0" cy="32.3" r="3.5" class="cs-dot-loop" />
+  <circle cx="352.0" cy="34.3" r="3.5" class="cs-dot-loop" />
+  <circle cx="422.0" cy="36.4" r="3.5" class="cs-dot-loop" />
+  <circle cx="492.0" cy="38.6" r="3.5" class="cs-dot-loop" />
+  <text x="324.0" y="52.5" text-anchor="middle" class="cs-series-label cs-series-loop">B (λ₂/λ₁ = 0.95)</text>
+  <polyline points="72.0,27.0 86.0,31.7 100.0,37.3 114.0,43.3 128.0,49.4 142.0,55.5 156.0,61.6 170.0,67.7 184.0,73.8 198.0,79.9 212.0,86.0 226.0,92.1 240.0,98.2 254.0,104.4 268.0,110.5 282.0,116.6 296.0,122.7 310.0,128.8 324.0,134.9 338.0,141.0 352.0,147.1 366.0,153.2 380.0,159.4 394.0,165.5 408.0,171.6 422.0,177.7 436.0,183.8 450.0,189.9 464.0,196.0 478.0,202.1 492.0,208.2" class="cs-line-numpy" fill="none" />
+  <circle cx="72.0" cy="27.0" r="3.5" class="cs-dot-numpy" />
+  <circle cx="100.0" cy="37.3" r="3.5" class="cs-dot-numpy" />
+  <circle cx="142.0" cy="55.5" r="3.5" class="cs-dot-numpy" />
+  <circle cx="212.0" cy="86.0" r="3.5" class="cs-dot-numpy" />
+  <circle cx="282.0" cy="116.6" r="3.5" class="cs-dot-numpy" />
+  <circle cx="352.0" cy="147.1" r="3.5" class="cs-dot-numpy" />
+  <circle cx="422.0" cy="177.7" r="3.5" class="cs-dot-numpy" />
+  <circle cx="492.0" cy="208.2" r="3.5" class="cs-dot-numpy" />
+  <text x="324.0" y="124.8" text-anchor="start" class="cs-series-label cs-series-numpy">A (λ₂/λ₁ = 0.5)</text>
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">The angle against step, on a log scale. For A, with λ2/λ1 = 0.5, the tangent of the angle halves at every step: 14 degrees after 2 steps, as in the example, and under a ten-millionth of a degree after 30. For B, with λ2/λ1 = 0.95, it shrinks by only 5% per step: 42 degrees after 2 steps and still 12 after 30.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="gallery-chapter-6" class="gallery-chapter" aria-labelledby="gallery-ch-6-title">
+        <header class="gallery-chapter-head">
+          <h2 id="gallery-ch-6-title">Chapter 6 · Curvature, Newton's method, and convexity</h2>
+        </header>
+        <div class="gallery-items">
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-6.html#station-hessian-landscape">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 6.12</span>
+              <a class="gallery-back-link" href="read/chapter-6.html#ex-6-12">Example 6.12 in Chapter 6</a>
+            </div>
+            <h3 class="gallery-item-title">Contours and eigenvectors of ½ xᵀ H x</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-6.html#ex-6-12">Example 6.12</a>
+    </div>
+    <div data-widget="hessian-landscape" aria-label="Interactive 2D quadratic contour and eigenvector visualizer for Example 6.12"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-6.html#session-newton-vs-gd">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Example 6.26</span>
+              <a class="gallery-back-link" href="read/chapter-6.html#session-newton-vs-gd">Code session in Chapter 6</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Newton against gradient descent</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <div class="cs-pca-panels" data-chart="newton-vs-gd" role="group" aria-label="Two panels plotting the size of the gradient against step on a log scale for Newton&#x27;s method and gradient descent on least squares (steps 0 to 30) and logistic regression (steps 0 to 1000)">
+<svg class="cs-chart cs-pca-panel" data-nvgd-panel="least-squares" viewBox="0 0 258 240" role="img" aria-label="Least squares: gradient size on a log scale over steps 0 to 30 for Newton and gradient descent">
+  <text x="154.0" y="18" text-anchor="middle" class="cs-axis-title">Least squares</text>
+  <rect x="62.0" y="28.0" width="184.0" height="168.0" class="cs-plot-bg" />
+  <line x1="62.0" y1="196.0" x2="246.0" y2="196.0" class="cs-axis" />
+  <text x="56.0" y="199.5" text-anchor="end" class="cs-tick">10⁻¹⁶</text>
+  <line x1="62.0" y1="162.4" x2="246.0" y2="162.4" class="cs-gridline" />
+  <text x="56.0" y="165.9" text-anchor="end" class="cs-tick">10⁻¹²</text>
+  <line x1="62.0" y1="128.8" x2="246.0" y2="128.8" class="cs-gridline" />
+  <text x="56.0" y="132.3" text-anchor="end" class="cs-tick">10⁻⁸</text>
+  <line x1="62.0" y1="95.2" x2="246.0" y2="95.2" class="cs-gridline" />
+  <text x="56.0" y="98.7" text-anchor="end" class="cs-tick">10⁻⁴</text>
+  <line x1="62.0" y1="61.6" x2="246.0" y2="61.6" class="cs-gridline" />
+  <text x="56.0" y="65.1" text-anchor="end" class="cs-tick">1</text>
+  <line x1="62.0" y1="28.0" x2="246.0" y2="28.0" class="cs-axis" />
+  <text x="56.0" y="31.5" text-anchor="end" class="cs-tick">10⁴</text>
+  <line x1="62.0" y1="28.0" x2="62.0" y2="196.0" class="cs-axis" />
+  <text x="62.0" y="213.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="123.3" y1="28.0" x2="123.3" y2="196.0" class="cs-gridline" />
+  <text x="123.3" y="213.0" text-anchor="middle" class="cs-tick">10</text>
+  <line x1="184.7" y1="28.0" x2="184.7" y2="196.0" class="cs-gridline" />
+  <text x="184.7" y="213.0" text-anchor="middle" class="cs-tick">20</text>
+  <line x1="246.0" y1="28.0" x2="246.0" y2="196.0" class="cs-axis" />
+  <text x="246.0" y="213.0" text-anchor="middle" class="cs-tick">30</text>
+  <text x="12" y="112.0" text-anchor="middle" transform="rotate(-90 12 112.0)" class="cs-axis-title">gradient size (log scale)</text>
+  <text x="154.0" y="232" text-anchor="middle" class="cs-axis-title">step t</text>
+  <polyline points="62.0,41.0 68.1,50.6 74.3,55.4 80.4,60.0 86.5,64.4 92.7,68.5 98.8,72.5 104.9,76.4 111.1,80.3 117.2,84.0 123.3,87.8 129.5,91.6 135.6,95.3 141.7,99.1 147.9,102.8 154.0,106.6 160.1,110.4 166.3,114.1 172.4,117.9 178.5,121.6 184.7,125.4 190.8,129.1 196.9,132.9 203.1,136.6 209.2,140.4 215.3,144.1 221.5,147.9 227.6,151.6 233.7,155.4 239.9,159.1 246.0,162.9" class="cs-line-numpy" fill="none" />
+  <polyline points="62.0,41.0 68.1,173.5 74.3,178.0 80.4,177.4 86.5,178.0 92.7,177.4 98.8,178.0 104.9,177.4 111.1,178.0 117.2,177.4 123.3,178.0 129.5,177.4 135.6,178.0 141.7,177.4 147.9,178.0 154.0,177.4 160.1,178.0 166.3,177.4 172.4,178.0 178.5,177.4 184.7,178.0 190.8,177.4 196.9,178.0 203.1,177.4 209.2,178.0 215.3,177.4 221.5,178.0 227.6,177.4 233.7,178.0 239.9,177.4 246.0,178.0" class="cs-line-loop" fill="none" />
+  <text x="138.0" y="78.0" text-anchor="start" class="cs-series-label cs-series-numpy">gradient descent</text>
+  <text x="76.0" y="166.0" text-anchor="start" class="cs-series-label cs-series-loop">Newton</text>
+</svg>
+<svg class="cs-chart cs-pca-panel" data-nvgd-panel="logistic" viewBox="0 0 258 240" role="img" aria-label="Logistic regression: gradient size on a log scale over steps 0 to 1000 for Newton and gradient descent">
+  <text x="154.0" y="18" text-anchor="middle" class="cs-axis-title">Logistic regression</text>
+  <rect x="62.0" y="28.0" width="184.0" height="168.0" class="cs-plot-bg" />
+  <line x1="62.0" y1="196.0" x2="246.0" y2="196.0" class="cs-axis" />
+  <text x="56.0" y="199.5" text-anchor="end" class="cs-tick">10⁻¹⁶</text>
+  <line x1="62.0" y1="162.4" x2="246.0" y2="162.4" class="cs-gridline" />
+  <text x="56.0" y="165.9" text-anchor="end" class="cs-tick">10⁻¹²</text>
+  <line x1="62.0" y1="128.8" x2="246.0" y2="128.8" class="cs-gridline" />
+  <text x="56.0" y="132.3" text-anchor="end" class="cs-tick">10⁻⁸</text>
+  <line x1="62.0" y1="95.2" x2="246.0" y2="95.2" class="cs-gridline" />
+  <text x="56.0" y="98.7" text-anchor="end" class="cs-tick">10⁻⁴</text>
+  <line x1="62.0" y1="61.6" x2="246.0" y2="61.6" class="cs-gridline" />
+  <text x="56.0" y="65.1" text-anchor="end" class="cs-tick">1</text>
+  <line x1="62.0" y1="28.0" x2="246.0" y2="28.0" class="cs-axis" />
+  <text x="56.0" y="31.5" text-anchor="end" class="cs-tick">10⁴</text>
+  <line x1="62.0" y1="28.0" x2="62.0" y2="196.0" class="cs-axis" />
+  <text x="62.0" y="213.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="108.0" y1="28.0" x2="108.0" y2="196.0" class="cs-gridline" />
+  <text x="108.0" y="213.0" text-anchor="middle" class="cs-tick">250</text>
+  <line x1="154.0" y1="28.0" x2="154.0" y2="196.0" class="cs-gridline" />
+  <text x="154.0" y="213.0" text-anchor="middle" class="cs-tick">500</text>
+  <line x1="200.0" y1="28.0" x2="200.0" y2="196.0" class="cs-gridline" />
+  <text x="200.0" y="213.0" text-anchor="middle" class="cs-tick">750</text>
+  <line x1="246.0" y1="28.0" x2="246.0" y2="196.0" class="cs-axis" />
+  <text x="246.0" y="213.0" text-anchor="middle" class="cs-tick">1000</text>
+  <text x="12" y="112.0" text-anchor="middle" transform="rotate(-90 12 112.0)" class="cs-axis-title">gradient size (log scale)</text>
+  <text x="154.0" y="232" text-anchor="middle" class="cs-axis-title">step t</text>
+  <polyline points="62.0,47.7 62.2,52.0 62.4,53.2 62.6,54.0 62.7,54.7 62.9,55.2 63.1,55.6 63.3,56.0 63.5,56.3 63.7,56.6 63.8,56.9 64.0,57.1 64.2,57.3 64.4,57.5 64.6,57.7 64.8,57.9 64.9,58.1 65.1,58.2 65.3,58.4 65.5,58.5 65.7,58.7 65.9,58.8 66.1,58.9 66.2,59.1 66.4,59.2 66.6,59.3 66.8,59.4 67.0,59.5 67.2,59.6 67.3,59.7 67.5,59.8 67.7,59.9 67.9,60.0 68.1,60.1 68.3,60.2 68.4,60.2 68.6,60.3 68.8,60.4 69.0,60.5 69.2,60.5 69.4,60.6 69.6,60.7 69.7,60.8 69.9,60.8 70.1,60.9 70.3,61.0 70.5,61.0 70.7,61.1 70.8,61.2 71.0,61.2 71.2,61.3 71.4,61.3 71.6,61.4 71.8,61.5 71.9,61.5 72.1,61.6 72.3,61.6 72.5,61.7 72.7,61.7 72.9,61.8 73.1,61.8 73.2,61.9 73.4,61.9 73.6,62.0 73.8,62.0 74.0,62.1 74.2,62.1 74.3,62.2 74.5,62.2 74.7,62.3 74.9,62.3 75.1,62.4 75.3,62.4 75.4,62.5 75.6,62.5 75.8,62.5 76.0,62.6 76.2,62.6 76.4,62.7 76.6,62.7 76.7,62.8 76.9,62.8 77.1,62.8 77.3,62.9 77.5,62.9 77.7,62.9 77.8,63.0 78.0,63.0 78.2,63.1 78.4,63.1 78.6,63.1 78.8,63.2 78.9,63.2 79.1,63.2 79.3,63.3 79.5,63.3 79.7,63.4 79.9,63.4 80.1,63.4 80.2,63.5 80.4,63.5 80.6,63.5 80.8,63.6 81.0,63.6 81.2,63.6 81.3,63.7 81.5,63.7 81.7,63.7 81.9,63.8 82.1,63.8 82.3,63.8 82.4,63.9 82.6,63.9 82.8,63.9 83.0,63.9 83.2,64.0 83.4,64.0 83.5,64.0 83.7,64.1 83.9,64.1 84.1,64.1 84.3,64.2 84.5,64.2 84.7,64.2 84.8,64.2 85.0,64.3 85.2,64.3 85.4,64.3 85.6,64.4 85.8,64.4 85.9,64.4 86.1,64.4 86.3,64.5 86.5,64.5 86.7,64.5 86.9,64.5 87.0,64.6 87.2,64.6 87.4,64.6 87.6,64.7 87.8,64.7 88.0,64.7 88.2,64.7 88.3,64.8 88.5,64.8 88.7,64.8 88.9,64.8 89.1,64.9 89.3,64.9 89.4,64.9 89.6,64.9 89.8,65.0 90.0,65.0 90.2,65.0 90.4,65.0 90.5,65.1 90.7,65.1 90.9,65.1 91.1,65.1 91.3,65.2 91.5,65.2 91.7,65.2 91.8,65.2 92.0,65.2 92.2,65.3 92.4,65.3 92.6,65.3 92.8,65.3 92.9,65.4 93.1,65.4 93.3,65.4 93.5,65.4 93.7,65.5 93.9,65.5 94.0,65.5 94.2,65.5 94.4,65.5 94.6,65.6 94.8,65.6 95.0,65.6 95.2,65.6 95.3,65.7 95.5,65.7 95.7,65.7 95.9,65.7 96.1,65.7 96.3,65.8 96.4,65.8 96.6,65.8 96.8,65.8 97.0,65.9 97.2,65.9 97.4,65.9 97.5,65.9 97.7,65.9 97.9,66.0 98.1,66.0 98.3,66.0 98.5,66.0 98.7,66.0 98.8,66.1 99.0,66.1 99.2,66.1 99.4,66.1 99.6,66.1 99.8,66.2 99.9,66.2 100.1,66.2 100.3,66.2 100.5,66.2 100.7,66.3 100.9,66.3 101.0,66.3 101.2,66.3 101.4,66.3 101.6,66.4 101.8,66.4 102.0,66.4 102.2,66.4 102.3,66.4 102.5,66.5 102.7,66.5 102.9,66.5 103.1,66.5 103.3,66.5 103.4,66.6 103.6,66.6 103.8,66.6 104.0,66.6 104.2,66.6 104.4,66.6 104.5,66.7 104.7,66.7 104.9,66.7 105.1,66.7 105.3,66.7 105.5,66.8 105.7,66.8 105.8,66.8 106.0,66.8 106.2,66.8 106.4,66.8 106.6,66.9 106.8,66.9 106.9,66.9 107.1,66.9 107.3,66.9 107.5,67.0 107.7,67.0 107.9,67.0 108.0,67.0 108.2,67.0 108.4,67.0 108.6,67.1 108.8,67.1 109.0,67.1 109.2,67.1 109.3,67.1 109.5,67.1 109.7,67.2 109.9,67.2 110.1,67.2 110.3,67.2 110.4,67.2 110.6,67.3 110.8,67.3 111.0,67.3 111.2,67.3 111.4,67.3 111.5,67.3 111.7,67.4 111.9,67.4 112.1,67.4 112.3,67.4 112.5,67.4 112.7,67.4 112.8,67.5 113.0,67.5 113.2,67.5 113.4,67.5 113.6,67.5 113.8,67.5 113.9,67.6 114.1,67.6 114.3,67.6 114.5,67.6 114.7,67.6 114.9,67.6 115.0,67.7 115.2,67.7 115.4,67.7 115.6,67.7 115.8,67.7 116.0,67.7 116.2,67.8 116.3,67.8 116.5,67.8 116.7,67.8 116.9,67.8 117.1,67.8 117.3,67.8 117.4,67.9 117.6,67.9 117.8,67.9 118.0,67.9 118.2,67.9 118.4,67.9 118.5,68.0 118.7,68.0 118.9,68.0 119.1,68.0 119.3,68.0 119.5,68.0 119.6,68.1 119.8,68.1 120.0,68.1 120.2,68.1 120.4,68.1 120.6,68.1 120.8,68.1 120.9,68.2 121.1,68.2 121.3,68.2 121.5,68.2 121.7,68.2 121.9,68.2 122.0,68.3 122.2,68.3 122.4,68.3 122.6,68.3 122.8,68.3 123.0,68.3 123.1,68.3 123.3,68.4 123.5,68.4 123.7,68.4 123.9,68.4 124.1,68.4 124.3,68.4 124.4,68.4 124.6,68.5 124.8,68.5 125.0,68.5 125.2,68.5 125.4,68.5 125.5,68.5 125.7,68.6 125.9,68.6 126.1,68.6 126.3,68.6 126.5,68.6 126.6,68.6 126.8,68.6 127.0,68.7 127.2,68.7 127.4,68.7 127.6,68.7 127.8,68.7 127.9,68.7 128.1,68.7 128.3,68.8 128.5,68.8 128.7,68.8 128.9,68.8 129.0,68.8 129.2,68.8 129.4,68.8 129.6,68.9 129.8,68.9 130.0,68.9 130.1,68.9 130.3,68.9 130.5,68.9 130.7,68.9 130.9,69.0 131.1,69.0 131.3,69.0 131.4,69.0 131.6,69.0 131.8,69.0 132.0,69.0 132.2,69.1 132.4,69.1 132.5,69.1 132.7,69.1 132.9,69.1 133.1,69.1 133.3,69.1 133.5,69.2 133.6,69.2 133.8,69.2 134.0,69.2 134.2,69.2 134.4,69.2 134.6,69.2 134.8,69.3 134.9,69.3 135.1,69.3 135.3,69.3 135.5,69.3 135.7,69.3 135.9,69.3 136.0,69.3 136.2,69.4 136.4,69.4 136.6,69.4 136.8,69.4 137.0,69.4 137.1,69.4 137.3,69.4 137.5,69.5 137.7,69.5 137.9,69.5 138.1,69.5 138.3,69.5 138.4,69.5 138.6,69.5 138.8,69.5 139.0,69.6 139.2,69.6 139.4,69.6 139.5,69.6 139.7,69.6 139.9,69.6 140.1,69.6 140.3,69.7 140.5,69.7 140.6,69.7 140.8,69.7 141.0,69.7 141.2,69.7 141.4,69.7 141.6,69.7 141.8,69.8 141.9,69.8 142.1,69.8 142.3,69.8 142.5,69.8 142.7,69.8 142.9,69.8 143.0,69.9 143.2,69.9 143.4,69.9 143.6,69.9 143.8,69.9 144.0,69.9 144.1,69.9 144.3,69.9 144.5,70.0 144.7,70.0 144.9,70.0 145.1,70.0 145.3,70.0 145.4,70.0 145.6,70.0 145.8,70.1 146.0,70.1 146.2,70.1 146.4,70.1 146.5,70.1 146.7,70.1 146.9,70.1 147.1,70.1 147.3,70.2 147.5,70.2 147.6,70.2 147.8,70.2 148.0,70.2 148.2,70.2 148.4,70.2 148.6,70.2 148.8,70.3 148.9,70.3 149.1,70.3 149.3,70.3 149.5,70.3 149.7,70.3 149.9,70.3 150.0,70.3 150.2,70.4 150.4,70.4 150.6,70.4 150.8,70.4 151.0,70.4 151.1,70.4 151.3,70.4 151.5,70.4 151.7,70.5 151.9,70.5 152.1,70.5 152.3,70.5 152.4,70.5 152.6,70.5 152.8,70.5 153.0,70.5 153.2,70.6 153.4,70.6 153.5,70.6 153.7,70.6 153.9,70.6 154.1,70.6 154.3,70.6 154.5,70.6 154.6,70.7 154.8,70.7 155.0,70.7 155.2,70.7 155.4,70.7 155.6,70.7 155.7,70.7 155.9,70.7 156.1,70.8 156.3,70.8 156.5,70.8 156.7,70.8 156.9,70.8 157.0,70.8 157.2,70.8 157.4,70.8 157.6,70.9 157.8,70.9 158.0,70.9 158.1,70.9 158.3,70.9 158.5,70.9 158.7,70.9 158.9,70.9 159.1,71.0 159.2,71.0 159.4,71.0 159.6,71.0 159.8,71.0 160.0,71.0 160.2,71.0 160.4,71.0 160.5,71.0 160.7,71.1 160.9,71.1 161.1,71.1 161.3,71.1 161.5,71.1 161.6,71.1 161.8,71.1 162.0,71.1 162.2,71.2 162.4,71.2 162.6,71.2 162.7,71.2 162.9,71.2 163.1,71.2 163.3,71.2 163.5,71.2 163.7,71.3 163.9,71.3 164.0,71.3 164.2,71.3 164.4,71.3 164.6,71.3 164.8,71.3 165.0,71.3 165.1,71.4 165.3,71.4 165.5,71.4 165.7,71.4 165.9,71.4 166.1,71.4 166.2,71.4 166.4,71.4 166.6,71.4 166.8,71.5 167.0,71.5 167.2,71.5 167.4,71.5 167.5,71.5 167.7,71.5 167.9,71.5 168.1,71.5 168.3,71.6 168.5,71.6 168.6,71.6 168.8,71.6 169.0,71.6 169.2,71.6 169.4,71.6 169.6,71.6 169.7,71.6 169.9,71.7 170.1,71.7 170.3,71.7 170.5,71.7 170.7,71.7 170.9,71.7 171.0,71.7 171.2,71.7 171.4,71.8 171.6,71.8 171.8,71.8 172.0,71.8 172.1,71.8 172.3,71.8 172.5,71.8 172.7,71.8 172.9,71.8 173.1,71.9 173.2,71.9 173.4,71.9 173.6,71.9 173.8,71.9 174.0,71.9 174.2,71.9 174.4,71.9 174.5,71.9 174.7,72.0 174.9,72.0 175.1,72.0 175.3,72.0 175.5,72.0 175.6,72.0 175.8,72.0 176.0,72.0 176.2,72.1 176.4,72.1 176.6,72.1 176.7,72.1 176.9,72.1 177.1,72.1 177.3,72.1 177.5,72.1 177.7,72.1 177.9,72.2 178.0,72.2 178.2,72.2 178.4,72.2 178.6,72.2 178.8,72.2 179.0,72.2 179.1,72.2 179.3,72.2 179.5,72.3 179.7,72.3 179.9,72.3 180.1,72.3 180.2,72.3 180.4,72.3 180.6,72.3 180.8,72.3 181.0,72.3 181.2,72.4 181.4,72.4 181.5,72.4 181.7,72.4 181.9,72.4 182.1,72.4 182.3,72.4 182.5,72.4 182.6,72.5 182.8,72.5 183.0,72.5 183.2,72.5 183.4,72.5 183.6,72.5 183.7,72.5 183.9,72.5 184.1,72.5 184.3,72.6 184.5,72.6 184.7,72.6 184.9,72.6 185.0,72.6 185.2,72.6 185.4,72.6 185.6,72.6 185.8,72.6 186.0,72.7 186.1,72.7 186.3,72.7 186.5,72.7 186.7,72.7 186.9,72.7 187.1,72.7 187.2,72.7 187.4,72.7 187.6,72.8 187.8,72.8 188.0,72.8 188.2,72.8 188.4,72.8 188.5,72.8 188.7,72.8 188.9,72.8 189.1,72.8 189.3,72.9 189.5,72.9 189.6,72.9 189.8,72.9 190.0,72.9 190.2,72.9 190.4,72.9 190.6,72.9 190.7,72.9 190.9,73.0 191.1,73.0 191.3,73.0 191.5,73.0 191.7,73.0 191.8,73.0 192.0,73.0 192.2,73.0 192.4,73.0 192.6,73.1 192.8,73.1 193.0,73.1 193.1,73.1 193.3,73.1 193.5,73.1 193.7,73.1 193.9,73.1 194.1,73.1 194.2,73.2 194.4,73.2 194.6,73.2 194.8,73.2 195.0,73.2 195.2,73.2 195.3,73.2 195.5,73.2 195.7,73.2 195.9,73.3 196.1,73.3 196.3,73.3 196.5,73.3 196.6,73.3 196.8,73.3 197.0,73.3 197.2,73.3 197.4,73.3 197.6,73.3 197.7,73.4 197.9,73.4 198.1,73.4 198.3,73.4 198.5,73.4 198.7,73.4 198.8,73.4 199.0,73.4 199.2,73.4 199.4,73.5 199.6,73.5 199.8,73.5 200.0,73.5 200.1,73.5 200.3,73.5 200.5,73.5 200.7,73.5 200.9,73.5 201.1,73.6 201.2,73.6 201.4,73.6 201.6,73.6 201.8,73.6 202.0,73.6 202.2,73.6 202.3,73.6 202.5,73.6 202.7,73.7 202.9,73.7 203.1,73.7 203.3,73.7 203.5,73.7 203.6,73.7 203.8,73.7 204.0,73.7 204.2,73.7 204.4,73.8 204.6,73.8 204.7,73.8 204.9,73.8 205.1,73.8 205.3,73.8 205.5,73.8 205.7,73.8 205.8,73.8 206.0,73.8 206.2,73.9 206.4,73.9 206.6,73.9 206.8,73.9 207.0,73.9 207.1,73.9 207.3,73.9 207.5,73.9 207.7,73.9 207.9,74.0 208.1,74.0 208.2,74.0 208.4,74.0 208.6,74.0 208.8,74.0 209.0,74.0 209.2,74.0 209.3,74.0 209.5,74.1 209.7,74.1 209.9,74.1 210.1,74.1 210.3,74.1 210.5,74.1 210.6,74.1 210.8,74.1 211.0,74.1 211.2,74.1 211.4,74.2 211.6,74.2 211.7,74.2 211.9,74.2 212.1,74.2 212.3,74.2 212.5,74.2 212.7,74.2 212.8,74.2 213.0,74.3 213.2,74.3 213.4,74.3 213.6,74.3 213.8,74.3 214.0,74.3 214.1,74.3 214.3,74.3 214.5,74.3 214.7,74.3 214.9,74.4 215.1,74.4 215.2,74.4 215.4,74.4 215.6,74.4 215.8,74.4 216.0,74.4 216.2,74.4 216.3,74.4 216.5,74.5 216.7,74.5 216.9,74.5 217.1,74.5 217.3,74.5 217.5,74.5 217.6,74.5 217.8,74.5 218.0,74.5 218.2,74.6 218.4,74.6 218.6,74.6 218.7,74.6 218.9,74.6 219.1,74.6 219.3,74.6 219.5,74.6 219.7,74.6 219.8,74.6 220.0,74.7 220.2,74.7 220.4,74.7 220.6,74.7 220.8,74.7 221.0,74.7 221.1,74.7 221.3,74.7 221.5,74.7 221.7,74.8 221.9,74.8 222.1,74.8 222.2,74.8 222.4,74.8 222.6,74.8 222.8,74.8 223.0,74.8 223.2,74.8 223.3,74.8 223.5,74.9 223.7,74.9 223.9,74.9 224.1,74.9 224.3,74.9 224.5,74.9 224.6,74.9 224.8,74.9 225.0,74.9 225.2,74.9 225.4,75.0 225.6,75.0 225.7,75.0 225.9,75.0 226.1,75.0 226.3,75.0 226.5,75.0 226.7,75.0 226.8,75.0 227.0,75.1 227.2,75.1 227.4,75.1 227.6,75.1 227.8,75.1 227.9,75.1 228.1,75.1 228.3,75.1 228.5,75.1 228.7,75.1 228.9,75.2 229.1,75.2 229.2,75.2 229.4,75.2 229.6,75.2 229.8,75.2 230.0,75.2 230.2,75.2 230.3,75.2 230.5,75.3 230.7,75.3 230.9,75.3 231.1,75.3 231.3,75.3 231.4,75.3 231.6,75.3 231.8,75.3 232.0,75.3 232.2,75.3 232.4,75.4 232.6,75.4 232.7,75.4 232.9,75.4 233.1,75.4 233.3,75.4 233.5,75.4 233.7,75.4 233.8,75.4 234.0,75.4 234.2,75.5 234.4,75.5 234.6,75.5 234.8,75.5 234.9,75.5 235.1,75.5 235.3,75.5 235.5,75.5 235.7,75.5 235.9,75.6 236.1,75.6 236.2,75.6 236.4,75.6 236.6,75.6 236.8,75.6 237.0,75.6 237.2,75.6 237.3,75.6 237.5,75.6 237.7,75.7 237.9,75.7 238.1,75.7 238.3,75.7 238.4,75.7 238.6,75.7 238.8,75.7 239.0,75.7 239.2,75.7 239.4,75.7 239.6,75.8 239.7,75.8 239.9,75.8 240.1,75.8 240.3,75.8 240.5,75.8 240.7,75.8 240.8,75.8 241.0,75.8 241.2,75.9 241.4,75.9 241.6,75.9 241.8,75.9 241.9,75.9 242.1,75.9 242.3,75.9 242.5,75.9 242.7,75.9 242.9,75.9 243.1,76.0 243.2,76.0 243.4,76.0 243.6,76.0 243.8,76.0 244.0,76.0 244.2,76.0 244.3,76.0 244.5,76.0 244.7,76.0 244.9,76.1 245.1,76.1 245.3,76.1 245.4,76.1 245.6,76.1 245.8,76.1 246.0,76.1" class="cs-line-numpy" fill="none" />
+  <polyline points="62.0,47.7 62.2,52.0 62.4,55.3 62.6,58.6 62.7,62.0 62.9,66.0 63.1,71.2 63.3,79.8 63.5,96.1 63.7,128.9 63.8,187.1 64.0,187.6 64.2,187.1 64.4,190.3 64.6,188.0 64.8,187.6 64.9,187.1 65.1,190.3 65.3,188.0 65.5,187.6 65.7,187.1 65.9,190.3 66.1,188.0 66.2,187.6 66.4,187.1 66.6,190.3 66.8,188.0 67.0,187.6 67.2,187.1 67.3,190.3 67.5,188.0 67.7,187.6 67.9,187.1 68.1,190.3 68.3,188.0 68.4,187.6 68.6,187.1 68.8,190.3 69.0,188.0 69.2,187.6 69.4,187.1 69.6,190.3 69.7,188.0 69.9,187.6 70.1,187.1 70.3,190.3 70.5,188.0 70.7,187.6 70.8,187.1 71.0,190.3 71.2,188.0 71.4,187.6 71.6,187.1 71.8,190.3 71.9,188.0 72.1,187.6 72.3,187.1 72.5,190.3 72.7,188.0 72.9,187.6 73.1,187.1 73.2,190.3 73.4,188.0 73.6,187.6 73.8,187.1 74.0,190.3 74.2,188.0 74.3,187.6 74.5,187.1 74.7,190.3 74.9,188.0 75.1,187.6 75.3,187.1 75.4,190.3 75.6,188.0 75.8,187.6 76.0,187.1 76.2,190.3 76.4,188.0 76.6,187.6 76.7,187.1 76.9,190.3 77.1,188.0 77.3,187.6 77.5,187.1 77.7,190.3 77.8,188.0 78.0,187.6 78.2,187.1 78.4,190.3 78.6,188.0 78.8,187.6 78.9,187.1 79.1,190.3 79.3,188.0 79.5,187.6 79.7,187.1 79.9,190.3 80.1,188.0 80.2,187.6 80.4,187.1 80.6,190.3 80.8,188.0 81.0,187.6 81.2,187.1 81.3,190.3 81.5,188.0 81.7,187.6 81.9,187.1 82.1,190.3 82.3,188.0 82.4,187.6 82.6,187.1 82.8,190.3 83.0,188.0 83.2,187.6 83.4,187.1 83.5,190.3 83.7,188.0 83.9,187.6 84.1,187.1 84.3,190.3 84.5,188.0 84.7,187.6 84.8,187.1 85.0,190.3 85.2,188.0 85.4,187.6 85.6,187.1 85.8,190.3 85.9,188.0 86.1,187.6 86.3,187.1 86.5,190.3 86.7,188.0 86.9,187.6 87.0,187.1 87.2,190.3 87.4,188.0 87.6,187.6 87.8,187.1 88.0,190.3 88.2,188.0 88.3,187.6 88.5,187.1 88.7,190.3 88.9,188.0 89.1,187.6 89.3,187.1 89.4,190.3 89.6,188.0 89.8,187.6 90.0,187.1 90.2,190.3 90.4,188.0 90.5,187.6 90.7,187.1 90.9,190.3 91.1,188.0 91.3,187.6 91.5,187.1 91.7,190.3 91.8,188.0 92.0,187.6 92.2,187.1 92.4,190.3 92.6,188.0 92.8,187.6 92.9,187.1 93.1,190.3 93.3,188.0 93.5,187.6 93.7,187.1 93.9,190.3 94.0,188.0 94.2,187.6 94.4,187.1 94.6,190.3 94.8,188.0 95.0,187.6 95.2,187.1 95.3,190.3 95.5,188.0 95.7,187.6 95.9,187.1 96.1,190.3 96.3,188.0 96.4,187.6 96.6,187.1 96.8,190.3 97.0,188.0 97.2,187.6 97.4,187.1 97.5,190.3 97.7,188.0 97.9,187.6 98.1,187.1 98.3,190.3 98.5,188.0 98.7,187.6 98.8,187.1 99.0,190.3 99.2,188.0 99.4,187.6 99.6,187.1 99.8,190.3 99.9,188.0 100.1,187.6 100.3,187.1 100.5,190.3 100.7,188.0 100.9,187.6 101.0,187.1 101.2,190.3 101.4,188.0 101.6,187.6 101.8,187.1 102.0,190.3 102.2,188.0 102.3,187.6 102.5,187.1 102.7,190.3 102.9,188.0 103.1,187.6 103.3,187.1 103.4,190.3 103.6,188.0 103.8,187.6 104.0,187.1 104.2,190.3 104.4,188.0 104.5,187.6 104.7,187.1 104.9,190.3 105.1,188.0 105.3,187.6 105.5,187.1 105.7,190.3 105.8,188.0 106.0,187.6 106.2,187.1 106.4,190.3 106.6,188.0 106.8,187.6 106.9,187.1 107.1,190.3 107.3,188.0 107.5,187.6 107.7,187.1 107.9,190.3 108.0,188.0 108.2,187.6 108.4,187.1 108.6,190.3 108.8,188.0 109.0,187.6 109.2,187.1 109.3,190.3 109.5,188.0 109.7,187.6 109.9,187.1 110.1,190.3 110.3,188.0 110.4,187.6 110.6,187.1 110.8,190.3 111.0,188.0 111.2,187.6 111.4,187.1 111.5,190.3 111.7,188.0 111.9,187.6 112.1,187.1 112.3,190.3 112.5,188.0 112.7,187.6 112.8,187.1 113.0,190.3 113.2,188.0 113.4,187.6 113.6,187.1 113.8,190.3 113.9,188.0 114.1,187.6 114.3,187.1 114.5,190.3 114.7,188.0 114.9,187.6 115.0,187.1 115.2,190.3 115.4,188.0 115.6,187.6 115.8,187.1 116.0,190.3 116.2,188.0 116.3,187.6 116.5,187.1 116.7,190.3 116.9,188.0 117.1,187.6 117.3,187.1 117.4,190.3 117.6,188.0 117.8,187.6 118.0,187.1 118.2,190.3 118.4,188.0 118.5,187.6 118.7,187.1 118.9,190.3 119.1,188.0 119.3,187.6 119.5,187.1 119.6,190.3 119.8,188.0 120.0,187.6 120.2,187.1 120.4,190.3 120.6,188.0 120.8,187.6 120.9,187.1 121.1,190.3 121.3,188.0 121.5,187.6 121.7,187.1 121.9,190.3 122.0,188.0 122.2,187.6 122.4,187.1 122.6,190.3 122.8,188.0 123.0,187.6 123.1,187.1 123.3,190.3 123.5,188.0 123.7,187.6 123.9,187.1 124.1,190.3 124.3,188.0 124.4,187.6 124.6,187.1 124.8,190.3 125.0,188.0 125.2,187.6 125.4,187.1 125.5,190.3 125.7,188.0 125.9,187.6 126.1,187.1 126.3,190.3 126.5,188.0 126.6,187.6 126.8,187.1 127.0,190.3 127.2,188.0 127.4,187.6 127.6,187.1 127.8,190.3 127.9,188.0 128.1,187.6 128.3,187.1 128.5,190.3 128.7,188.0 128.9,187.6 129.0,187.1 129.2,190.3 129.4,188.0 129.6,187.6 129.8,187.1 130.0,190.3 130.1,188.0 130.3,187.6 130.5,187.1 130.7,190.3 130.9,188.0 131.1,187.6 131.3,187.1 131.4,190.3 131.6,188.0 131.8,187.6 132.0,187.1 132.2,190.3 132.4,188.0 132.5,187.6 132.7,187.1 132.9,190.3 133.1,188.0 133.3,187.6 133.5,187.1 133.6,190.3 133.8,188.0 134.0,187.6 134.2,187.1 134.4,190.3 134.6,188.0 134.8,187.6 134.9,187.1 135.1,190.3 135.3,188.0 135.5,187.6 135.7,187.1 135.9,190.3 136.0,188.0 136.2,187.6 136.4,187.1 136.6,190.3 136.8,188.0 137.0,187.6 137.1,187.1 137.3,190.3 137.5,188.0 137.7,187.6 137.9,187.1 138.1,190.3 138.3,188.0 138.4,187.6 138.6,187.1 138.8,190.3 139.0,188.0 139.2,187.6 139.4,187.1 139.5,190.3 139.7,188.0 139.9,187.6 140.1,187.1 140.3,190.3 140.5,188.0 140.6,187.6 140.8,187.1 141.0,190.3 141.2,188.0 141.4,187.6 141.6,187.1 141.8,190.3 141.9,188.0 142.1,187.6 142.3,187.1 142.5,190.3 142.7,188.0 142.9,187.6 143.0,187.1 143.2,190.3 143.4,188.0 143.6,187.6 143.8,187.1 144.0,190.3 144.1,188.0 144.3,187.6 144.5,187.1 144.7,190.3 144.9,188.0 145.1,187.6 145.3,187.1 145.4,190.3 145.6,188.0 145.8,187.6 146.0,187.1 146.2,190.3 146.4,188.0 146.5,187.6 146.7,187.1 146.9,190.3 147.1,188.0 147.3,187.6 147.5,187.1 147.6,190.3 147.8,188.0 148.0,187.6 148.2,187.1 148.4,190.3 148.6,188.0 148.8,187.6 148.9,187.1 149.1,190.3 149.3,188.0 149.5,187.6 149.7,187.1 149.9,190.3 150.0,188.0 150.2,187.6 150.4,187.1 150.6,190.3 150.8,188.0 151.0,187.6 151.1,187.1 151.3,190.3 151.5,188.0 151.7,187.6 151.9,187.1 152.1,190.3 152.3,188.0 152.4,187.6 152.6,187.1 152.8,190.3 153.0,188.0 153.2,187.6 153.4,187.1 153.5,190.3 153.7,188.0 153.9,187.6 154.1,187.1 154.3,190.3 154.5,188.0 154.6,187.6 154.8,187.1 155.0,190.3 155.2,188.0 155.4,187.6 155.6,187.1 155.7,190.3 155.9,188.0 156.1,187.6 156.3,187.1 156.5,190.3 156.7,188.0 156.9,187.6 157.0,187.1 157.2,190.3 157.4,188.0 157.6,187.6 157.8,187.1 158.0,190.3 158.1,188.0 158.3,187.6 158.5,187.1 158.7,190.3 158.9,188.0 159.1,187.6 159.2,187.1 159.4,190.3 159.6,188.0 159.8,187.6 160.0,187.1 160.2,190.3 160.4,188.0 160.5,187.6 160.7,187.1 160.9,190.3 161.1,188.0 161.3,187.6 161.5,187.1 161.6,190.3 161.8,188.0 162.0,187.6 162.2,187.1 162.4,190.3 162.6,188.0 162.7,187.6 162.9,187.1 163.1,190.3 163.3,188.0 163.5,187.6 163.7,187.1 163.9,190.3 164.0,188.0 164.2,187.6 164.4,187.1 164.6,190.3 164.8,188.0 165.0,187.6 165.1,187.1 165.3,190.3 165.5,188.0 165.7,187.6 165.9,187.1 166.1,190.3 166.2,188.0 166.4,187.6 166.6,187.1 166.8,190.3 167.0,188.0 167.2,187.6 167.4,187.1 167.5,190.3 167.7,188.0 167.9,187.6 168.1,187.1 168.3,190.3 168.5,188.0 168.6,187.6 168.8,187.1 169.0,190.3 169.2,188.0 169.4,187.6 169.6,187.1 169.7,190.3 169.9,188.0 170.1,187.6 170.3,187.1 170.5,190.3 170.7,188.0 170.9,187.6 171.0,187.1 171.2,190.3 171.4,188.0 171.6,187.6 171.8,187.1 172.0,190.3 172.1,188.0 172.3,187.6 172.5,187.1 172.7,190.3 172.9,188.0 173.1,187.6 173.2,187.1 173.4,190.3 173.6,188.0 173.8,187.6 174.0,187.1 174.2,190.3 174.4,188.0 174.5,187.6 174.7,187.1 174.9,190.3 175.1,188.0 175.3,187.6 175.5,187.1 175.6,190.3 175.8,188.0 176.0,187.6 176.2,187.1 176.4,190.3 176.6,188.0 176.7,187.6 176.9,187.1 177.1,190.3 177.3,188.0 177.5,187.6 177.7,187.1 177.9,190.3 178.0,188.0 178.2,187.6 178.4,187.1 178.6,190.3 178.8,188.0 179.0,187.6 179.1,187.1 179.3,190.3 179.5,188.0 179.7,187.6 179.9,187.1 180.1,190.3 180.2,188.0 180.4,187.6 180.6,187.1 180.8,190.3 181.0,188.0 181.2,187.6 181.4,187.1 181.5,190.3 181.7,188.0 181.9,187.6 182.1,187.1 182.3,190.3 182.5,188.0 182.6,187.6 182.8,187.1 183.0,190.3 183.2,188.0 183.4,187.6 183.6,187.1 183.7,190.3 183.9,188.0 184.1,187.6 184.3,187.1 184.5,190.3 184.7,188.0 184.9,187.6 185.0,187.1 185.2,190.3 185.4,188.0 185.6,187.6 185.8,187.1 186.0,190.3 186.1,188.0 186.3,187.6 186.5,187.1 186.7,190.3 186.9,188.0 187.1,187.6 187.2,187.1 187.4,190.3 187.6,188.0 187.8,187.6 188.0,187.1 188.2,190.3 188.4,188.0 188.5,187.6 188.7,187.1 188.9,190.3 189.1,188.0 189.3,187.6 189.5,187.1 189.6,190.3 189.8,188.0 190.0,187.6 190.2,187.1 190.4,190.3 190.6,188.0 190.7,187.6 190.9,187.1 191.1,190.3 191.3,188.0 191.5,187.6 191.7,187.1 191.8,190.3 192.0,188.0 192.2,187.6 192.4,187.1 192.6,190.3 192.8,188.0 193.0,187.6 193.1,187.1 193.3,190.3 193.5,188.0 193.7,187.6 193.9,187.1 194.1,190.3 194.2,188.0 194.4,187.6 194.6,187.1 194.8,190.3 195.0,188.0 195.2,187.6 195.3,187.1 195.5,190.3 195.7,188.0 195.9,187.6 196.1,187.1 196.3,190.3 196.5,188.0 196.6,187.6 196.8,187.1 197.0,190.3 197.2,188.0 197.4,187.6 197.6,187.1 197.7,190.3 197.9,188.0 198.1,187.6 198.3,187.1 198.5,190.3 198.7,188.0 198.8,187.6 199.0,187.1 199.2,190.3 199.4,188.0 199.6,187.6 199.8,187.1 200.0,190.3 200.1,188.0 200.3,187.6 200.5,187.1 200.7,190.3 200.9,188.0 201.1,187.6 201.2,187.1 201.4,190.3 201.6,188.0 201.8,187.6 202.0,187.1 202.2,190.3 202.3,188.0 202.5,187.6 202.7,187.1 202.9,190.3 203.1,188.0 203.3,187.6 203.5,187.1 203.6,190.3 203.8,188.0 204.0,187.6 204.2,187.1 204.4,190.3 204.6,188.0 204.7,187.6 204.9,187.1 205.1,190.3 205.3,188.0 205.5,187.6 205.7,187.1 205.8,190.3 206.0,188.0 206.2,187.6 206.4,187.1 206.6,190.3 206.8,188.0 207.0,187.6 207.1,187.1 207.3,190.3 207.5,188.0 207.7,187.6 207.9,187.1 208.1,190.3 208.2,188.0 208.4,187.6 208.6,187.1 208.8,190.3 209.0,188.0 209.2,187.6 209.3,187.1 209.5,190.3 209.7,188.0 209.9,187.6 210.1,187.1 210.3,190.3 210.5,188.0 210.6,187.6 210.8,187.1 211.0,190.3 211.2,188.0 211.4,187.6 211.6,187.1 211.7,190.3 211.9,188.0 212.1,187.6 212.3,187.1 212.5,190.3 212.7,188.0 212.8,187.6 213.0,187.1 213.2,190.3 213.4,188.0 213.6,187.6 213.8,187.1 214.0,190.3 214.1,188.0 214.3,187.6 214.5,187.1 214.7,190.3 214.9,188.0 215.1,187.6 215.2,187.1 215.4,190.3 215.6,188.0 215.8,187.6 216.0,187.1 216.2,190.3 216.3,188.0 216.5,187.6 216.7,187.1 216.9,190.3 217.1,188.0 217.3,187.6 217.5,187.1 217.6,190.3 217.8,188.0 218.0,187.6 218.2,187.1 218.4,190.3 218.6,188.0 218.7,187.6 218.9,187.1 219.1,190.3 219.3,188.0 219.5,187.6 219.7,187.1 219.8,190.3 220.0,188.0 220.2,187.6 220.4,187.1 220.6,190.3 220.8,188.0 221.0,187.6 221.1,187.1 221.3,190.3 221.5,188.0 221.7,187.6 221.9,187.1 222.1,190.3 222.2,188.0 222.4,187.6 222.6,187.1 222.8,190.3 223.0,188.0 223.2,187.6 223.3,187.1 223.5,190.3 223.7,188.0 223.9,187.6 224.1,187.1 224.3,190.3 224.5,188.0 224.6,187.6 224.8,187.1 225.0,190.3 225.2,188.0 225.4,187.6 225.6,187.1 225.7,190.3 225.9,188.0 226.1,187.6 226.3,187.1 226.5,190.3 226.7,188.0 226.8,187.6 227.0,187.1 227.2,190.3 227.4,188.0 227.6,187.6 227.8,187.1 227.9,190.3 228.1,188.0 228.3,187.6 228.5,187.1 228.7,190.3 228.9,188.0 229.1,187.6 229.2,187.1 229.4,190.3 229.6,188.0 229.8,187.6 230.0,187.1 230.2,190.3 230.3,188.0 230.5,187.6 230.7,187.1 230.9,190.3 231.1,188.0 231.3,187.6 231.4,187.1 231.6,190.3 231.8,188.0 232.0,187.6 232.2,187.1 232.4,190.3 232.6,188.0 232.7,187.6 232.9,187.1 233.1,190.3 233.3,188.0 233.5,187.6 233.7,187.1 233.8,190.3 234.0,188.0 234.2,187.6 234.4,187.1 234.6,190.3 234.8,188.0 234.9,187.6 235.1,187.1 235.3,190.3 235.5,188.0 235.7,187.6 235.9,187.1 236.1,190.3 236.2,188.0 236.4,187.6 236.6,187.1 236.8,190.3 237.0,188.0 237.2,187.6 237.3,187.1 237.5,190.3 237.7,188.0 237.9,187.6 238.1,187.1 238.3,190.3 238.4,188.0 238.6,187.6 238.8,187.1 239.0,190.3 239.2,188.0 239.4,187.6 239.6,187.1 239.7,190.3 239.9,188.0 240.1,187.6 240.3,187.1 240.5,190.3 240.7,188.0 240.8,187.6 241.0,187.1 241.2,190.3 241.4,188.0 241.6,187.6 241.8,187.1 241.9,190.3 242.1,188.0 242.3,187.6 242.5,187.1 242.7,190.3 242.9,188.0 243.1,187.6 243.2,187.1 243.4,190.3 243.6,188.0 243.8,187.6 244.0,187.1 244.2,190.3 244.3,188.0 244.5,187.6 244.7,187.1 244.9,190.3 245.1,188.0 245.3,187.6 245.4,187.1 245.6,190.3 245.8,188.0 246.0,187.6" class="cs-line-loop" fill="none" />
+  <text x="154.0" y="92.0" text-anchor="middle" class="cs-series-label cs-series-numpy">gradient descent</text>
+  <text x="78.0" y="174.0" text-anchor="start" class="cs-series-label cs-series-loop">Newton</text>
+</svg>
+</div>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">The size of the gradient against step, on a log scale. On least squares, Newton's method lands on the answer in one step, as Example 6.26 shows, and gradient descent needs 21 steps. On logistic regression, Newton needs 9 steps, and in its last steps the number of correct digits roughly doubles each time. Gradient descent is still at 0.019 after 1000 steps: at the answer, the flattest curvature is about 380 times smaller than L, so the step 1/L is tiny there.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-item gallery-item-station" data-gallery-item data-from="chapter-6.html#station-gd-2d-bowl">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Example 6.28</span>
+              <a class="gallery-back-link" href="read/chapter-6.html#ex-6-28">Example 6.28 in Chapter 6</a>
+            </div>
+            <h3 class="gallery-item-title">Step sizes on an elliptical bowl</h3>
+          </div>
+          <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="read/chapter-6.html#ex-6-28">Example 6.28</a>
+    </div>
+    <div data-widget="gd-2d" data-preset-set="ellipticalBowl" aria-label="Interactive 2D gradient descent visualizer on Example 6.28&#x27;s elliptical bowl"></div>
+  </div>
+        </article>
+
+        <article class="gallery-item gallery-item-session" data-gallery-item data-from="chapter-6.html#session-kappa-steps">
+          <div class="gallery-item-head">
+            <div class="gallery-item-meta">
+              <span class="cs-eyebrow">Code session · Example 6.28</span>
+              <a class="gallery-back-link" href="read/chapter-6.html#session-kappa-steps">Code session in Chapter 6</a>
+            </div>
+            <h3 class="cs-title gallery-session-title">Steps against the condition number</h3>
+          </div>
+          <div class="gallery-session-body">
+            <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="kappa-steps" viewBox="0 0 520 276" role="img" aria-label="Log-log chart of gradient descent steps against condition number kappa from 2 to 1000 with kappa = 10 marked as Example 6.28: 132 steps">
+  <rect x="72.0" y="20.0" width="420.0" height="203.0" class="cs-plot-bg" />
+  <line x1="72.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="64.0" y="226.5" text-anchor="end" class="cs-tick">10</text>
+  <line x1="72.0" y1="172.2" x2="492.0" y2="172.2" class="cs-gridline" />
+  <text x="64.0" y="175.8" text-anchor="end" class="cs-tick">10²</text>
+  <line x1="72.0" y1="121.5" x2="492.0" y2="121.5" class="cs-gridline" />
+  <text x="64.0" y="125.0" text-anchor="end" class="cs-tick">10³</text>
+  <line x1="72.0" y1="70.8" x2="492.0" y2="70.8" class="cs-gridline" />
+  <text x="64.0" y="74.2" text-anchor="end" class="cs-tick">10⁴</text>
+  <line x1="72.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="64.0" y="23.5" text-anchor="end" class="cs-tick">10⁵</text>
+  <line x1="72.0" y1="20.0" x2="72.0" y2="223.0" class="cs-axis" />
+  <text x="72.0" y="241.0" text-anchor="middle" class="cs-tick">1</text>
+  <line x1="212.0" y1="20.0" x2="212.0" y2="223.0" class="cs-gridline" />
+  <text x="212.0" y="241.0" text-anchor="middle" class="cs-tick">10</text>
+  <line x1="352.0" y1="20.0" x2="352.0" y2="223.0" class="cs-gridline" />
+  <text x="352.0" y="241.0" text-anchor="middle" class="cs-tick">10²</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">10³</text>
+  <text x="16" y="121.5" text-anchor="middle" transform="rotate(-90 16 121.5)" class="cs-axis-title">steps (log scale)</text>
+  <text x="282.0" y="264" text-anchor="middle" class="cs-axis-title">condition number κ (log scale)</text>
+  <polyline points="114.1,207.7 169.9,182.8 212.0,166.1 254.1,150.4 309.9,129.9 352.0,114.5 394.1,99.1 449.9,78.9 492.0,63.6" class="cs-line-numpy" fill="none" />
+  <circle cx="114.1" cy="207.7" r="3.8" class="cs-dot-numpy" />
+  <circle cx="169.9" cy="182.8" r="3.8" class="cs-dot-numpy" />
+  <line x1="216.0" y1="169.6" x2="236.0" y2="185.0" class="cs-pca-leader" />
+  <text x="240.0" y="188.5" text-anchor="start" class="cs-gap-label">Example 6.28: 132 steps</text>
+  <circle cx="212.0" cy="166.1" r="4.8" class="cs-dot-top" />
+  <circle cx="254.1" cy="150.4" r="3.8" class="cs-dot-numpy" />
+  <circle cx="309.9" cy="129.9" r="3.8" class="cs-dot-numpy" />
+  <circle cx="352.0" cy="114.5" r="3.8" class="cs-dot-numpy" />
+  <circle cx="394.1" cy="99.1" r="3.8" class="cs-dot-numpy" />
+  <circle cx="449.9" cy="78.9" r="3.8" class="cs-dot-numpy" />
+  <circle cx="492.0" cy="63.6" r="3.8" class="cs-dot-numpy" />
+</svg>
+      </div>
+            <div class="cs-notes-pane">
+              <p class="cs-caption">Steps against the condition number, on log-log axes. κ = 10 is Example 6.28's bowl: 132 steps. The count grows in proportion to κ, about 13.8 steps per unit of κ, because each step removes only the fraction 1/κ of the flat coordinate and ln(10⁶) ≈ 13.8.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="../assets/app.mjs"></script>
+</body>
+</html>

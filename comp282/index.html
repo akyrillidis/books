@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Computational Optimization for AI · Anastasios Kyrillidis</title>
+  <meta name="description" content="Written for Rice University's sophomore course COMP 282, this book connects vectors, matrices, and multivariable calculus to the algorithms that train modern AI models." />
+  <meta property="og:title" content="Computational Optimization for AI" />
+  <meta property="og:description" content="Written for Rice University's sophomore course COMP 282, this book connects vectors, matrices, and multivariable calculus to the algorithms that train modern AI models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="bp-bar">
+    <div class="bp-bar-inner">
+      <div class="bp-brand">
+        <a class="bp-tag" href="https://akyrillidis.github.io/" aria-label="Anastasios Kyrillidis, home page">AK</a>
+        <a href="../index.html">Anastasios Kyrillidis · Books</a>
+      </div>
+      <nav class="bp-nav" aria-label="Book navigation">
+        <a href="../index.html">All Books</a>
+        <a href="#tour">Workbench Tour</a>
+        <a href="#chapters">Chapters</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="read/chapter-1.html">Start reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="bp-container">
+    <div class="bp-sheet">
+      <section class="bp-hero-grid" aria-labelledby="book-title">
+        <div class="bp-hero-copy">
+          <span class="bp-code-label">Anastasios Kyrillidis · Rice University</span>
+          <h1 id="book-title" class="bp-title">Computational Optimization for AI</h1>
+          <p class="bp-lead">
+            Written for Rice University's sophomore course COMP 282, this book connects vectors, matrices, and multivariable calculus to the algorithms that train modern AI models. Across six chapters, it pairs geometric intuition with exact floating-point operation counts and Big-O scaling: from inner products, norms, and least squares to gradient descent, automatic differentiation, eigendecomposition, the power method, Newton's method, and convexity.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-cobalt" href="read/chapter-1.html">Start reading</a>
+            <span class="pdf-action">
+              <a class="btn btn-plain" href="computational-optimization-for-ai.pdf">Download the PDF</a>
+              <span class="pdf-meta">PDF · 238 pages · 2.2 MB</span>
+            </span>
+            <a class="btn btn-plain" href="https://github.com/akyrillidis/books/issues/new?template=errata.yml">Report an error</a>
+          </div>
+        </div>
+        <div class="bp-hero-visual">
+          <div class="hero-stage-card" data-hero-stage></div>
+        </div>
+      </section>
+
+      <div class="spec-strip">
+        <div class="spec-cell"><span>Course</span>COMP 282 (Rice University)</div>
+        <div class="spec-cell"><span>Scope</span>6 chapters · 238 pages</div>
+        <div class="spec-cell"><span>Numbering</span>Exact PDF section &amp; figure parity</div>
+        <div class="spec-cell"><span>License</span>CC BY-NC-SA 4.0 / MIT</div>
+      </div>
+
+      <section id="tour" aria-labelledby="tour-heading">
+        <div class="bp-section-head">
+          <h2 id="tour-heading">What the web edition lets you do</h2>
+        </div>
+        <div class="matrix-3col">
+          <div class="matrix-cell">
+            <span class="bp-code-label">01 · GEOMETRY &amp; FLOP PLAYBACK</span>
+            <h3>Drag vectors and step through the sum</h3>
+            <p>
+              Move x and y in the plane with mouse, touch, or arrow keys while formulas update live, or step term by term through p-dimensional inner products and count all 2p - 1 flops.
+            </p>
+            <div class="tour-visual" aria-label="Example 1.7 inner product sum and flop count">
+              <div class="tv-head">
+                <span class="cb-lang">Example 1.7 · x = [1, -2, 5], y = [3, 1, -3]</span>
+              </div>
+              <div class="tv-terms">
+                <div class="tv-term-row">
+                  <span class="tv-term-idx">i = 1</span>
+                  <span class="tv-term-prod">(1)(3) = <strong>3</strong></span>
+                  <span class="tv-term-run">sum: 3</span>
+                </div>
+                <div class="tv-term-row">
+                  <span class="tv-term-idx">i = 2</span>
+                  <span class="tv-term-prod">(-2)(1) = <strong>-2</strong></span>
+                  <span class="tv-term-run">sum: 1</span>
+                </div>
+                <div class="tv-term-row">
+                  <span class="tv-term-idx">i = 3</span>
+                  <span class="tv-term-prod">(5)(-3) = <strong>-15</strong></span>
+                  <span class="tv-term-run">sum: -14</span>
+                </div>
+              </div>
+              <div class="tv-sum-eq">(1)(3) + (-2)(1) + (5)(-3) = -14</div>
+              <div class="tv-foot">
+                <span class="ip-badge">3 mults, 2 adds</span>
+                <span class="ip-badge ip-badge-strong">5 flops (2p - 1)</span>
+              </div>
+            </div>
+            <a class="btn btn-plain" href="read/chapter-1.html#sec-1-3-8">Open in Chapter 1 workbench</a>
+          </div>
+
+          <div class="matrix-cell">
+            <span class="bp-code-label">02 · ZERO-BOILERPLATE CODE TRACE</span>
+            <h3>Step through Python without boilerplate</h3>
+            <p>
+              Read only the core mathematical loop. Step through each line to watch i, result, and the flop count change, or expand show setup to inspect the inputs.
+            </p>
+            <div data-codebox data-snippet-id="inner-product-loop" aria-label="Python inner product loop stepper">
+              <div class="cb-shell">
+                <div class="cb-topbar">
+                  <div class="cb-heading">
+                    <span class="cb-lang">Python · the loop behind 2p - 1 flops</span>
+                    <details class="cb-setup">
+                      <summary>show setup</summary>
+                      <pre class="cb-setup-code" data-code-setup="inner-product-loop"><code># Example 1.7
+x = [1, -2, 5]
+y = [3, 1, -3]</code></pre>
+                    </details>
+                  </div>
+                  <div class="cb-actions" role="group" aria-label="Code stepper controls">
+                    <button type="button" class="cb-btn cb-btn-primary" data-cb-next>Step through</button>
+                    <button type="button" class="cb-btn" data-cb-prev disabled>Step back</button>
+                    <button type="button" class="cb-btn" data-cb-reset disabled>Reset</button>
+                  </div>
+                </div>
+                <pre class="cb-pre" data-code="inner-product-loop"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>def inner_product_loop(x, y):</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>    result = x[0] * y[0]</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>    for i in range(1, len(x)):</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>        result += x[i] * y[i]</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>    return result</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span></span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>print(inner_product_loop(x, y))</span></code></pre>
+                <div class="cb-watch" aria-live="polite">
+                  <div class="cb-vars">
+                    <span class="cb-var">line: <strong data-cb-line>-</strong></span>
+                    <span class="cb-var">i: <strong data-cb-i>-</strong></span>
+                    <span class="cb-var">result: <strong data-cb-result>-</strong></span>
+                    <span class="cb-var">flops: <strong data-cb-flops>0</strong></span>
+                  </div>
+                </div>
+                <div class="cb-output-row">
+                  <span class="cb-output-label">Output</span>
+                  <output class="cb-output-val" data-code-output="inner-product-loop">-14</output>
+                </div>
+              </div>
+            </div>
+            <a class="btn btn-plain" href="read/chapter-1.html#station-1">Open the code stepper</a>
+          </div>
+
+          <div class="matrix-cell">
+            <span class="bp-code-label">03 · FULL-WIDTH CODE SESSIONS</span>
+            <h3>Read longer code in full-width sessions</h3>
+            <p>
+              When code is too long for the margin, the reading pauses for a code session: the code, its recorded output and a chart, side by side.
+            </p>
+            <div class="tour-visual" aria-label="Log-log runtime chart from recorded benchmark">
+              <div class="tv-head">
+                <span class="cb-lang">Recorded run · Section 1.3.8</span>
+              </div>
+              <svg class="tv-mini-chart" data-mini-chart="loop-vs-numpy" viewBox="0 0 360 202" role="img" aria-label="Log-log chart of Python loop and NumPy inner product times from p = 10³ to 10⁷, showing 132x speedup at p = 10⁷">
+                <rect x="54.0" y="16.0" width="288.0" height="147.0" class="cs-plot-bg" />
+                <line x1="54.0" y1="163.0" x2="342.0" y2="163.0" class="cs-axis" />
+                <text x="47.0" y="166.5" text-anchor="end" class="cs-tick">10⁻⁷ s</text>
+                <line x1="54.0" y1="142.0" x2="342.0" y2="142.0" class="cs-gridline" />
+                <line x1="54.0" y1="121.0" x2="342.0" y2="121.0" class="cs-gridline" />
+                <text x="47.0" y="124.5" text-anchor="end" class="cs-tick">10⁻⁵ s</text>
+                <line x1="54.0" y1="100.0" x2="342.0" y2="100.0" class="cs-gridline" />
+                <line x1="54.0" y1="79.0" x2="342.0" y2="79.0" class="cs-gridline" />
+                <text x="47.0" y="82.5" text-anchor="end" class="cs-tick">10⁻³ s</text>
+                <line x1="54.0" y1="58.0" x2="342.0" y2="58.0" class="cs-gridline" />
+                <line x1="54.0" y1="37.0" x2="342.0" y2="37.0" class="cs-gridline" />
+                <text x="47.0" y="40.5" text-anchor="end" class="cs-tick">10⁻¹ s</text>
+                <line x1="54.0" y1="16.0" x2="342.0" y2="16.0" class="cs-axis" />
+                <text x="47.0" y="19.5" text-anchor="end" class="cs-tick">1 s</text>
+                <line x1="54.0" y1="16.0" x2="54.0" y2="163.0" class="cs-gridline" />
+                <text x="54.0" y="179.0" text-anchor="middle" class="cs-tick">10³</text>
+                <line x1="126.0" y1="16.0" x2="126.0" y2="163.0" class="cs-gridline" />
+                <text x="126.0" y="179.0" text-anchor="middle" class="cs-tick">10⁴</text>
+                <line x1="198.0" y1="16.0" x2="198.0" y2="163.0" class="cs-gridline" />
+                <text x="198.0" y="179.0" text-anchor="middle" class="cs-tick">10⁵</text>
+                <line x1="270.0" y1="16.0" x2="270.0" y2="163.0" class="cs-gridline" />
+                <text x="270.0" y="179.0" text-anchor="middle" class="cs-tick">10⁶</text>
+                <line x1="342.0" y1="16.0" x2="342.0" y2="163.0" class="cs-gridline" />
+                <text x="342.0" y="179.0" text-anchor="middle" class="cs-tick">10⁷</text>
+                <text x="198.0" y="196.0" text-anchor="middle" class="cs-axis-title">vector length p (log scale)</text>
+                <polyline points="54.0,110.7 126.0,89.1 198.0,67.7 270.0,46.7 342.0,25.7" class="cs-line-loop" fill="none" />
+                <polyline points="54.0,146.3 126.0,133.0 198.0,114.2 270.0,89.7 342.0,70.2" class="cs-line-numpy" fill="none" />
+                <line x1="342.0" y1="31.2" x2="342.0" y2="64.7" class="cs-gap-line" />
+                <text x="334.0" y="51.5" text-anchor="end" class="cs-gap-label">132x</text>
+                <circle cx="54.0" cy="110.7" r="3.6" class="cs-dot-loop" />
+                <circle cx="54.0" cy="146.3" r="3.6" class="cs-dot-numpy" />
+                <circle cx="126.0" cy="89.1" r="3.6" class="cs-dot-loop" />
+                <circle cx="126.0" cy="133.0" r="3.6" class="cs-dot-numpy" />
+                <circle cx="198.0" cy="67.7" r="3.6" class="cs-dot-loop" />
+                <circle cx="198.0" cy="114.2" r="3.6" class="cs-dot-numpy" />
+                <circle cx="270.0" cy="46.7" r="3.6" class="cs-dot-loop" />
+                <circle cx="270.0" cy="89.7" r="3.6" class="cs-dot-numpy" />
+                <circle cx="342.0" cy="25.7" r="3.6" class="cs-dot-loop" />
+                <circle cx="342.0" cy="70.2" r="3.6" class="cs-dot-numpy" />
+                <text x="190.0" y="56.0" text-anchor="end" class="cs-series-label cs-series-loop">Python loop</text>
+                <text x="206.0" y="130.0" text-anchor="start" class="cs-series-label cs-series-numpy">NumPy</text>
+              </svg>
+              <div class="cb-output-row tv-chart-foot">
+                <span class="cb-output-label">p = 10⁷</span>
+                <span class="cb-output-val">loop 3.45e-01 s · NumPy 2.62e-03 s</span>
+              </div>
+            </div>
+            <a class="btn btn-plain" href="read/chapter-1.html#session-loop-vs-numpy">Open the code session</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="chapters" aria-labelledby="chapters-heading">
+        <div class="bp-section-head">
+          <h2 id="chapters-heading">Chapters</h2>
+        </div>
+        <ol class="syllabus-rows">
+          <li>
+            <span class="syl-code">CH 01 · p. 1</span>
+            <h3><a href="read/chapter-1.html">Vectors, Norms, and the Cost of Doing AI</a></h3>
+            <p>This chapter builds upon our foundational understanding of vector spaces to introduce the tools necessary for measuring complexity, evaluating data and comparing algorithms operating on vectors.</p>
+          </li>
+          <li>
+            <span class="syl-code">CH 02 · p. 34</span>
+            <h3><a href="read/chapter-2.html">Optimization: from problems to gradient descent</a></h3>
+            <p>We introduce the paradigm of optimization by framing real-world tasks as problems of finding the "best" vector.</p>
+          </li>
+          <li>
+            <span class="syl-code">CH 03 · p. 75</span>
+            <h3><a href="read/chapter-3.html">Matrices: operations, norms, and geometry</a></h3>
+            <p>This chapter moves from one-dimensional vectors to two-dimensional matrices, the fundamental structures for representing datasets, transformations, and the very architecture of neural networks.</p>
+          </li>
+          <li>
+            <span class="syl-code">CH 04 · p. 117</span>
+            <h3><a href="read/chapter-4.html">Matrix inverse and eigendecomposition</a></h3>
+            <p>This chapter introduces two of the most powerful concepts in advanced linear algebra: the matrix inverse and the eigendecomposition.</p>
+          </li>
+          <li>
+            <span class="syl-code">CH 05 · p. 150</span>
+            <h3><a href="read/chapter-5.html">The power method</a></h3>
+            <p>This chapter extends the eigendecomposition story of Chapter 4 to arbitrary matrices via the Singular Value Decomposition, then explores the relationship between both decompositions and optimization.</p>
+          </li>
+          <li>
+            <span class="syl-code">CH 06 · p. 192</span>
+            <h3><a href="read/chapter-6.html">Curvature, Newton's method, and convexity</a></h3>
+            <p>We now reverse our perspective and employ eigendecomposition as a powerful analytical tool to dissect the geometry of optimization problems.</p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="matrix-2col">
+        <div class="matrix-cell">
+          <h3>License</h3>
+          <p>Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Code: <a href="https://opensource.org/licenses/MIT">MIT</a>.</p>
+        </div>
+        <div class="matrix-cell">
+          <h3>How to cite</h3>
+          <p>Anastasios Kyrillidis, Computational Optimization for AI (COMP 282 Lecture Notes), Rice University, 2026.</p>
+        </div>
+      </div>
+
+      <footer class="bp-footer">
+        <span>Anastasios Kyrillidis · Department of Computer Science, Rice University</span>
+        <span>Computational Optimization for AI</span>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="../assets/app.mjs"></script>
+</body>
+</html>

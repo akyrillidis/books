@@ -1,0 +1,18 @@
+{
+ "_about": "Recorded run of the code 'chain-order' in Chapter 3 of Computational Optimization for AI.",
+ "code": "rng = np.random.default_rng(0)\nA = rng.normal(size=(10, 1000))\nB = rng.normal(size=(1000, 5))\nC = rng.normal(size=(5, 50))\nmults = {\"(AB)C\": 10 * 1000 * 5 + 10 * 5 * 50, \"A(BC)\": 1000 * 5 * 50 + 10 * 1000 * 50}\nruns = {\"(AB)C\": lambda: (A @ B) @ C, \"A(BC)\": lambda: A @ (B @ C)}\ntimes = {}\nfor name, run in runs.items():\n    times[name] = min(timeit.repeat(run, number=2000, repeat=7)) / 2000 * 1e6   # microseconds\n    print(f\"{name}: {mults[name]:>7,} multiplications, {times[name]:6.1f} microseconds\")\nprint(\"same matrix:\", np.allclose((A @ B) @ C, A @ (B @ C)))",
+ "setup": "import numpy as np\nimport timeit",
+ "stdout": "(AB)C:  52,500 multiplications,    5.5 microseconds\nA(BC): 750,000 multiplications,   34.9 microseconds\nsame matrix: True\n",
+ "mults": {
+  "(AB)C": 52500,
+  "A(BC)": 750000
+ },
+ "times_us": {
+  "(AB)C": 5.45,
+  "A(BC)": 34.95
+ },
+ "machine": "Apple M1 Max laptop, macOS 26.6.2",
+ "python": "3.13.7",
+ "numpy": "2.4.6",
+ "date": "2026-11-30"
+}

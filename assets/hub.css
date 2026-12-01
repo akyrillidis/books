@@ -1,0 +1,246 @@
+:root {
+  --paper: #f3f6fa;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --hairline: #cbd5e1;
+  --cobalt: #1d4ed8;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-prose: "Literata", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 40px 48px;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.site-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.site-subline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.book-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding: 40px 0;
+}
+
+.book-entry + .book-entry {
+  border-top: 1px solid var(--hairline);
+}
+
+.book-object {
+  min-width: 0;
+}
+
+.cover-frame {
+  display: block;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  user-select: none;
+}
+
+.cover-frame[data-live] {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.cover-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover-bg {
+  fill: var(--surface);
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  fill: var(--ink);
+}
+
+.cover-rule {
+  stroke: var(--hairline);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.cover-author {
+  font-family: var(--font-sans);
+  fill: var(--muted);
+}
+
+.plot-border {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.contour-line {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.min-dot {
+  fill: var(--ink);
+}
+
+.gd-path {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.gd-dot {
+  fill: var(--cobalt);
+}
+
+.book-meta {
+  min-width: 0;
+}
+
+.book-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 3.125rem;
+  line-height: 1.06;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.book-blurb {
+  margin: 0 0 20px;
+  max-width: 36em;
+  font-family: var(--font-prose);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 22px;
+  margin: 0 0 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+a {
+  color: var(--cobalt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 120ms ease;
+}
+
+.book-contents {
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.85;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-contents li {
+  padding-left: 0.25rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.license-line {
+  margin: 0;
+}
+
+[data-live]:focus,
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .page-wrap {
+    padding: 20px 20px 36px;
+  }
+
+  .book-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 0;
+  }
+
+  .book-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

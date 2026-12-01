@@ -1,0 +1,31 @@
+{
+  "_about": "Chapter 6 code of Computational Optimization for AI, as the pages show it (code and setup). The book's tests run every snippet.",
+  "classify-hessians": {
+    "anchor": "ex-6-23",
+    "title": "the eigenvalue test on Examples 6.20 to 6.23",
+    "setup": "import numpy as np",
+    "code": "H = {\"6.20\": [2, 4], \"6.21\": [-2, -4],\n     \"6.22\": [2, -4], \"6.23\": [10, 0]}\nfor ex, d in H.items():\n    lam = np.linalg.eigvalsh(np.diag(d))\n    lo, hi = lam.min(), lam.max()\n    if lo > 0: kind = \"strict min\"\n    elif hi < 0: kind = \"strict max\"\n    elif lo < 0 < hi: kind = \"saddle\"\n    else: kind = \"inconclusive\"\n    print(ex, lam, kind)",
+    "output": "6.20 [2. 4.] strict min\n6.21 [-4. -2.] strict max\n6.22 [-4.  2.] saddle\n6.23 [ 0. 10.] inconclusive"
+  },
+  "newton-vs-gd": {
+    "after": "ex-6-26",
+    "title": "Newton against gradient descent",
+    "setup": "import numpy as np",
+    "code": "rng = np.random.default_rng(3)\nA = rng.normal(size=(100, 3))\nw_true = np.array([1.0, -2.0, 0.5])\n# least-squares targets, then labels for logistic regression\ny_ls = A @ w_true + 0.1 * rng.normal(size=100)\ny_lr = np.where(A @ w_true + 0.5 * rng.normal(size=100) > 0, 1.0, -1.0)\nsig = lambda u: 1 / (1 + np.exp(-u))\nproblems = {\"least squares\": (lambda x: A.T @ (A @ x - y_ls), lambda x: A.T @ A),\n            \"logistic\": (lambda x: -A.T @ (y_lr * sig(-y_lr * (A @ x))),\n                         lambda x: (A.T * (sig(A @ x) * (1 - sig(A @ x)))) @ A)}\nruns = {}\nfor name, (grad, hess) in problems.items():\n    L = np.linalg.eigvalsh(hess(np.zeros(3))).max()   # the largest curvature\n    for method in (\"Newton\", \"gradient descent\"):\n        x, norms = np.zeros(3), []\n        for t in range(1000):\n            norms.append(np.linalg.norm(grad(x)))\n            if method == \"Newton\":\n                step = np.linalg.solve(hess(x), grad(x))\n            else:\n                step = grad(x) / L\n            x = x - step\n        runs[name + \", \" + method] = norms\n        k = next((t for t, v in enumerate(norms) if v < 1e-8), None)\n        if k is None:\n            done = f\"still {norms[-1]:.2g} after 1000 steps\"\n        else:\n            done = f\"below 1e-8 after {k} step\" + \"s\" * (k != 1)\n        print(f\"{name:13} {method:16}: gradient {done}\")",
+    "output": "recorded: see ../recorded/newton_vs_gd.json"
+  },
+  "logistic-hessian-psd": {
+    "anchor": "ex-6-27",
+    "title": "the logistic Hessian at three random points",
+    "setup": "import numpy as np",
+    "code": "rng = np.random.default_rng(0)\nX = rng.normal(size=(100, 3))    # 100 points\nsig = lambda u: 1 / (1 + np.exp(-u))\nfor w in rng.normal(size=(3, 3)):\n    p = sig(X @ w)\n    H = (X.T * (p * (1 - p))) @ X  # X^T D X\n    print(np.linalg.eigvalsh(H).round(2))",
+    "output": "[10.66 15.06 17.55]\n[ 1.56  8.8  10.39]\n[18.55 21.67 27.39]"
+  },
+  "kappa-steps": {
+    "after": "ex-6-28",
+    "title": "Steps against the condition number",
+    "setup": "import numpy as np",
+    "code": "def steps_needed(kappa):\n    x = np.array([1.0, 10.0])\n    h = np.array([kappa, 1.0])         # Hessian diag(kappa, 1); kappa = 10 is Example 6.28\n    t = 0\n    while abs(x[1]) > 1e-5:            # the flat coordinate, 10, shrunk a million-fold\n        x = x - (1 / kappa) * h * x     # eta = 1 / lambda_max\n        t += 1\n    return t\nkappas = [2, 5, 10, 20, 50, 100, 200, 500, 1000]\nsteps = [steps_needed(k) for k in kappas]\nfor k, s in zip(kappas, steps):\n    print(f\"kappa = {k:4}: {s:5} steps, {s / k:.1f} per unit of kappa\")",
+    "output": "recorded: see ../recorded/kappa_steps.json"
+  }
+}

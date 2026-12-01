@@ -1,0 +1,59 @@
+{
+  "_about": "Chapter 3 code of Computational Optimization for AI, as the pages show it (code and setup). The book's tests run every snippet.",
+  "matvec-rows": {
+    "anchor": "ex-3-6",
+    "title": "the row view and the column view of Example 3.6",
+    "setup": "import numpy as np",
+    "code": "A = np.array([[1, -1, 2], [0, 3, 1]])\nx = np.array([2, 1, 0])\nrows = np.array([A[i] @ x for i in range(2)])\ncols = sum(x[j] * A[:, j] for j in range(3))\nprint(rows)          # row view\nprint(cols)          # column view\nprint(A @ x)",
+    "output": "[1 3]\n[1 3]\n[1 3]"
+  },
+  "anisotropic-gd": {
+    "after": "tab-3-1",
+    "title": "One step size or one per coordinate",
+    "setup": "import numpy as np",
+    "code": "f = lambda x: 50 * x[0] ** 2 + 0.5 * x[1] ** 2\ngrad = lambda x: np.array([100 * x[0], x[1]])\nsteps = {\"scalar\": 0.015, \"per-coordinate\": np.array([0.015, 0.5])}\nvals = {}\nfor name, eta in steps.items():\n    x = np.array([1.0, 10.0])\n    vals[name] = [f(x)]\n    for k in range(30):\n        x = x - eta * grad(x)              # eta * grad is entrywise\n        vals[name].append(f(x))\n    v = vals[name]\n    print(f\"{name:15} f = {v[0]:.2f}, {v[1]:.2f}, {v[2]:.2f}, ...  after 30 steps {v[30]:.3g}\")",
+    "output": "recorded: see ../recorded/anisotropic_gd.json"
+  },
+  "matmul-loops": {
+    "anchor": "ex-3-12",
+    "title": "the triple loop and A @ B",
+    "setup": "import numpy as np",
+    "code": "A = np.array([[1, 2], [3, 4]])\nB = np.array([[5, 6], [0, 7]])\nC = np.zeros((2, 2))\nfor i in range(2):\n    for j in range(2):\n        for k in range(2):\n            C[i, j] += A[i, k] * B[k, j]\nprint(C)\nprint(A @ B)",
+    "output": "[[ 5. 20.]\n [15. 46.]]\n[[ 5 20]\n [15 46]]"
+  },
+  "chain-order": {
+    "after": "ex-3-18",
+    "title": "Same product, two orders",
+    "setup": "import numpy as np\nimport timeit",
+    "code": "rng = np.random.default_rng(0)\nA = rng.normal(size=(10, 1000))\nB = rng.normal(size=(1000, 5))\nC = rng.normal(size=(5, 50))\nmults = {\"(AB)C\": 10 * 1000 * 5 + 10 * 5 * 50, \"A(BC)\": 1000 * 5 * 50 + 10 * 1000 * 50}\nruns = {\"(AB)C\": lambda: (A @ B) @ C, \"A(BC)\": lambda: A @ (B @ C)}\ntimes = {}\nfor name, run in runs.items():\n    times[name] = min(timeit.repeat(run, number=2000, repeat=7)) / 2000 * 1e6   # microseconds\n    print(f\"{name}: {mults[name]:>7,} multiplications, {times[name]:6.1f} microseconds\")\nprint(\"same matrix:\", np.allclose((A @ B) @ C, A @ (B @ C)))",
+    "output": "recorded: see ../recorded/chain_order.json"
+  },
+  "ratings-pqt": {
+    "anchor": "ex-3-19",
+    "title": "all predicted ratings at once",
+    "setup": "import numpy as np",
+    "code": "P = np.array([[1.0, 0.0],  # 3 users, k = 2\n              [0.0, 1.0],\n              [0.5, 0.5]])\nQ = np.array([[5.0, 1.0],  # 4 movies\n              [1.0, 5.0],\n              [3.0, 3.0],\n              [4.0, 0.0]])\nR = P @ Q.T                # all 3 x 4\nprint(R)",
+    "output": "[[5. 1. 3. 4.]\n [1. 5. 3. 0.]\n [3. 3. 3. 2.]]"
+  },
+  "attention-scores": {
+    "anchor": "ex-3-20",
+    "title": "attention for three words (our own numbers)",
+    "setup": "import numpy as np",
+    "code": "Q = np.array([[1., 0.], [0., 1.], [1., 1.]])\nK = Q                      # keys = queries\nV = np.array([[1., 0.], [0., 1.], [2., 2.]])\nS = Q @ K.T                # all 3 x 3 scores\nE = np.exp(S)              # softmax, by row\nW = E / E.sum(axis=1, keepdims=True)\nprint(S)\nprint((W @ V).round(2))",
+    "output": "[[1. 0. 1.]\n [0. 1. 1.]\n [1. 1. 2.]]\n[[1.27 1.  ]\n [1.   1.27]\n [1.36 1.36]]"
+  },
+  "entrywise-norms": {
+    "anchor": "ex-3-25",
+    "title": "the three entrywise norms of Example 3.25",
+    "setup": "import numpy as np",
+    "code": "A = np.array([[1, -2, 0], [3, -4, 5]])\nprint(np.linalg.norm(A))     # Frobenius\nprint(np.abs(A).sum())       # entrywise l1\nprint(np.abs(A).max())       # max norm\n# careful: np.linalg.norm(A, 1) is another\n# norm (the largest column sum, here 6)",
+    "output": "7.416198487095663\n15\n5"
+  },
+  "bias-broadcast": {
+    "anchor": "ex-3-28",
+    "title": "adding a bias by broadcasting",
+    "setup": "import numpy as np",
+    "code": "A = np.arange(12.0).reshape(4, 3)  # 4 x 3\nb = np.array([10.0, 20.0, 30.0])   # (3,)\nprint((A + b).shape)\nprint(A + b)",
+    "output": "(4, 3)\n[[10. 21. 32.]\n [13. 24. 35.]\n [16. 27. 38.]\n [19. 30. 41.]]"
+  }
+}

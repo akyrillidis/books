@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 4: Matrix inverse and eigendecomposition · Computational Optimization for AI</title>
+  <meta name="description" content="Chapter 4 of Computational Optimization for AI by Anastasios Kyrillidis (COMP 282, Rice University)." />
+  <meta property="og:title" content="Chapter 4: Matrix inverse and eigendecomposition · Computational Optimization for AI" />
+  <meta property="og:description" content="Chapter 4 of Computational Optimization for AI by Anastasios Kyrillidis (COMP 282, Rice University)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#chapter-article">Skip to chapter text</a>
+
+  <header class="bp-bar">
+    <div class="bp-bar-inner">
+      <div class="bp-brand">
+        <a class="bp-tag" href="https://akyrillidis.github.io/" aria-label="Anastasios Kyrillidis, home page">AK</a>
+        <a href="../../index.html">Books</a>
+        <span>/</span>
+        <a href="../index.html">Computational Optimization for AI</a>
+      </div>
+      <nav class="bp-nav" aria-label="Chapter bar">
+        <a href="../index.html#chapters">Syllabus</a>
+        <a href="#sec-4-1" aria-current="page" data-current-section>Section 4.1</a>
+        <a href="https://github.com/akyrillidis/books/issues/new?template=errata.yml&amp;edition=Web+edition&amp;where=Section+4.1&amp;title=%5BErrata%5D+Section+4.1" data-errata-link>Report an error</a>
+        <button type="button" class="search-trigger" data-open-search aria-label="Search chapter items (Cmd+K or /)">
+          Search <kbd>⌘K</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="search-backdrop" id="chapter-search" data-search hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+    <div class="search-modal">
+      <div class="search-header">
+        <label id="search-dialog-title" class="search-label" for="search-input">Jump to section, definition, theorem, example, figure, table, or workbench</label>
+        <button type="button" class="search-close" data-close-search aria-label="Close search">Esc</button>
+      </div>
+      <input id="search-input" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Filter by number or title..." />
+      <ul class="search-results" data-search-results role="listbox" aria-label="Matching chapter items"></ul>
+    </div>
+  </div>
+
+  <div class="workbench-layout workbench-flow-layout">
+    <div class="wb-toc-rail">
+      <button type="button" class="wb-toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="wb-toc-nav">
+        <span>Contents</span>
+        <span class="wb-toc-caret" aria-hidden="true"></span>
+      </button>
+      <nav id="wb-toc-nav" class="wb-toc math-scope" aria-label="Chapter 4 sections">
+        <p class="wb-toc-title">Ch. 4 · Index</p>
+        <ul>
+          <li>
+            <a class="wb-toc-sec" href="#sec-4-1" aria-current="location">4.1 The Matrix Inverse and the Solution to \(\mathbf{A}\mathbf{x} = \mathbf{b}\)</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-4-1-1">4.1.1 Defining the Inverse (square matrix)</a></li>
+              <li><a href="#sec-4-1-2">4.1.2 Interlude: The Determinant of a Matrix</a></li>
+              <li><a href="#sec-4-1-3">4.1.3 Geometric Interpretation: Volume and Orientation</a></li>
+              <li><a href="#sec-4-1-4">4.1.4 The Critical Case: A Determinant of Zero</a></li>
+              <li><a href="#sec-4-1-5">4.1.5 A Special Case: The Closed-Form Inverse of a 2x2 Matrix</a></li>
+              <li><a href="#sec-4-1-6">4.1.6 Going back to \(\mathbf{A} \mathbf{x} = \mathbf{b}\)</a></li>
+              <li><a href="#sec-4-1-7">4.1.7 More Conditions for Invertibility: Rank and Linear Independence</a></li>
+              <li><a href="#sec-4-1-8">4.1.8 Beyond Square Matrices</a></li>
+              <li><a href="#sec-4-1-9">4.1.9 Invertibility conditions</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-4-2">4.2 Methods for Computing the Matrix Inverse</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-4-2-1">4.2.1 Known Method to Solve Systems of Linear Equations</a></li>
+              <li><a href="#sec-4-2-2">4.2.2 The Perils of Inversion: Numerical Instability</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-4-3">4.3 Eigenvalues and Eigenvectors</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-4-3-1">4.3.1 From Eigenvectors to Eigendecomposition</a></li>
+              <li><a href="#sec-4-3-2">4.3.2 Inversion and Complexity via Eigendecomposition</a></li>
+              <li><a href="#sec-4-3-3">4.3.3 Geometric Interpretation: A Change of Coordinate System</a></li>
+              <li><a href="#sec-4-3-4">4.3.4 Examples of Eigendecomposition</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-4-4">4.4 Orthogonal and Orthonormal Sets</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-4-4-1">4.4.1 Orthogonal vs. Orthonormal Vectors</a></li>
+              <li><a href="#sec-4-4-2">4.4.2 The Orthonormal Matrix (Officially Called the “Orthogonal Matrix”)</a></li>
+              <li><a href="#sec-4-4-3">4.4.3 Geometric Properties and Energy Preservation</a></li>
+              <li><a href="#sec-4-4-4">4.4.4 The Special Case: Eigendecomposition of Symmetric Matrices</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-4-5">4.5 A Deeper Look: EVD as a Sum of Outer Products</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-4-5-1">4.5.1 The Building Blocks: Rank-1 Eigenvector Matrices</a></li>
+              <li><a href="#sec-4-5-2">4.5.2 Orthogonality of the Building Blocks</a></li>
+              <li><a href="#sec-4-5-3">4.5.3 From Rank-1 Sums to Full Rank</a></li>
+              <li><a href="#sec-4-5-4">4.5.4 The Impact of Zero Eigenvalues and the Condensed EVD</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-4-6">4.6 Eigendecomposition in Action: PCA</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-4-6-1">4.6.1 The Core Idea: Finding the Axes of Maximum Variance</a></li>
+              <li><a href="#sec-4-6-2">4.6.2 PCA Formalization</a></li>
+              <li><a href="#sec-4-6-3">4.6.3 The Solution: Eigendecomposition Emerges</a></li>
+              <li><a href="#sec-4-6-4">4.6.4 The Solution Revealed by Spectral Decomposition</a></li>
+              <li><a href="#sec-4-6-5">4.6.5 The Betting Game Analogy</a></li>
+              <li><a href="#sec-4-6-6">4.6.6 Finding Subsequent Components</a></li>
+              <li><a href="#sec-4-6-7">4.6.7 The PCA “meta”-algorithm: A Step-by-Step Implementation</a></li>
+              <li><a href="#sec-4-6-8">4.6.8 Computational Complexity of PCA</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="wb-toc-sec" href="#sec-4-7">4.7 Eigendecomposition in Action: Linear Systems</a>
+            <ul class="wb-toc-sub">
+              <li><a href="#sec-4-7-1">4.7.1 The Moore-Penrose Pseudoinverse: A General Solution</a></li>
+            </ul>
+          </li>
+          <li><a class="wb-toc-sec" href="#sec-4-exercises">Exercises</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="chapter-article" class="wb-flow-main">
+      <article class="book-text wb-flow-grid" data-katex-macros="{&quot;\\abs&quot;: &quot;\\lvert#1\\rvert&quot;, &quot;\\argmin&quot;: &quot;\\mathop{\\mathrm{argmin}}&quot;, &quot;\\horzbar&quot;: &quot;\\rule[.5ex]{2.5ex}{0.5pt}&quot;, &quot;\\inprod&quot;: &quot;\\langle#1\\rangle&quot;, &quot;\\norm&quot;: &quot;\\lVert#1\\rVert&quot;, &quot;\\tr&quot;: &quot;\\operatorname{tr}&quot;, &quot;\\vertbar&quot;: &quot;\\rule[-1ex]{0.5pt}{2.5ex}&quot;}">
+        <div class="flow-prose flow-prose-first" style="--prose-row: 1">
+<header class="wb-chap-header" data-ui>
+  <span class="bp-code-label">Chapter 4 · PDF Pages 117-149</span>
+  <h1>Matrix inverse and eigendecomposition</h1>
+  <p class="wb-preview-note">The whole book is also in <a href="../computational-optimization-for-ai.pdf">the PDF</a>.</p>
+</header>
+
+<div class="book-abstract">
+<p>This chapter introduces two of the most powerful concepts in advanced linear algebra: the matrix inverse and the eigendecomposition. We begin by tackling the fundamental problem of solving a system of linear equations, <span class="math-nowrap">\(\mathbf{A}\mathbf{x} = \mathbf{b}\),</span> which naturally leads to the definition of the matrix inverse as the operator that “undoes” a linear transformation. We establish the conditions for a matrix to be invertible, introducing the concept of matrix rank as a measure of linear independence. We then introduce the main topic, eigendecomposition, with a brief but essential interlude on the geometry of orthogonal matrices. We thoroughly explore the geometric implications of different eigenvalue structures and conclude by demonstrating the power of these concepts in two key applications: solving linear systems and the foundational AI technique of Principal Component Analysis (PCA).</p>
+</div>
+
+<p class="book-keywords"><span class="kw-label" data-ui>Keywords.</span> Matrix Inverse | Linear Systems | Rank | Full Rank | Singular Matrix | Orthogonal Matrix | Eigenvalue | Eigenvector | Eigendecomposition | Spectral Theorem | Principal Component Analysis (PCA)</p>
+
+<h2 id="sec-4-1" data-title="The Matrix Inverse and the Solution to Ax = b"><span class="sec-num" data-ui>4.1</span> The Matrix Inverse and the Solution to \(\mathbf{A}\mathbf{x} = \mathbf{b}\)</h2>
+
+<p>A central problem in science and engineering is to solve a system of linear equations. In matrix notation, this is expressed as <span class="math-nowrap">\(\mathbf{A}\mathbf{x} = \mathbf{b}\).</span> Here, we can view the matrix \(\mathbf{A} \in \mathbb{R}^{m \times p}\) as a linear transformation that maps an unknown vector \(\mathbf{x} \in \mathbb{R}^p\) to a known output vector <span class="math-nowrap">\(\mathbf{b} \in \mathbb{R}^m\).</span> The core question is: given the transformation \(\mathbf{A}\) and the output <span class="math-nowrap">\(\mathbf{b}\),</span> can we uniquely determine the input <span class="math-nowrap">\(\mathbf{x}\)?</span></p>
+
+<p>This is akin to asking if we can reverse, or “undo,” the transformation represented by <span class="math-nowrap">\(\mathbf{A}\).</span> The operator that achieves this reversal is the <em>matrix (pseudo)inverse</em>.</p>
+
+<h3 id="sec-4-1-1" data-title="Defining the Inverse (square matrix)"><span class="sec-num" data-ui>4.1.1</span> Defining the Inverse (square matrix)</h3>
+
+<p>Just as the inverse of a scalar number \(a\) is \(a^{-1}\) such that <span class="math-nowrap">\(a \cdot a^{-1} = 1\),</span> the inverse of a square matrix <span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{p \times p}\),</span> denoted <span class="math-nowrap">\(\mathbf{A}^{-1} \in \mathbb{R}^{p \times p}\),</span> is a matrix that, when multiplied by <span class="math-nowrap">\(\mathbf{A}\),</span> yields the identity matrix <span class="math-nowrap">\(\mathbf{I}\).</span></p>
+
+<div class="book-env book-definition" id="def-4-1" data-env-kind="Definition" data-env-num="4.1" data-env-title="Matrix Inverse">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 4.1</span> (Matrix Inverse).</strong> A square matrix \(\mathbf{A} \in \mathbb{R}^{p \times p}\) is said to be <strong>invertible</strong> (or <strong>non-singular</strong>) if there exists a matrix \(\mathbf{A}^{-1} \in \mathbb{R}^{p \times p}\) such that:</p>
+  \[ \mathbf{A}\mathbf{A}^{-1} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}_p. \]
+  <p>The matrix \(\mathbf{A}^{-1}\) is called the inverse of <span class="math-nowrap">\(\mathbf{A}\).</span></p>
+</div>
+
+<p>Before we continue though, an interlude to remember some material from linear algebra.</p>
+
+<div class="book-inftybar" role="separator" aria-hidden="true" data-ui><span class="inftybar-rule"></span><span class="inftybar-sym">&infin;</span><span class="inftybar-rule"></span></div>
+
+<h3 id="sec-4-1-2" data-title="Interlude: The Determinant of a Matrix"><span class="sec-num" data-ui>4.1.2</span> Interlude: The Determinant of a Matrix</h3>
+
+<p>The determinant of a matrix provides a more nuanced, geometric measure of how a <em>square</em> matrix transforms space. It is a single scalar value that encapsulates two critical pieces of information: the volume scaling factor of the transformation and its effect on the orientation of space.</p>
+
+<div class="book-env book-definition" id="def-4-2" data-env-kind="Definition" data-env-num="4.2" data-env-title="Determinant">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 4.2</span> (Determinant).</strong> The determinant of a square matrix <span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{p \times p}\),</span> denoted \(\det(\mathbf{A})\) or <span class="math-nowrap">\(|\mathbf{A}|\),</span> is a scalar value computed from its elements. While the general recursive formula (Laplace expansion) is complex, the results for small matrices are straightforward:</p>
+  <ul>
+  <li>For a \(1 \times 1\) matrix <span class="math-nowrap">\(\mathbf{A} = [a]\),</span> <span class="math-nowrap">\(\det(\mathbf{A}) = a\).</span></li>
+  <li>For a \(2 \times 2\) matrix <span class="math-nowrap">\(\mathbf{A} = \left[\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\right]\),</span> <span class="math-nowrap">\(\det(\mathbf{A}) = ad - bc\).</span></li>
+  <li>For a \(3 \times 3\) matrix, the formula involves a sum of six products of its elements.</li>
+</ul>
+  <p>A fundamental property is that the determinant of a matrix is equal to the product of all its eigenvalues; what is an eigenvalue? One of the topics of this chapter! Stay tuned :)!</p>
+</div>
+
+<h3 id="sec-4-1-3" data-title="Geometric Interpretation: Volume and Orientation"><span class="sec-num" data-ui>4.1.3</span> Geometric Interpretation: Volume and Orientation</h3>
+
+<p>Imagine the standard unit vectors in <span class="math-nowrap">\(\mathbb{R}^p\).</span> These vectors form a “unit box” (a square in 2D, a cube in 3D) with a volume of 1. When we apply the transformation matrix \(\mathbf{A}\) to every point in this box, it gets mapped to a new shape: a parallelepiped (a parallelogram in 2D) spanned by the columns of <span class="math-nowrap">\(\mathbf{A}\).</span></p>
+
+<p><em>Volume Scaling Factor:</em> The absolute value of the determinant, <span class="math-nowrap">\(|\det(\mathbf{A})|\),</span> is the volume of this new parallelepiped. It tells us how much the transformation scales, stretches, or squashes space.</p>
+
+<ul>
+  <li>If <span class="math-nowrap">\(|\det(\mathbf{A})| &gt; 1\),</span> the transformation expands volume.</li>
+  <li>If <span class="math-nowrap">\(|\det(\mathbf{A})| &lt; 1\),</span> the transformation contracts volume.</li>
+  <li>If <span class="math-nowrap">\(|\det(\mathbf{A})| = 1\),</span> the transformation is volume-preserving (like a pure rotation).</li>
+</ul>
+
+<p><em>Orientation:</em> The sign of the determinant tells us whether the transformation preserves the “handedness” or orientation of space.</p>
+
+<ul>
+  <li>If <span class="math-nowrap">\(\det(\mathbf{A}) &gt; 0\),</span> the orientation is preserved. In 2D, if you curl your fingers from the first basis vector to the second in a counter-clockwise motion, their transformed versions will also maintain a counter-clockwise relationship.</li>
+  <li>If <span class="math-nowrap">\(\det(\mathbf{A}) &lt; 0\),</span> the orientation is flipped. The transformation includes a reflection, like looking in a mirror. A counter-clockwise system becomes a clockwise one.</li>
+</ul>
+
+<h3 id="sec-4-1-4" data-title="The Critical Case: A Determinant of Zero"><span class="sec-num" data-ui>4.1.4</span> The Critical Case: A Determinant of Zero</h3>
+
+<p>The most important geometric insight comes when <span class="math-nowrap">\(\det(\mathbf{A}) = 0\).</span></p>
+
+<p>This means the volume of the transformed parallelepiped is zero. This can only happen if the column vectors of \(\mathbf{A}\) are linearly dependent. When the vectors are linearly dependent, they do not span the full \(p\)-dimensional space; instead, they lie on a lower-dimensional subspace (e.g., three vectors in 3D lying on the same plane, or two vectors in 2D lying on the same line).</p>
+
+<p>Geometrically, a determinant of zero means the transformation \(\mathbf{A}\) squashes the entire space into a lower-dimensional subspace. For instance, a \(3 \times 3\) matrix with a zero determinant maps the entire 3D space onto a plane or a line. This “collapse” of a dimension is an irreversible, lossy process. You cannot uniquely determine which 3D point was mapped to a given point on the plane, just as you cannot know the depth of an object from its 2D shadow.</p>
+
+<figure class="book-figure" id="fig-4-1" data-title="The effect of a singular matrix with det(A)=0.">
+  <img src="../../assets/figures/ch4/fig-4-1.svg" alt="Figure 4.1: The effect of a singular matrix with det(A)=0." />
+  <figcaption>
+    <strong data-ui>Figure 4.1:</strong> The effect of a singular matrix with <span class="math-nowrap">\(\det(\mathbf{A})=0\).</span> The matrix maps the two independent basis vectors \(\mathbf{e}_1\) and \(\mathbf{e}_2\) to the same line. As a result, the entire 2D unit square is collapsed onto a 1D line segment, and its area becomes zero.
+  </figcaption>
+</figure>
+
+<p>An example of such a collapse is shown in Figure <a class="book-ref" href="#fig-4-1">4.1</a>, where a singular matrix transforms a 2D space (a square) into a 1D space (a line segment). This provides the crucial geometric intuition behind the link between the determinant and invertibility:</p>
+
+<ul>
+  <li>If <span class="math-nowrap">\(\det(\mathbf{A}) \neq 0\),</span> the transformation maps the entire space \(\mathbb{R}^p\) back onto itself without collapse. The mapping is one-to-one, and therefore an inverse transformation exists.</li>
+  <li>If <span class="math-nowrap">\(\det(\mathbf{A}) = 0\),</span> the transformation collapses the space. The mapping is many-to-one, and it is impossible to uniquely reverse it. The matrix is singular, and no inverse exists.</li>
+</ul>
+
+<div class="book-inftybar" role="separator" aria-hidden="true" data-ui><span class="inftybar-rule"></span><span class="inftybar-sym">&infin;</span><span class="inftybar-rule"></span></div>
+
+<p>Going back to our “story”:</p>
+
+<h3 id="sec-4-1-5" data-title="A Special Case: The Closed-Form Inverse of a 2x2 Matrix"><span class="sec-num" data-ui>4.1.5</span> A Special Case: The Closed-Form Inverse of a 2x2 Matrix</h3>
+
+<p>While finding the inverse of a large matrix requires sophisticated numerical algorithms, for the simple and common case of a \(2 \times 2\) matrix, an elegant closed-form solution exists. This is a situation analogous to finding the roots of a univariate quadratic function. Instead of relying on iterative optimization methods to search for a solution, we have a direct formula that provides the exact answer with absolute accuracy.</p>
+
+<p>For a general \(2 \times 2\) matrix <span class="math-nowrap">\(\mathbf{A} = \left[\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\right]\),</span> its inverse is given by the formula:</p>
+
+\[ \mathbf{A}^{-1} = \frac{1}{ad-bc} \begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix} = \frac{1}{\det(\mathbf{A})} \begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix} \]
+
+<p>This formula also makes it explicitly clear why the inverse only exists if the determinant is non-zero; a zero determinant would lead to division by zero, rendering the operation undefined.</p>
+
+<p>This direct analytical solution is a powerful tool for small-scale problems and theoretical derivations. For larger matrices, however, such simple formulas do not exist, and we must rely on more general computational methods, many of which are themselves rooted in optimization.</p>
+
+<p>Equipped with this expression, to make the concept of an inverse concrete, let’s verify the relationship \(\mathbf{A}\mathbf{A}^{-1} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}\) with specific examples.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 2">
+<div class="book-env station-anchor book-example" id="ex-4-1" data-env-kind="Example" data-env-num="4.1" data-env-title="The 2x2 Case">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.1</span> (The 2x2 Case).</strong> Consider the following \(2 \times 2\) matrix:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 4 &amp; 7 \\ 2 &amp; 6 \end{bmatrix} \]
+  <p>A matrix is invertible if its determinant is non-zero. For a \(2 \times 2\) matrix <span class="math-nowrap">\(\left[\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\right]\),</span> the determinant is <span class="math-nowrap">\(ad-bc\).</span> Here, <span class="math-nowrap">\(\det(\mathbf{A}) = (4)(6) - (7)(2) = 24 - 14 = 10\).</span> Since <span class="math-nowrap">\(10 \neq 0\),</span> the matrix is invertible.</p>
+  <p>Applying the \(2 \times 2\) inverse formula to our matrix <span class="math-nowrap">\(\mathbf{A}\):</span></p>
+  \[ \mathbf{A}^{-1} = \frac{1}{10} \begin{bmatrix} 6 &amp; -7 \\ -2 &amp; 4 \end{bmatrix} = \begin{bmatrix} 0.6 &amp; -0.7 \\ -0.2 &amp; 0.4 \end{bmatrix} \]
+  <p>Now, we verify the inverse property by computing both products.</p>
+  <p><em>First, we check <span class="math-nowrap">\(\mathbf{A}\mathbf{A}^{-1}\):</span></em></p>
+  \[ \begin{aligned}
+\mathbf{A}\mathbf{A}^{-1} &amp;= \begin{bmatrix} 4 &amp; 7 \\ 2 &amp; 6 \end{bmatrix} \begin{bmatrix} 0.6 &amp; -0.7 \\ -0.2 &amp; 0.4 \end{bmatrix} \\
+&amp;= \begin{bmatrix} (4)(0.6) + (7)(-0.2) &amp; (4)(-0.7) + (7)(0.4) \\ (2)(0.6) + (6)(-0.2) &amp; (2)(-0.7) + (6)(0.4) \end{bmatrix} \\
+&amp;= \begin{bmatrix} 2.4 - 1.4 &amp; -2.8 + 2.8 \\ 1.2 - 1.2 &amp; -1.4 + 2.4 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} = \mathbf{I}_2.
+\end{aligned} \]
+  <p><em>Next, we check <span class="math-nowrap">\(\mathbf{A}^{-1}\mathbf{A}\):</span></em></p>
+  \[ \begin{aligned}
+\mathbf{A}^{-1}\mathbf{A} &amp;= \begin{bmatrix} 0.6 &amp; -0.7 \\ -0.2 &amp; 0.4 \end{bmatrix} \begin{bmatrix} 4 &amp; 7 \\ 2 &amp; 6 \end{bmatrix} \\
+&amp;= \begin{bmatrix} (0.6)(4) + (-0.7)(2) &amp; (0.6)(7) + (-0.7)(6) \\ (-0.2)(4) + (0.4)(2) &amp; (-0.2)(7) + (0.4)(6) \end{bmatrix} \\
+&amp;= \begin{bmatrix} 2.4 - 1.4 &amp; 4.2 - 4.2 \\ -0.8 + 0.8 &amp; -1.4 + 2.4 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} = \mathbf{I}_2.
+\end{aligned} \]
+  <p>Both products yield the \(2 \times 2\) identity matrix, confirming that we have found the correct inverse.</p>
+</div>
+</div>
+
+<aside id="station-inverse-2x2" class="wb-station" style="--wb-row: 2 / 3" data-station data-anchor="ex-4-1" data-station-label="Example 4.1" data-station-title="the 2 x 2 inverse formula of Example 4.1" data-ui aria-label="Workbench · Example 4.1: 2x2 matrix inverse">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-4-1">Example 4.1</a>
+    </div>
+    <div data-codebox data-snippet-id="inverse-2x2" aria-label="Closed-form 2x2 matrix inverse code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">the 2 x 2 inverse formula of Example 4.1</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="inverse-2x2"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="inverse-2x2" aria-label="Copy 2x2 inverse code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="inverse-2x2"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>A = np.array([[4.0, 7.0], [2.0, 6.0]])</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>det = A[0, 0] * A[1, 1] - A[0, 1] * A[1, 0]</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>inv = np.array([[A[1, 1], -A[0, 1]],</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>                [-A[1, 0], A[0, 0]]]) / det</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>print(det)</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>print(inv)</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>print(np.allclose(inv, np.linalg.inv(A)))</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>print(np.allclose(A @ inv, np.eye(2)))</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="inverse-2x2">10.0
+[[ 0.6 -0.7]
+ [-0.2  0.4]]
+True
+True</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 3">
+<div class="book-env book-example" id="ex-4-2" data-env-kind="Example" data-env-num="4.2" data-env-title="The 3x3 Case">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.2</span> (The 3x3 Case).</strong> Consider the following \(3 \times 3\) matrix:</p>
+  \[ \mathbf{B} = \begin{bmatrix} 1 &amp; 3 &amp; 3 \\ 1 &amp; 4 &amp; 3 \\ 1 &amp; 3 &amp; 4 \end{bmatrix} \]
+  <p>While the formula for a \(3 \times 3\) inverse is more complex and beyond the scope of this course to derive, here we are given its inverse and verify the property. The inverse of \(\mathbf{B}\) is:</p>
+  \[ \mathbf{B}^{-1} = \begin{bmatrix} 7 &amp; -3 &amp; -3 \\ -1 &amp; 1 &amp; 0 \\ -1 &amp; 0 &amp; 1 \end{bmatrix} \]
+  <p>Let’s verify that <span class="math-nowrap">\(\mathbf{B}\mathbf{B}^{-1} = \mathbf{I}_3\).</span> We compute the element at position \((i,j)\) by taking the inner product of the <span class="math-nowrap">\(i\)-th</span> row of \(\mathbf{B}\) and the <span class="math-nowrap">\(j\)-th</span> column of <span class="math-nowrap">\(\mathbf{B}^{-1}\).</span></p>
+  <ul>
+  <li><em>Element (1,1):</em>  <span class="math-nowrap">\(7 - 3 - 3 = 1\).</span></li>
+  <li><em>Element (1,2):</em>  <span class="math-nowrap">\(-3 + 3 + 0 = 0\).</span></li>
+  <li><em>Element (1,3):</em> <span class="math-nowrap">\(-3 + 0 + 3 = 0\).</span></li>
+  <li><em>Element (2,1):</em> <span class="math-nowrap">\(7 - 4 - 3 = 0\).</span></li>
+  <li><em>Element (2,2):</em> <span class="math-nowrap">\(-3 + 4 + 0 = 1\).</span></li>
+  <li><em>Element (2,3):</em> <span class="math-nowrap">\(-3 + 0 + 3 = 0\).</span></li>
+  <li><em>Element (3,1):</em> <span class="math-nowrap">\(7 - 3 - 4 = 0\).</span></li>
+  <li><em>Element (3,2):</em> <span class="math-nowrap">\(-3 + 3 + 0 = 0\).</span></li>
+  <li><em>Element (3,3):</em> <span class="math-nowrap">\(-3 + 0 + 4 = 1\).</span></li>
+</ul>
+  <p>Assembling these results gives:</p>
+  \[ \mathbf{B}\mathbf{B}^{-1} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} = \mathbf{I}_3. \]
+  <p>A similar calculation would show that \(\mathbf{B}^{-1}\mathbf{B} = \mathbf{I}_3\) as well, thus verifying the inverse property for this \(3 \times 3\) case.</p>
+</div>
+
+<div class="book-env book-example" id="ex-4-3" data-env-kind="Example" data-env-num="4.3" data-env-title="The Trivial Case: Inverting a Diagonal Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.3</span> (The Trivial Case: Inverting a Diagonal Matrix).</strong> While inverting general matrices requires complex algorithms, the inverse of a diagonal matrix is remarkably simple to compute, provided it exists.</p>
+  <p>Consider the diagonal matrix:</p>
+  \[ \boldsymbol{\Lambda} = \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 5 &amp; 0 \\ 0 &amp; 0 &amp; -4 \end{bmatrix} \]
+  <p>A diagonal matrix is invertible if and only if all of its diagonal entries are non-zero. If this condition holds, its inverse is simply the diagonal matrix containing the reciprocals of the original diagonal entries. Therefore, the inverse of \(\boldsymbol{\Lambda}\) is:</p>
+  \[ \boldsymbol{\Lambda}^{-1} = \begin{bmatrix} 1/2 &amp; 0 &amp; 0 \\ 0 &amp; 1/5 &amp; 0 \\ 0 &amp; 0 &amp; -1/4 \end{bmatrix} = \begin{bmatrix} 0.5 &amp; 0 &amp; 0 \\ 0 &amp; 0.2 &amp; 0 \\ 0 &amp; 0 &amp; -0.25 \end{bmatrix} \]
+  <p>Let’s verify the property <span class="math-nowrap">\(\boldsymbol{\Lambda}\boldsymbol{\Lambda}^{-1} = \mathbf{I}_3\):</span></p>
+  \[ \begin{aligned}
+\boldsymbol{\Lambda}\boldsymbol{\Lambda}^{-1} &amp;= \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 5 &amp; 0 \\ 0 &amp; 0 &amp; -4 \end{bmatrix} \begin{bmatrix} 0.5 &amp; 0 &amp; 0 \\ 0 &amp; 0.2 &amp; 0 \\ 0 &amp; 0 &amp; -0.25 \end{bmatrix} \\
+&amp;= \begin{bmatrix} (2)(0.5) &amp; 0 &amp; 0 \\ 0 &amp; (5)(0.2) &amp; 0 \\ 0 &amp; 0 &amp; (-4)(-0.25) \end{bmatrix} \\
+&amp;= \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} = \mathbf{I}_3.
+\end{aligned} \]
+  <p>The structure of diagonal matrices makes this possible. When multiplying two diagonal matrices, the resulting matrix is also diagonal, and its diagonal entries are simply the products of the corresponding diagonal entries from the original matrices. For the inverse, this product is always <span class="math-nowrap">\(d_{ii} \times (1/d_{ii}) = 1\).</span></p>
+</div>
+
+<h3 id="sec-4-1-6" data-title="Going back to A x = b"><span class="sec-num" data-ui>4.1.6</span> Going back to \(\mathbf{A} \mathbf{x} = \mathbf{b}\)</h3>
+
+<p>If such an inverse exists and we have access to it, we can solve the system \(\mathbf{A}\mathbf{x} = \mathbf{b}\) directly! (<em>Remember, inverses exist only for square matrices!</em>) No optimization, no iterative methods! By pre-multiplying both sides of the equation by <span class="math-nowrap">\(\mathbf{A}^{-1}\),</span> we get:</p>
+
+\[ \begin{aligned}
+\mathbf{A}^{-1}(\mathbf{A}\mathbf{x}) &amp;= \mathbf{A}^{-1}\mathbf{b} \\
+(\mathbf{A}^{-1}\mathbf{A})\mathbf{x} &amp;= \mathbf{A}^{-1}\mathbf{b} \\
+\mathbf{I}\mathbf{x} &amp;= \mathbf{A}^{-1}\mathbf{b} \\
+\mathbf{x} &amp;= \mathbf{A}^{-1}\mathbf{b}.
+\end{aligned} \]
+
+<p>This provides a unique and elegant solution. However, this entire procedure hinges on a critical question: <em>when does the inverse of a matrix exist?</em> And, <em>how does one compute such an inverse?</em> Finally, <em>what are some alternative options and how do they compare to finding the matrix inverse?</em></p>
+
+<h3 id="sec-4-1-7" data-title="More Conditions for Invertibility: Rank and Linear Independence"><span class="sec-num" data-ui>4.1.7</span> More Conditions for Invertibility: Rank and Linear Independence</h3>
+
+<p>Not all square matrices have an inverse. For an inverse to exist, the transformation it represents must be a one-to-one mapping, meaning every input \(\mathbf{x}\) maps to a unique output <span class="math-nowrap">\(\mathbf{b}\),</span> and every output \(\mathbf{b}\) comes from exactly one input <span class="math-nowrap">\(\mathbf{x}\).</span></p>
+
+<p>From a geometric standpoint, the transformation \(\mathbf{y} = \mathbf{A}\mathbf{x}\) is a linear combination of the columns of <span class="math-nowrap">\(\mathbf{A}\).</span> For a unique solution to exist for <em>any</em> <span class="math-nowrap">\(\mathbf{b} \in \mathbb{R}^p\),</span> the columns of \(\mathbf{A}\) must be able to “reach” every point in the space <span class="math-nowrap">\(\mathbb{R}^p\).</span> This requires the columns to be <em>linearly independent</em>. If the columns were linearly dependent, they would span only a subspace (like a plane within a 3D space), and any vector \(\mathbf{b}\) outside that subspace would be unreachable, leading to no solution. Remember also the example from the determinant!</p>
+
+<p>This concept of spanning ability is formalized by the <strong>rank</strong> of a matrix.</p>
+
+<div class="book-env book-definition" id="def-4-3" data-env-kind="Definition" data-env-num="4.3" data-env-title="Rank of a Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 4.3</span> (Rank of a Matrix).</strong> The <strong>rank</strong> of a matrix <span class="math-nowrap">\(\mathbf{A}\),</span> denoted <span class="math-nowrap">\(\text{rank}(\mathbf{A})\),</span> is the maximum number of linearly independent columns (or, equivalently, rows) in <span class="math-nowrap">\(\mathbf{A}\).</span></p>
+</div>
+
+<p><em>Connections to the determinant.</em> Notice that both the rank of a matrix and its determinant can indicate whether the matrix has an inverse or not. However, each one of these quantities convey also different messages: for the case of determinant, a non-zero determinant also informs us about the type of transformation (<em>just rotation, or expansion/squeeze of the volume?</em>), but a zero-determinant does not inform us whether one or multiple spaces have collapsed (<em>does the 3D shape collapse to a 2D shape or a line? no idea!</em>). On the other hand, the rank of a matrix does not tell us anything about how the transformation looks like, but it informs us about how many subspaces we lost: if a \(p \times p\) matrix is rank-1, then the determinant is zero, but knowing that it is rank-1 means that we lost \(p-1\) subspaces.</p>
+
+<p>For a square matrix to be invertible, its columns must be able to span the entire space, which requires the matrix to have full rank. However, many practical problems, especially in AI, involve non-square matrices where the number of variables does not match the number of constraints. This is true even for problems such as linear regression:</p>
+
+<h3 id="sec-4-1-8" data-title="Beyond Square Matrices"><span class="sec-num" data-ui>4.1.8</span> Beyond Square Matrices</h3>
+
+<p><em>Case 1: Underdetermined Systems.</em> This scenario occurs when the matrix \(\mathbf{A} \in \mathbb{R}^{m \times p}\) is “fat,” meaning it has more columns than rows <span class="math-nowrap">(\(p &gt; m\)).</span> This corresponds to having more variables <span class="math-nowrap">(\(p\))</span> than equations <span class="math-nowrap">(\(m\)).</span> In AI, this is often called an overparameterized system. Example:</p>
+
+\[ \begin{bmatrix}
+A_{11} &amp; A_{12} &amp; A_{13} \\
+A_{21} &amp; A_{22} &amp; A_{23}
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\ x_2 \\ x_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+b_1 \\ b_2
+\end{bmatrix}
+\quad (m=2, p=3). \]
+
+<p>This is a <em>many-to-one</em> mapping from a higher-dimensional space <span class="math-nowrap">(\(\mathbb{R}^p\))</span> to a lower-dimensional space <span class="math-nowrap">(\(\mathbb{R}^m\)).</span> Imagine projecting 3D space onto a 2D plane. An infinite number of points in 3D can map to the same single point on the plane. Consequently, if a solution to \(\mathbf{A}\mathbf{x} = \mathbf{b}\) exists, there are generally <em>infinitely many solutions</em>, unless further constraints are imposed.</p>
+
+<div class="book-env book-example" id="ex-4-4" data-env-kind="Example" data-env-num="4.4" data-env-title="An Underdetermined System">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.4</span> (An Underdetermined System).</strong> Consider the system defined by:</p>
+  \[ \begin{bmatrix}
+1 &amp; 1 &amp; 1 \\
+0 &amp; 1 &amp; 2
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\ x_2 \\ x_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+3 \\
+4
+\end{bmatrix} \]
+  <p>This translates to the equations:</p>
+  \[ \begin{aligned}
+x_1 + x_2 + x_3 &amp;= 3 \\
+x_2 + 2x_3 &amp;= 4
+\end{aligned} \]
+  <p>From the second equation, we can express \(x_2\) in terms of <span class="math-nowrap">\(x_3\):</span> <span class="math-nowrap">\(x_2 = 4 - 2x_3\).</span> Substituting this into the first equation gives <span class="math-nowrap">\(x_1 + (4 - 2x_3) + x_3 = 3\),</span> which simplifies to <span class="math-nowrap">\(x_1 - x_3 = -1\),</span> or <span class="math-nowrap">\(x_1 = x_3 - 1\).</span></p>
+  <p>Since both \(x_1\) and \(x_2\) depend on <span class="math-nowrap">\(x_3\),</span> we can treat \(x_3\) as a free parameter, say <span class="math-nowrap">\(t\).</span> The family of solutions is then:</p>
+  \[ \mathbf{x} = \begin{bmatrix} t-1 \\ 4-2t \\ t \end{bmatrix} \]
+  <p>Let’s check two possible solutions:</p>
+  <ul>
+  <li>If <span class="math-nowrap">\(t=0\),</span> <span class="math-nowrap">\(\mathbf{x} = [-1, 4, 0]^\top\).</span> This is a valid solution.</li>
+  <li>If <span class="math-nowrap">\(t=2\),</span> <span class="math-nowrap">\(\mathbf{x} = [1, 0, 2]^\top\).</span> This is also a valid solution.</li>
+</ul>
+  <p>Since we can choose any real number for <span class="math-nowrap">\(t\),</span> there are infinitely many solutions.</p>
+</div>
+
+<p><em>Case 2: Overdetermined Systems.</em> This scenario occurs when the matrix \(\mathbf{A} \in \mathbb{R}^{m \times p}\) is “tall,” meaning it has more rows than columns <span class="math-nowrap">(\(m &gt; p\)).</span> This corresponds to having more equations (constraints) than variables <span class="math-nowrap">(\(p\)).</span> In AI, this is the standard <em>underparameterized</em> setup for regression. Example:</p>
+
+\[ \begin{bmatrix}
+A_{11} &amp; A_{12} \\
+A_{21} &amp; A_{22} \\
+A_{31} &amp; A_{32}
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\ x_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+b_1 \\ b_2 \\ b_3
+\end{bmatrix}
+\quad (m=3, p=2). \]
+
+<p>We are trying to find a linear combination of \(p\) column vectors to perfectly hit a target vector \(\mathbf{b}\) that lives in a higher-dimensional space <span class="math-nowrap">\(\mathbb{R}^m\).</span> The \(p\) columns of \(\mathbf{A}\) can span a subspace of at most \(p\) dimensions (e.g., a plane in 3D space). If the target vector \(\mathbf{b}\) does not happen to lie perfectly within this subspace, <em>no exact solution exists</em>.</p>
+
+<div class="book-env book-example" id="ex-4-5" data-env-kind="Example" data-env-num="4.5" data-env-title="An Overdetermined System">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.5</span> (An Overdetermined System).</strong> Consider the system:</p>
+  \[ \begin{bmatrix}
+1 &amp; 0 \\
+0 &amp; 1 \\
+1 &amp; 1
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\ x_2
+\end{bmatrix}
+=
+\mathbf{b} \]
+  <p>This system gives three constraints on two variables:</p>
+  \[ \begin{aligned}
+x_1 &amp;= b_1 \\
+x_2 &amp;= b_2 \\
+x_1 + x_2 &amp;= b_3
+\end{aligned} \]
+  <p>An exact solution is only possible if the target vector \(\mathbf{b}\) is consistent, meaning <span class="math-nowrap">\(b_1 + b_2 = b_3\).</span></p>
+  <ul>
+  <li>If <span class="math-nowrap">\(\mathbf{b} =[2, 3, 5]^\top\),</span> the system is consistent. The unique solution is <span class="math-nowrap">\(x_1=2, x_2=3\).</span> Geometrically, the vector \([2, 3, 5]^\top\) lies on the plane spanned by the columns of <span class="math-nowrap">\(\mathbf{A}\).</span></li>
+  <li>If <span class="math-nowrap">\(\mathbf{b} =[2, 3, 6]^\top\),</span> the system is inconsistent. The first two equations demand \(x_1=2\) and <span class="math-nowrap">\(x_2=3\),</span> but then <span class="math-nowrap">\(x_1+x_2 = 5 \neq 6\).</span> No solution can satisfy all three equations simultaneously. Geometrically, the vector \([2, 3, 6]^\top\) lies outside the plane spanned by the columns of <span class="math-nowrap">\(\mathbf{A}\).</span></li>
+</ul>
+</div>
+
+<p>The second case (no solution) is the norm in real-world data, which is always noisy. It is almost never possible to find a simple linear model that perfectly fits every data point. This is precisely why we do not try to solve \(\mathbf{A}\mathbf{x} = \mathbf{b}\) directly. Instead, we reframe it as an optimization problem: find the vector \(\mathbf{x}\) that makes \(\mathbf{A}\mathbf{x}\) <em>as close as possible</em> to <span class="math-nowrap">\(\mathbf{b}\).</span> This leads directly to the least-squares method, which seeks to minimize the distance <span class="math-nowrap">\(\|\mathbf{A}\mathbf{x} - \mathbf{b}\|_2\),</span> a central theme we will return to repeatedly.</p>
+
+<p><em>Note that the two cases considered above are cases where the inverse of \(\mathbf{A}\) is not well-defined. These are provided to highlight that linear systems of equations is not only the case of square systems, plus the fact that there are instances where we can have from no solution to infinite solutions.</em></p>
+
+<p>Now, going back to our discussion where  \(\mathbf{A} \in \mathbb{R}^{p \times p}\) is a square matrix, the maximum possible rank is <span class="math-nowrap">\(p\).</span> If <span class="math-nowrap">\(\text{rank}(\mathbf{A}) = p\),</span> we say the matrix has <strong>full rank</strong>. If <span class="math-nowrap">\(\text{rank}(\mathbf{A}) &lt; p\),</span> the matrix is <strong>rank-deficient</strong> or <strong>singular</strong>. A singular matrix’s columns are linearly dependent, meaning the transformation collapses the space into a lower-dimensional subspace. This collapse is irreversible; you cannot uniquely determine the original vector from its lower-dimensional projection.</p>
+
+<h3 id="sec-4-1-9" data-title="Invertibility conditions"><span class="sec-num" data-ui>4.1.9</span> Invertibility conditions</h3>
+
+<p>We can now summarize the conditions for a square matrix to be invertible.</p>
+
+<div class="book-env book-theorem" id="thm-4-1" data-env-kind="Theorem" data-env-num="4.1" data-env-title="Invertibility Conditions">
+  <p><strong class="ex-label env-label"><span data-ui>Theorem 4.1</span> (Invertibility Conditions).</strong> For a square matrix <span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{p \times p}\),</span> the following statements are equivalent:</p>
+  <ol>
+  <li>\(\mathbf{A}\) is invertible.</li>
+  <li>\(\mathbf{A}\) has full rank, i.e., <span class="math-nowrap">\(\text{rank}(\mathbf{A}) = p\).</span></li>
+  <li>The columns of \(\mathbf{A}\) are linearly independent.</li>
+  <li>The rows of \(\mathbf{A}\) are linearly independent.</li>
+  <li>The system of equations \(\mathbf{A}\mathbf{x} = \mathbf{0}\) has only the trivial solution <span class="math-nowrap">\(\mathbf{x} = \mathbf{0}\).</span></li>
+  <li>The determinant of \(\mathbf{A}\) is non-zero, i.e., <span class="math-nowrap">\(\det(\mathbf{A}) \neq 0\).</span></li>
+</ol>
+</div>
+
+<h2 id="sec-4-2" data-title="Methods for Computing the Matrix Inverse"><span class="sec-num" data-ui>4.2</span> Methods for Computing the Matrix Inverse</h2>
+
+<p>Knowing that an inverse exists is one thing; computing it is another. For matrices larger than <span class="math-nowrap">\(3 \times 3\),</span> we rely on systematic algorithms rather than direct formulas. These methods are not just of theoretical interest: their computational cost and numerical stability are critical considerations in practice.</p>
+
+<h3 id="sec-4-2-1" data-title="Known Method to Solve Systems of Linear Equations"><span class="sec-num" data-ui>4.2.1</span> Known Method to Solve Systems of Linear Equations</h3>
+
+<p>This is the classic textbook algorithm for finding an inverse by hand and is the basis for many computational implementations: Gauss-Jordan Elimination. The method involves augmenting the matrix \(\mathbf{A}\) with the identity matrix and performing elementary row operations to transform \(\mathbf{A}\) into <span class="math-nowrap">\(\mathbf{I}\).</span></p>
+
+<p><em>Algorithm.</em> Follow the next steps:</p>
+
+<ul>
+  <li>Create the augmented matrix <span class="math-nowrap">\(\,\,[\mathbf{A}  \,\,|\,\,  \mathbf{I}]\).</span></li>
+  <li>Use elementary row operations (scaling, swapping, and adding multiples of rows) to transform the left side of the augmented matrix into the identity matrix, <span class="math-nowrap">\(\mathbf{I}\).</span></li>
+  <li>The same sequence of operations will simultaneously transform the right side of the augmented matrix from \(\mathbf{I}\) into <span class="math-nowrap">\(\mathbf{A}^{-1}\).</span> The final state will be <span class="math-nowrap">\(\,\,[\mathbf{I} \,\,|\,\, \mathbf{A}^{-1}]\).</span></li>
+</ul>
+
+<p><em>Complexity.</em> The Gauss-Jordan elimination algorithm requires a nested loop structure. For each of the \(p\) columns (and corresponding rows), we perform operations on all \(p\) rows. This leads to a computational complexity of \(O(p^3)\) arithmetic operations, which is the same as other standard inversion methods like LU decomposition (out of scope).</p>
+
+<div class="book-env book-example" id="ex-4-6" data-env-kind="Example" data-env-num="4.6" data-env-title="Inversion via Gauss-Jordan Elimination">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.6</span> (Inversion via Gauss-Jordan Elimination).</strong> Let’s find the inverse of <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\).</span></p>
+  <p>Start with the augmented matrix:</p>
+  \[ \left[ \begin{array}{cc|cc} 2 &amp; 1 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; 1 \end{array} \right] \]
+  <p>Perform row operations: <br /> 1. Swap Row 1 and Row 2 to get a 1 in the top-left corner:</p>
+  \[ \left[ \begin{array}{cc|cc} 1 &amp; 1 &amp; 0 &amp; 1 \\ 2 &amp; 1 &amp; 1 &amp; 0 \end{array} \right] \]
+  <p>2. Subtract 2 times Row 1 from Row 2 <span class="math-nowrap">(\(R_2 \to R_2 - 2R_1\)):</span></p>
+  \[ \left[ \begin{array}{cc|cc} 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; 1 &amp; -2 \end{array} \right] \]
+  <p>3. Multiply Row 2 by -1 <span class="math-nowrap">(\(R_2 \to -R_2\)):</span></p>
+  \[ \left[ \begin{array}{cc|cc} 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -1 &amp; 2 \end{array} \right] \]
+  <p>4. Subtract Row 2 from Row 1 <span class="math-nowrap">(\(R_1 \to R_1 - R_2\)):</span></p>
+  \[ \left[ \begin{array}{cc|cc} 1 &amp; 0 &amp; 1 &amp; -1 \\ 0 &amp; 1 &amp; -1 &amp; 2 \end{array} \right] \]
+  <p>Result: The left side is now the identity matrix. The right side is the inverse:</p>
+  \[ \mathbf{A}^{-1} = \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 2 \end{bmatrix} \]
+</div>
+
+<h3 id="sec-4-2-2" data-title="The Perils of Inversion: Numerical Instability"><span class="sec-num" data-ui>4.2.2</span> The Perils of Inversion: Numerical Instability</h3>
+
+<p>Although we have algorithms to compute the inverse, in practice, direct computation of \(\mathbf{A}^{-1}\) is often avoided in numerical applications. The reason is that the process of inversion can be highly sensitive to small changes or errors in the input matrix <span class="math-nowrap">\(\mathbf{A}\),</span> a property known as <em>numerical instability</em>.</p>
+
+<p><em>The Condition Number.</em> The sensitivity of a matrix to inversion is captured by its <em>condition number</em>, <span class="math-nowrap">\(\kappa(\mathbf{A})\).</span> Intuitively, the condition number measures how much the output of a problem (like solving <span class="math-nowrap">\(\mathbf{A}\mathbf{x}=\mathbf{b}\))</span> can change for a small change in the input data <span class="math-nowrap">(\(\mathbf{A}\)</span> or <span class="math-nowrap">\(\mathbf{b}\)).</span></p>
+
+<ul>
+  <li>A matrix with a low condition number (close to 1) is well-conditioned. Small perturbations in the input lead to similarly small perturbations in the solution.</li>
+  <li>A matrix with a high condition number is ill-conditioned. A tiny, almost imperceptible perturbation in the input can lead to a massive, dramatic change in the solution.</li>
+</ul>
+
+<p>Geometrically, an ill-conditioned matrix is one that transforms space in a very non-uniform way, squashing it severely in some directions while stretching it greatly in others. Such a matrix is “nearly singular.”</p>
+
+<div class="book-env book-example" id="ex-4-7" data-env-kind="Example" data-env-num="4.7" data-env-title="A Perturbation Theory Perspective">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.7</span> (A Perturbation Theory Perspective).</strong> Let’s see the catastrophic effect of inverting an ill-conditioned matrix with a simple example. Consider a matrix that is nearly singular:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1.0001 \end{bmatrix} \]
+  <p>Its determinant is tiny: <span class="math-nowrap">\(\det(\mathbf{A}) = (1)(1.0001) - (1)(1) = 0.0001\).</span> Using the 2x2 inverse formula, we get:</p>
+  \[ \mathbf{A}^{-1} = \frac{1}{0.0001} \begin{bmatrix} 1.0001 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \begin{bmatrix} 10001 &amp; -10000 \\ -10000 &amp; 10000 \end{bmatrix} \]
+  <p>Now, let’s introduce a tiny perturbation to <span class="math-nowrap">\(\mathbf{A}\),</span> on the order of <span class="math-nowrap">\(10^{-4}\),</span> which could easily arise from measurement noise or floating-point representation error. Let our new matrix be:</p>
+  \[ \tilde{\mathbf{A}} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1.0002 \end{bmatrix} \]
+  <p>Its determinant is now <span class="math-nowrap">\(\det(\tilde{\mathbf{A}}) = (1)(1.0002) - (1)(1) = 0.0002\).</span> Its inverse is:</p>
+  \[ \tilde{\mathbf{A}}^{-1} = \frac{1}{0.0002} \begin{bmatrix} 1.0002 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \begin{bmatrix} 5001 &amp; -5000 \\ -5000 &amp; 5000 \end{bmatrix} \]
+</div>
+
+<p>A minuscule change of \(0.0001\) in a single entry of \(\mathbf{A}\) (a relative change of less than 0.01%) caused the entries of its inverse to change by approximately 5000, a massive 50% change! If we were using this inverse to solve a system of equations, our solution would be wildly inaccurate.</p>
+</div>
+
+<section id="session-perturbation" class="code-session" style="--cs-row: 4" data-code-session="perturbation" data-ui aria-labelledby="cs-perturbation-title">
+  <div class="cs-inner">
+    <div class="cs-header">
+      <div class="cs-header-top">
+        <span class="cs-eyebrow">Code session · Example 4.7</span>
+        <a class="cs-skip-link" href="#sec-4-3">Skip to Section 4.3</a>
+      </div>
+      <h3 id="cs-perturbation-title" class="cs-title">One entry changes, the answer jumps</h3>
+      <p class="cs-intro">Example 4.7's matrix A and its copy with one entry moved by 0.0001: their inverses, and the solution of A x = b for a b chosen so that the answer is (1, 1).</p>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-code-pane">
+        <div class="cs-pane-bar">
+          <details class="cb-setup">
+            <summary>show setup</summary>
+            <pre class="cb-setup-code" data-code-setup="perturbation"><code>import numpy as np</code></pre>
+          </details>
+          <button type="button" class="cb-btn" data-copy-code="perturbation" aria-label="Copy perturbation session code">Copy code</button>
+        </div>
+        <pre class="cb-pre cs-pre" data-code="perturbation"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>A = np.array([[1.0, 1.0], [1.0, 1.0001]])</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>A_changed = np.array([[1.0, 1.0], [1.0, 1.0002]])   # one entry moved by 0.0001</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>b = np.array([2.0, 2.0001])                        # so that A x = b has x = (1, 1)</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>print("inverse of A:", np.linalg.inv(A).round(1).tolist())</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>print("inverse after the change:", np.linalg.inv(A_changed).round(1).tolist())</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>print("solution:", np.linalg.solve(A, b).round(4).tolist(),</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>      "after the change:", np.linalg.solve(A_changed, b).round(4).tolist())</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>print("condition number of A:", round(float(np.linalg.cond(A))))</span>
+<span class="cb-code-line" data-line="9"><span class="cb-ln" data-ln>9</span>entries = np.linspace(1.00005, 1.0003, 200)                # the bottom-right entry</span>
+<span class="cb-code-line" data-line="10"><span class="cb-ln" data-ln>10</span>x2 = [np.linalg.solve(np.array([[1.0, 1.0], [1.0, e]]), b)[1] for e in entries]</span></code></pre>
+      </div>
+
+      <div class="cs-output-box">
+        <span class="cs-pane-label">Recorded output</span>
+        <pre class="cs-stdout" data-code-output="perturbation">inverse of A: [[10001.0, -10000.0], [-10000.0, 10000.0]]
+inverse after the change: [[5001.0, -5000.0], [-5000.0, 5000.0]]
+solution: [1.0, 1.0] after the change: [1.5, 0.5]
+condition number of A: 40002</pre>
+      </div>
+
+      <div class="cs-chart-pane">
+        <svg class="cs-chart" data-chart="perturbation" viewBox="0 0 520 276" role="img" aria-label="Line chart of the second coordinate of the solution x2 against the bottom-right entry of A from 1.00005 to 1.0003">
+  <rect x="64.0" y="20.0" width="428.0" height="203.0" class="cs-plot-bg" />
+  <line x1="64.0" y1="223.0" x2="492.0" y2="223.0" class="cs-axis" />
+  <text x="56.0" y="226.5" text-anchor="end" class="cs-tick">0</text>
+  <line x1="64.0" y1="172.2" x2="492.0" y2="172.2" class="cs-gridline" />
+  <text x="56.0" y="175.8" text-anchor="end" class="cs-tick">0.5</text>
+  <line x1="64.0" y1="121.5" x2="492.0" y2="121.5" class="cs-gridline" />
+  <text x="56.0" y="125.0" text-anchor="end" class="cs-tick">1</text>
+  <line x1="64.0" y1="70.8" x2="492.0" y2="70.8" class="cs-gridline" />
+  <text x="56.0" y="74.2" text-anchor="end" class="cs-tick">1.5</text>
+  <line x1="64.0" y1="20.0" x2="492.0" y2="20.0" class="cs-axis" />
+  <text x="56.0" y="23.5" text-anchor="end" class="cs-tick">2</text>
+  <line x1="64.0" y1="20.0" x2="64.0" y2="223.0" class="cs-gridline" />
+  <text x="64.0" y="241.0" text-anchor="middle" class="cs-tick">1.00005</text>
+  <line x1="149.6" y1="20.0" x2="149.6" y2="223.0" class="cs-gridline" />
+  <text x="149.6" y="241.0" text-anchor="middle" class="cs-tick">1.0001</text>
+  <line x1="235.2" y1="20.0" x2="235.2" y2="223.0" class="cs-gridline" />
+  <text x="235.2" y="241.0" text-anchor="middle" class="cs-tick">1.00015</text>
+  <line x1="320.8" y1="20.0" x2="320.8" y2="223.0" class="cs-gridline" />
+  <text x="320.8" y="241.0" text-anchor="middle" class="cs-tick">1.0002</text>
+  <line x1="406.4" y1="20.0" x2="406.4" y2="223.0" class="cs-gridline" />
+  <text x="406.4" y="241.0" text-anchor="middle" class="cs-tick">1.00025</text>
+  <line x1="492.0" y1="20.0" x2="492.0" y2="223.0" class="cs-gridline" />
+  <text x="492.0" y="241.0" text-anchor="middle" class="cs-tick">1.0003</text>
+  <text x="18" y="121.5" text-anchor="middle" transform="rotate(-90 18 121.5)" class="cs-axis-title">second coordinate x₂</text>
+  <text x="278.0" y="264" text-anchor="middle" class="cs-axis-title">bottom-right entry of A</text>
+  <polyline points="64.0,20.0 66.2,25.0 68.3,29.7 70.5,34.2 72.6,38.5 74.8,42.7 76.9,46.6 79.0,50.4 81.2,54.0 83.4,57.4 85.5,60.8 87.7,64.0 89.8,67.0 92.0,70.0 94.1,72.8 96.3,75.6 98.4,78.2 100.6,80.8 102.7,83.2 104.9,85.6 107.0,87.9 109.2,90.1 111.3,92.3 113.5,94.3 115.6,96.4 117.8,98.3 119.9,100.2 122.1,102.1 124.2,103.8 126.4,105.6 128.5,107.2 130.7,108.9 132.8,110.5 135.0,112.0 137.1,113.5 139.3,115.0 141.4,116.4 143.6,117.8 145.7,119.2 147.9,120.5 150.0,121.8 152.2,123.0 154.3,124.2 156.5,125.4 158.6,126.6 160.8,127.7 162.9,128.8 165.1,129.9 167.2,131.0 169.4,132.0 171.5,133.0 173.7,134.0 175.8,135.0 178.0,135.9 180.1,136.9 182.3,137.8 184.4,138.7 186.6,139.5 188.7,140.4 190.9,141.2 193.1,142.0 195.2,142.8 197.3,143.6 199.5,144.4 201.6,145.2 203.8,145.9 205.9,146.6 208.1,147.4 210.3,148.1 212.4,148.7 214.6,149.4 216.7,150.1 218.9,150.7 221.0,151.4 223.1,152.0 225.3,152.6 227.5,153.2 229.6,153.8 231.8,154.4 233.9,155.0 236.1,155.6 238.2,156.1 240.4,156.7 242.5,157.2 244.7,157.7 246.8,158.3 249.0,158.8 251.1,159.3 253.3,159.8 255.4,160.3 257.6,160.8 259.7,161.2 261.9,161.7 264.0,162.2 266.2,162.6 268.3,163.1 270.5,163.5 272.6,163.9 274.8,164.4 276.9,164.8 279.1,165.2 281.2,165.6 283.4,166.0 285.5,166.4 287.7,166.8 289.8,167.2 292.0,167.6 294.1,168.0 296.3,168.3 298.4,168.7 300.6,169.1 302.7,169.4 304.9,169.8 307.0,170.1 309.2,170.5 311.3,170.8 313.5,171.1 315.6,171.5 317.8,171.8 319.9,172.1 322.1,172.4 324.2,172.8 326.4,173.1 328.5,173.4 330.7,173.7 332.9,174.0 335.0,174.3 337.1,174.6 339.3,174.9 341.4,175.1 343.6,175.4 345.7,175.7 347.9,176.0 350.1,176.2 352.2,176.5 354.4,176.8 356.5,177.0 358.7,177.3 360.8,177.6 362.9,177.8 365.1,178.1 367.3,178.3 369.4,178.6 371.6,178.8 373.7,179.0 375.9,179.3 378.0,179.5 380.2,179.7 382.3,180.0 384.5,180.2 386.6,180.4 388.8,180.7 390.9,180.9 393.1,181.1 395.2,181.3 397.4,181.5 399.5,181.7 401.7,181.9 403.8,182.2 406.0,182.4 408.1,182.6 410.3,182.8 412.4,183.0 414.6,183.2 416.7,183.4 418.9,183.5 421.0,183.7 423.2,183.9 425.3,184.1 427.5,184.3 429.6,184.5 431.8,184.7 433.9,184.9 436.1,185.0 438.2,185.2 440.4,185.4 442.5,185.6 444.7,185.7 446.8,185.9 449.0,186.1 451.1,186.2 453.3,186.4 455.4,186.6 457.6,186.7 459.7,186.9 461.9,187.1 464.0,187.2 466.2,187.4 468.3,187.5 470.5,187.7 472.6,187.8 474.8,188.0 477.0,188.1 479.1,188.3 481.2,188.4 483.4,188.6 485.5,188.7 487.7,188.9 489.8,189.0 492.0,189.2" class="cs-line-numpy" fill="none" />
+  <circle cx="149.6" cy="121.5" r="4.4" class="cs-dot-numpy" />
+  <text x="158.6" y="112.5" text-anchor="start" class="cs-series-label cs-series-numpy">1.0001: x₂ = 1</text>
+  <circle cx="320.8" cy="172.2" r="4.4" class="cs-dot-loop" />
+  <text x="329.8" y="163.2" text-anchor="start" class="cs-series-label cs-series-loop">1.0002: x₂ = 0.5</text>
+</svg>
+      </div>
+
+      <div class="cs-notes-pane">
+        <p class="cs-caption">The second coordinate of the solution as the bottom-right entry of A moves from 1.00005 to 1.0003. Moving that entry by 0.0001, from 1.0001 to 1.0002, moves the solution from (1, 1) to (1.5, 0.5) and changes the entries of the inverse by about 5000, half their size. NumPy puts the condition number of A at about 40,000, the value Section 4.3.2 computes from the eigenvalues; a large condition number is the warning sign for this behavior.</p>
+        <p class="cs-provenance">Recorded on an Apple M1 Max laptop, macOS 26.6.2, Python 3.13.7, NumPy 2.4.6, 2026-11-30.</p>
+      </div>
+    </div>
+
+    <div class="cs-footer">
+      <a class="cs-continue-link" href="#sec-4-3">Continue reading: 4.3 Eigenvalues and Eigenvectors</a>
+    </div>
+  </div>
+</section>
+
+<div class="flow-prose flow-prose-after-session" style="--prose-row: 5">
+<h2 class="station-anchor" id="sec-4-3" data-title="Eigenvalues and Eigenvectors"><span class="sec-num" data-ui>4.3</span> Eigenvalues and Eigenvectors</h2>
+
+<p>Instead of viewing inversion as a series of row operations, we can approach it from a more fundamental, geometric perspective. A matrix represents a complex transformation, but are there special vectors that are only scaled by the matrix, without changing their direction?</p>
+
+<div class="book-env book-definition" id="def-4-4" data-env-kind="Definition" data-env-num="4.4" data-env-title="Eigenvector and Eigenvalue">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 4.4</span> (Eigenvector and Eigenvalue).</strong> For a square matrix <span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{p \times p}\),</span> a non-zero vector \(\mathbf{v} \in \mathbb{R}^p\) is an <strong>eigenvector</strong> of \(\mathbf{A}\) if it satisfies the equation:</p>
+  \[ \mathbf{A}\mathbf{v} = \lambda\mathbf{v} \]
+  <p>for some scalar <span class="math-nowrap">\(\lambda\).</span> The scalar \(\lambda\) is called the <strong>eigenvalue</strong> corresponding to the eigenvector <span class="math-nowrap">\(\mathbf{v}\).</span></p>
+</div>
+
+<p>Eigenvectors are the “axes of transformation” for a matrix, representing directions that are left invariant (up to scaling).</p>
+</div>
+
+<aside id="station-eigen-directions" class="wb-station" style="--wb-row: 5 / 7" data-station data-anchor="sec-4-3" data-station-label="Section 4.3" data-station-title="Vectors scaled without changing direction" data-ui aria-label="Workbench · Section 4.3: eigenvector directions">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#sec-4-3">Section 4.3</a>
+    </div>
+    <div data-widget="eigen-directions" aria-label="Interactive unit-circle eigenvector directions visualizer"></div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 6">
+<h3 id="sec-4-3-1" data-title="From Eigenvectors to Eigendecomposition"><span class="sec-num" data-ui>4.3.1</span> From Eigenvectors to Eigendecomposition</h3>
+
+<p>To find these special pairs, we rearrange the equation:</p>
+
+\[ (\mathbf{A} - \lambda\mathbf{I})\mathbf{v} = \mathbf{0} \]
+
+<p>For this equation to have a non-zero solution for <span class="math-nowrap">\(\mathbf{v}\),</span> the matrix \((\mathbf{A} - \lambda\mathbf{I})\) must be singular, which means its determinant must be zero: <span class="math-nowrap">\(\det(\mathbf{A} - \lambda\mathbf{I}) = 0\).</span> This is the <em>characteristic equation</em>, and its roots are the eigenvalues.</p>
+
+<p>If a matrix \(\mathbf{A} \in \mathbb{R}^{p \times p}\) has \(p\) linearly independent eigenvectors, we say it is <em>diagonalizable</em>. Let’s collect these eigenvectors as the columns of a matrix \(\mathbf{V} = [\mathbf{v}_1, \dots, \mathbf{v}_p]\) and their corresponding eigenvalues into a diagonal matrix \(\boldsymbol{\Lambda}\) where <span class="math-nowrap">\((\boldsymbol{\Lambda})_{ii} = \lambda_i\).</span> The set of all eigenvector equations \(\mathbf{A}\mathbf{v}_i = \lambda_i\mathbf{v}_i\) can then be written compactly in matrix form:</p>
+
+\[ \begin{aligned}
+\mathbf{A}\mathbf{V} &amp;= \mathbf{A}[\mathbf{v}_1, \dots, \mathbf{v}_p] = [\mathbf{A}\mathbf{v}_1, \dots, \mathbf{A}\mathbf{v}_p] \\ &amp;= [\lambda_1\mathbf{v}_1, \dots, \lambda_p\mathbf{v}_p] = \mathbf{V}\boldsymbol{\Lambda}.
+\end{aligned} \]
+
+<p>Since the eigenvectors are linearly independent, \(\mathbf{V}\) is invertible. We can right-multiply by \(\mathbf{V}^{-1}\) to obtain the <em>eigendecomposition</em> (EVD) of <span class="math-nowrap">\(\mathbf{A}\):</span></p>
+
+\[ \mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}. \]
+
+<h3 id="sec-4-3-2" data-title="Inversion and Complexity via Eigendecomposition"><span class="sec-num" data-ui>4.3.2</span> Inversion and Complexity via Eigendecomposition</h3>
+
+<p>This decomposition provides a new way to understand matrix inversion. Using the property <span class="math-nowrap">\((\mathbf{XYZ})^{-1} = \mathbf{Z}^{-1}\mathbf{Y}^{-1}\mathbf{X}^{-1}\),</span> we get:</p>
+
+\[ \mathbf{A}^{-1} = (\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1})^{-1} = (\mathbf{V}^{-1})^{-1} \boldsymbol{\Lambda}^{-1} \mathbf{V}^{-1} = \mathbf{V}\boldsymbol{\Lambda}^{-1}\mathbf{V}^{-1} \]
+
+<p>This formula reveals a critical fact: the inverse \(\mathbf{A}^{-1}\) exists if and only if all eigenvalues of \(\mathbf{A}\) are non-zero, because only then can we compute \(\boldsymbol{\Lambda}^{-1}\) by taking the reciprocal of each diagonal entry.</p>
+
+<p>Using this decomposition, solving the linear system \(\mathbf{A}\mathbf{x} = \mathbf{b}\) becomes a process of “unwrapping” the transformation:</p>
+
+\[ \begin{aligned}
+\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1} \mathbf{x} &amp;= \mathbf{b} \\
+\boldsymbol{\Lambda}\mathbf{V}^{-1} \mathbf{x} &amp;= \mathbf{V}^{-1}\mathbf{b} \quad (\text{multiplying by } \mathbf{V}^{-1}) \\
+\mathbf{V}^{-1} \mathbf{x} &amp;= \boldsymbol{\Lambda}^{-1}\mathbf{V}^{-1}\mathbf{b} \quad (\text{multiplying by } \boldsymbol{\Lambda}^{-1}) \\
+\mathbf{x} &amp;= \mathbf{V}\boldsymbol{\Lambda}^{-1}\mathbf{V}^{-1}\mathbf{b} \quad (\text{multiplying by } \mathbf{V})
+\end{aligned} \]
+
+<p>From this, we can see that the solution is <span class="math-nowrap">\(\mathbf{x} = (\mathbf{V}\boldsymbol{\Lambda}^{-1}\mathbf{V}^{-1})\mathbf{b}\).</span> This implies we have found a formula for the inverse of <span class="math-nowrap">\(\mathbf{A}\).</span></p>
+
+<p><em>Complexity.</em> While this formula is elegant, it is not a free lunch. Finding the eigenvalues by solving the characteristic polynomial is numerically unstable and inefficient for large matrices. Practical EVD algorithms (like the iterative QR algorithm) are used instead. These advanced methods do not rely on determinants and have a computational complexity of roughly \(O(p^3)\) for a dense \(p \times p\) matrix, similar to direct inversion methods. For the purposes of this class, we will be discussing a more optimization approach in the next chapters, the power method!</p>
+
+<p><em>Revisiting Numerical Stability through Eigendecomposition.</em> Eigendecomposition gives us a powerful lens through which to understand the numerical instability we observed earlier. Let’s revisit the ill-conditioned matrix:</p>
+
+\[ \mathbf{A} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1.0001 \end{bmatrix} \]
+
+<p>Its eigenvalues can be calculated to be approximately:</p>
+
+\[ \lambda_1 \approx 2.00005 \quad \text{and} \quad \lambda_2 \approx 0.00005 \]
+
+<p>Notice the huge disparity. The <em>condition number</em> for a symmetric matrix (that we left as a “mystery” quantity) is a quantity \(\kappa(\mathbf{A}) \geq 1\) and the larger it is, the more unstable the use of \(\mathbf{A}\) becomes. In particular, \(\kappa(\mathbf{A})\) is the ratio of the absolute largest to the absolute smallest eigenvalue:</p>
+
+\[ \kappa(\mathbf{A}) = \frac{\max_i |\lambda_i|}{\min_i |\lambda_i|} \approx \frac{2.00005}{0.00005} \approx 40{,}000 \]
+
+<p>This extremely high condition number quantifies the matrix’s instability. The reason is clear from the eigendecomposition formula for the inverse. The inverse matrix \(\mathbf{A}^{-1}\) will have eigenvalues that are the reciprocals of the original eigenvalues:</p>
+
+\[ \frac{1}{\lambda_1} \approx 0.5 \quad \text{and} \quad \frac{1}{\lambda_2} \approx \frac{1}{0.00005} \approx 20{,}000 \]
+
+<p>A tiny eigenvalue in \(\mathbf{A}\) becomes an enormous eigenvalue in <span class="math-nowrap">\(\mathbf{A}^{-1}\).</span> When we perturbed \(\mathbf{A}\) slightly, it caused a tiny shift in <span class="math-nowrap">\(\lambda_2\).</span> However, because the function \(f(x) = 1/x\) is extremely steep for small <span class="math-nowrap">\(x\),</span> this tiny shift in \(\lambda_2\) resulted in a massive, explosive change in its reciprocal <span class="math-nowrap">\(1/\lambda_2\).</span> This explains why the elements of the inverse matrix changed so dramatically.</p>
+
+<h3 id="sec-4-3-3" data-title="Geometric Interpretation: A Change of Coordinate System"><span class="sec-num" data-ui>4.3.3</span> Geometric Interpretation: A Change of Coordinate System</h3>
+
+<p>The most profound way to understand eigendecomposition is to see it as revealing the “natural” coordinate system of a linear transformation. The transformation \(\mathbf{A}\mathbf{x}\) can be interpreted as a three-step process (see also Figure <a class="book-ref" href="#fig-4-2">4.2</a>):</p>
+
+<ul>
+  <li><em>Change of Basis <span class="math-nowrap">(\(\mathbf{V}^{-1}\mathbf{x}\)):</span></em> The multiplication by \(\mathbf{V}^{-1}\) projects the input vector \(\mathbf{x}\) onto the basis formed by the eigenvectors of <span class="math-nowrap">\(\mathbf{A}\).</span> It computes the coordinates of \(\mathbf{x}\) in this new coordinate system.</li>
+  <li><em>Simple Scaling <span class="math-nowrap">(\(\boldsymbol{\Lambda}(\mathbf{V}^{-1}\mathbf{x})\)):</span></em> In this new eigenvector basis, the transformation is incredibly simple. The diagonal matrix \(\boldsymbol{\Lambda}\) just stretches or shrinks the new coordinates along each eigenvector axis by the corresponding eigenvalue.</li>
+  <li><em>Change Basis Back <span class="math-nowrap">(\(\mathbf{V}(\boldsymbol{\Lambda}\mathbf{V}^{-1}\mathbf{x})\)):</span></em> Finally, the multiplication by \(\mathbf{V}\) converts these scaled coordinates back into the original standard basis.</li>
+</ul>
+
+<p>Essentially, eigendecomposition tells us that for any diagonalizable matrix, there exists a special set of axes (the eigenvectors) along which the complex action of the matrix simplifies to pure scaling.</p>
+
+<figure class="book-figure" id="fig-4-2" data-title="The three steps of Ax = VV⁻¹x for A = bsmallmatrix 2 &amp; 1 \\ 1 &amp; 2 bsmallmatrix, whose eigenvectors are v₁ = (1,1) (λ₁ = 3) and v₂ = (-1,1) (λ₂ = 1)...">
+  <img src="../../assets/figures/ch4/fig-4-2.svg" alt="Figure 4.2: The three steps of Ax = VV⁻¹x for A = bsmallmatrix 2 &amp; 1 \\ 1 &amp; 2 bsmallmatrix, whose eigenvectors are v₁ = (1,1) (λ₁ = 3) and v₂ = (-1,1) (λ₂ = 1)..." />
+  <figcaption>
+    <strong data-ui>Figure 4.2:</strong> The three steps of \(\mathbf{A}\mathbf{x} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}\mathbf{x}\) for <span class="math-nowrap">\(\mathbf{A} = \left[\begin{smallmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{smallmatrix}\right]\),</span> whose eigenvectors are \(\mathbf{v}_1 = (1,1)\) <span class="math-nowrap">(\(\lambda_1 = 3\))</span> and \(\mathbf{v}_2 = (-1,1)\) <span class="math-nowrap">(\(\lambda_2 = 1\)),</span> applied to <span class="math-nowrap">\(\mathbf{x} = (1,0)\).</span> The coordinates of \(\mathbf{x}\) along the eigenvectors are <span class="math-nowrap">\(\mathbf{c} = (0.5, -0.5)\);</span> stretching them gives <span class="math-nowrap">\((1.5, -0.5)\);</span> adding the pieces back up gives <span class="math-nowrap">\(\mathbf{A}\mathbf{x} = (2,1)\).</span>
+  </figcaption>
+</figure>
+
+<h3 id="sec-4-3-4" data-title="Examples of Eigendecomposition"><span class="sec-num" data-ui>4.3.4</span> Examples of Eigendecomposition</h3>
+
+<div class="book-env book-example" id="ex-4-8" data-env-kind="Example" data-env-num="4.8" data-env-title="The Identity Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.8</span> (The Identity Matrix).</strong> The identity matrix \(\mathbf{I} = \left[\begin{smallmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{smallmatrix}\right]\) leaves every vector unchanged. Its transformation is trivial.</p>
+  <ul>
+  <li>Eigenvalues: Both are <span class="math-nowrap">\(\lambda_1 = 1, \lambda_2 = 1\).</span> The transformation scales every direction by 1.</li>
+  <li>Eigenvectors: Any non-zero vector is an eigenvector, because <span class="math-nowrap">\(\mathbf{I}\mathbf{v} = \mathbf{v} = 1 \cdot \mathbf{v}\).</span> The simplest choice is to choose the standard basis vectors \(\mathbf{e}_1 = [1, 0]^\top\) and \(\mathbf{e}_2 =[0, 1]^\top\) as our eigenvector basis.</li>
+  <li>Decomposition: <span class="math-nowrap">\(\mathbf{V} = \mathbf{I}\),</span> <span class="math-nowrap">\(\boldsymbol{\Lambda} = \mathbf{I}\).</span> So, <span class="math-nowrap">\(\mathbf{I} = \mathbf{I}\mathbf{I}\mathbf{I}^{-1}\).</span> The “natural” coordinate system is the standard one, and the scaling is unity in all directions.</li>
+</ul>
+</div>
+
+<div class="book-env book-example" id="ex-4-9" data-env-kind="Example" data-env-num="4.9" data-env-title="A Diagonal Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.9</span> (A Diagonal Matrix).</strong> Consider <span class="math-nowrap">\(\mathbf{A} = \left[\begin{smallmatrix} 3 &amp; 0 \\ 0 &amp; 0.5 \end{smallmatrix}\right]\).</span> This matrix scales the x-axis by 3 and the y-axis by 0.5.</p>
+  <ul>
+  <li>Eigenvalues: <span class="math-nowrap">\(\lambda_1 = 3, \lambda_2 = 0.5\).</span></li>
+  <li>Eigenvectors: The standard basis vectors are the eigenvectors. For <span class="math-nowrap">\(\mathbf{e}_1 =[1, 0]^\top\),</span> <span class="math-nowrap">\(\mathbf{A}\mathbf{e}_1 = 3\mathbf{e}_1\).</span> For <span class="math-nowrap">\(\mathbf{e}_2 =[0, 1]^\top\),</span> <span class="math-nowrap">\(\mathbf{A}\mathbf{e}_2 = [0, 0.5]^\top = 0.5\mathbf{e}_2\).</span></li>
+  <li>Decomposition: <span class="math-nowrap">\(\mathbf{V} = \mathbf{I}\),</span> and <span class="math-nowrap">\(\boldsymbol{\Lambda} = \mathbf{A}\).</span> The decomposition is simply <span class="math-nowrap">\(\mathbf{A} = \mathbf{I}\mathbf{A}\mathbf{I}^{-1}\).</span> The natural coordinate system aligns with the standard axes, and the transformation is a pure, non-uniform stretch along these axes.</li>
+</ul>
+</div>
+
+<div class="book-inftybar" role="separator" aria-hidden="true" data-ui><span class="inftybar-rule"></span><span class="inftybar-sym">&infin;</span><span class="inftybar-rule"></span></div>
+</div>
+
+<div class="flow-prose" style="--prose-row: 7">
+<h2 id="sec-4-4" data-title="Orthogonal and Orthonormal Sets"><span class="sec-num" data-ui>4.4</span> Orthogonal and Orthonormal Sets</h2>
+
+<p>Before diving into the more useful eigenvalue decomposition, and to be properly equipped for the Singular Value Decomposition (Chapter 5, &sect; From Eigendecomposition to the Singular Value Decomposition), we must introduce a special class of matrices that represent pure rotations and reflections. These matrices are fundamental to understanding the geometry of many AI algorithms because they manipulate vectors without changing their intrinsic properties like length or the angles between them. To build this concept, we first need to be precise about the properties of the vectors that form these matrices.</p>
+
+<h3 id="sec-4-4-1" data-title="Orthogonal vs. Orthonormal Vectors"><span class="sec-num" data-ui>4.4.1</span> Orthogonal vs. Orthonormal Vectors</h3>
+
+<p>The terms “orthogonal” and “orthonormal” are related but distinct.</p>
+
+<ul>
+  <li>A set of vectors is orthogonal if every vector in the set is mutually perpendicular to every other vector. I.e., their inner product is zero.</li>
+  <li>A set of vectors is orthonormal if it is an orthogonal set and every vector has a norm of 1 (i.e., they are all unit vectors).</li>
+</ul>
+
+<div class="book-env book-example" id="ex-4-10" data-env-kind="Example" data-env-num="4.10" data-env-title="Orthogonal vs. Orthonormal Sets">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.10</span> (Orthogonal vs. Orthonormal Sets).</strong> Consider the vectors \(\mathbf{v}_1 = \begin{bmatrix} 3 \\ 0 \end{bmatrix}\) and <span class="math-nowrap">\(\mathbf{v}_2 = \begin{bmatrix} 0 \\ -2 \end{bmatrix}\).</span> Their inner product is <span class="math-nowrap">\(\langle \mathbf{v}_1, \mathbf{v}_2 \rangle = (3)(0) + (0)(-2) = 0\),</span> so the set \(\{\mathbf{v}_1, \mathbf{v}_2\}\) is orthogonal. However, their norms are \(\|\mathbf{v}_1\|_2 = 3\) and <span class="math-nowrap">\(\|\mathbf{v}_2\|_2 = 2\),</span> so they are not unit vectors.</p>
+  <p>To make this set orthonormal, we normalize each vector by dividing it by its norm:</p>
+  \[ \mathbf{u}_1 = \frac{\mathbf{v}_1}{\|\mathbf{v}_1\|_2} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \quad \mathbf{u}_2 = \frac{\mathbf{v}_2}{\|\mathbf{v}_2\|_2} = \begin{bmatrix} 0 \\ -1 \end{bmatrix} \]
+  <p>The new set \(\{\mathbf{u}_1, \mathbf{u}_2\}\) is orthonormal. The vectors are still orthogonal, and now both have a norm of 1.</p>
+</div>
+
+<h3 id="sec-4-4-2" data-title="The Orthonormal Matrix (Officially Called the &quot;Orthogonal Matrix&quot;)"><span class="sec-num" data-ui>4.4.2</span> The Orthonormal Matrix (Officially Called the “Orthogonal Matrix”)</h3>
+
+<p>This brings us to a common point of confusion in linear algebra terminology. The matrices that perform rigid transformations are built from an orthonormal set of basis vectors, but for historical reasons, they are called orthogonal matrices.</p>
+
+<div class="book-env book-definition" id="def-4-5" data-env-kind="Definition" data-env-num="4.5" data-env-title="Orthogonal Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 4.5</span> (Orthogonal Matrix).</strong> A square matrix \(\mathbf{Q} \in \mathbb{R}^{p \times p}\) is <strong>orthogonal</strong> if its columns (and, equivalently, its rows) form an orthonormal set. This is equivalent to the condition:</p>
+  \[ \mathbf{Q}^\top\mathbf{Q} = \mathbf{Q}\mathbf{Q}^\top = \mathbf{I}. \]
+</div>
+
+<p>This definition immediately implies a remarkable property: the inverse of an orthogonal matrix is simply its transpose <span class="math-nowrap">(\(\mathbf{Q}^{-1} = \mathbf{Q}^\top\)).</span> This makes inversion, a computationally expensive operation <span class="math-nowrap">(\(O(p^3)\)),</span> virtually free.</p>
+
+<h3 id="sec-4-4-3" data-title="Geometric Properties and Energy Preservation"><span class="sec-num" data-ui>4.4.3</span> Geometric Properties and Energy Preservation</h3>
+
+<p>Orthogonal matrices have profound geometric properties because their constituent vectors are both perpendicular and of unit length.</p>
+
+<ul>
+  <li><em>Length Preservation:</em> For any vector <span class="math-nowrap">\(\mathbf{x}\),</span> the length (or norm) of the transformed vector \(\mathbf{Q}\mathbf{x}\) is the same as the length of <span class="math-nowrap">\(\mathbf{x}\).</span>
+\[ \|\mathbf{Q}\mathbf{x}\|_2^2 = (\mathbf{Q}\mathbf{x})^\top(\mathbf{Q}\mathbf{x}) = \mathbf{x}^\top\mathbf{Q}^\top\mathbf{Q}\mathbf{x} = \mathbf{x}^\top\mathbf{I}\mathbf{x} = \|\mathbf{x}\|_2^2. \]
+<p>In many scientific domains, the squared norm of a vector, <span class="math-nowrap">\(\|\mathbf{x}\|_2^2\),</span> is referred to as its energy. Therefore, orthogonal transformations are energy-preserving.</p></li>
+  <li><em>Angle Preservation:</em> The angle between two vectors \(\mathbf{x}\) and \(\mathbf{y}\) is the same as the angle between \(\mathbf{Q}\mathbf{x}\) and <span class="math-nowrap">\(\mathbf{Q}\mathbf{y}\).</span> This follows from the fact that inner products are preserved:
+\[ (\mathbf{Q}\mathbf{x})^\top(\mathbf{Q}\mathbf{y}) = \mathbf{x}^\top\mathbf{Q}^\top\mathbf{Q}\mathbf{y} = \mathbf{x}^\top\mathbf{y}. \]</li>
+</ul>
+
+<p>Because they preserve all lengths and angles, transformations by orthogonal matrices are rigid transformations: They correspond to pure rotations and reflections of space, without any stretching, shearing, or compressing.</p>
+
+<figure class="book-figure" id="fig-4-3" data-title="An orthogonal transformation (a rotation by 30 degrees) applied to vectors x and y.">
+  <img src="../../assets/figures/ch4/fig-4-3.svg" alt="Figure 4.3: An orthogonal transformation (a rotation by 30 degrees) applied to vectors x and y." />
+  <figcaption>
+    <strong data-ui>Figure 4.3:</strong> An orthogonal transformation (a rotation by 30 degrees) applied to vectors \(\mathbf{x}\) and <span class="math-nowrap">\(\mathbf{y}\).</span> Note that the lengths \(\|\mathbf{x}\|\) and \(\|\mathbf{Qx}\|\) are identical, and the angle \(\theta\) between \(\mathbf{x}\) and \(\mathbf{y}\) is preserved after transformation.
+  </figcaption>
+</figure>
+</div>
+
+<div class="flow-prose" style="--prose-row: 8">
+<div class="book-env station-anchor book-example" id="ex-4-11" data-env-kind="Example" data-env-num="4.11" data-env-title="A 2D Rotation Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.11</span> (A 2D Rotation Matrix).</strong> The matrix that rotates a vector counter-clockwise by an angle \(\theta\) is a classic orthogonal matrix:</p>
+  \[ \mathbf{Q} = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix} \]
+  <p>Let’s verify its properties for \(\theta = 30^\circ\) <span class="math-nowrap">(\(\cos30^\circ = \frac{\sqrt{3}}{2}, \sin30^\circ = \frac{1}{2}\)):</span></p>
+  \[ \mathbf{Q} = \begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix} \]
+  <p>The columns are orthogonal: <span class="math-nowrap">\((\frac{\sqrt{3}}{2})(-\frac{1}{2}) + (\frac{1}{2})(\frac{\sqrt{3}}{2}) = 0\).</span> The columns are unit vectors: <span class="math-nowrap">\((\frac{\sqrt{3}}{2})^2 + (\frac{1}{2})^2 = \frac{3}{4} + \frac{1}{4} = 1\).</span> Thus, the columns form an orthonormal set, and \(\mathbf{Q}\) is an orthogonal matrix.</p>
+  <p>Let’s apply it to a vector <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} 2 \\ 0 \end{bmatrix}\).</span> Its energy is <span class="math-nowrap">\(\|\mathbf{x}\|_2^2 = 4\).</span></p>
+  \[ \mathbf{Qx} = \begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix} \begin{bmatrix} 2 \\ 0 \end{bmatrix} = \begin{bmatrix} \sqrt{3} \\ 1 \end{bmatrix} \]
+  <p>The energy of the transformed vector is <span class="math-nowrap">\(\|\mathbf{Qx}\|_2^2 = (\sqrt{3})^2 + 1^2 = 3 + 1 = 4\).</span> The energy is preserved, as expected.</p>
+</div>
+</div>
+
+<aside id="station-orthogonal-map" class="wb-station" style="--wb-row: 8 / 10" data-station data-anchor="ex-4-11" data-station-label="Example 4.11" data-station-title="Energy under orthogonal transformations" data-ui aria-label="Workbench · Example 4.11: orthogonal transformations and energy">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-4-11">Example 4.11</a>
+    </div>
+    <div data-widget="linear-map" data-preset-set="orthogonal" aria-label="Interactive 2x2 orthogonal transformation and energy visualizer"></div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 9">
+<div class="book-env book-example" id="ex-4-12" data-env-kind="Example" data-env-num="4.12" data-env-title="Orthogonal, but not Orthonormal">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.12</span> (Orthogonal, but not Orthonormal).</strong> It is crucial to understand why the unit norm property is essential. Consider the matrix \(\mathbf{A}\) formed by our earlier orthogonal-but-not-orthonormal vectors:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; -2 \end{bmatrix} \]
+  <p>The columns are orthogonal. However, <span class="math-nowrap">\(\mathbf{A}^\top\mathbf{A} = \left[\begin{smallmatrix} 9 &amp; 0 \\ 0 &amp; 4 \end{smallmatrix}\right] \neq \mathbf{I}\).</span> Let’s apply this matrix to the vector <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\).</span> The initial energy is <span class="math-nowrap">\(\|\mathbf{x}\|_2^2 = 1^2+1^2 = 2\).</span></p>
+  \[ \mathbf{Ax} = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; -2 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ -2 \end{bmatrix} \]
+  <p>The energy of the transformed vector is <span class="math-nowrap">\(\|\mathbf{Ax}\|_2^2 = 3^2 + (-2)^2 = 9+4=13\).</span> The energy is clearly not preserved. This transformation stretches space (by 3x along the first axis and 2x along the second; Note that these are the absolute values of the eigenvalues of the matrix <span class="math-nowrap">\(\mathbf{A}\)!)</span> and is therefore not a rigid transformation. This highlights that orthogonality of columns alone is not sufficient; the unit norm condition is what guarantees energy and length preservation.</p>
+</div>
+
+<div class="book-inftybar" role="separator" aria-hidden="true" data-ui><span class="inftybar-rule"></span><span class="inftybar-sym">&infin;</span><span class="inftybar-rule"></span></div>
+
+<p>We now turn to a special case of the eigendecomposition of <span class="math-nowrap">\(\mathbf{A}\).</span></p>
+
+<h3 id="sec-4-4-4" data-title="The Special Case: Eigendecomposition of Symmetric Matrices"><span class="sec-num" data-ui>4.4.4</span> The Special Case: Eigendecomposition of Symmetric Matrices</h3>
+
+<p>The eigendecomposition becomes particularly elegant and powerful for symmetric matrices, which are ubiquitous in AI (e.g., covariance matrices, Hessians, kernel matrices).</p>
+
+<div class="book-env book-theorem" id="thm-4-2" data-env-kind="Theorem" data-env-num="4.2" data-env-title="The Spectral Theorem">
+  <p><strong class="ex-label env-label"><span data-ui>Theorem 4.2</span> (The Spectral Theorem).</strong> Every real symmetric matrix \(\mathbf{A} \in \mathbb{R}^{p \times p}\) is diagonalizable. Furthermore, its eigenvalues are all real, and its eigenvectors can be chosen to form an orthonormal basis.</p>
+</div>
+
+<p>This is a profound result. Because the eigenvectors form an orthonormal basis, the general eigenvector matrix \(\mathbf{V}\) becomes a special orthogonal matrix <span class="math-nowrap">\(\mathbf{Q}\)!</span> Recall that their key property is that their inverse is simply their transpose: <span class="math-nowrap">\(\mathbf{Q}^{-1} = \mathbf{Q}^\top\).</span></p>
+
+<p>This simplifies the general eigendecomposition formula \(\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}\) wonderfully. By replacing \(\mathbf{V}\) with \(\mathbf{Q}\) and \(\mathbf{V}^{-1}\) with <span class="math-nowrap">\(\mathbf{Q}^\top\),</span> we arrive at the standard form for symmetric matrices:</p>
+
+\[ \mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top. \]
+
+<p>This is one of the most important and useful factorizations in all of linear algebra, as it avoids the costly and potentially unstable computation of a general matrix inverse.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 10">
+<h2 id="sec-4-5" data-title="A Deeper Look: EVD as a Sum of Outer Products"><span class="sec-num" data-ui>4.5</span> A Deeper Look: EVD as a Sum of Outer Products</h2>
+
+<p>The factorization \(\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top\) is not just a compact formula; it reveals that any symmetric matrix can be constructed as a weighted sum of simple, rank-1 matrices. This is one of the most powerful and intuitive ways to understand the structure of a linear transformation.</p>
+
+<p>If we write out the matrices explicitly, with \(\mathbf{q}_i\) being the <span class="math-nowrap">\(i\)-th</span> orthonormal eigenvector and \(\lambda_i\) its corresponding eigenvalue, the product can be expanded:</p>
+
+\[ \begin{aligned}
+\mathbf{A} &amp;= \begin{bmatrix} | &amp; &amp; | \\ \mathbf{q}_1 &amp; \cdots &amp; \mathbf{q}_p \\ | &amp; &amp; | \end{bmatrix} \begin{bmatrix} \lambda_1 &amp; &amp; 0 \\ &amp; \ddots &amp; \\ 0 &amp; &amp; \lambda_p \end{bmatrix} \begin{bmatrix} \text{--- } \mathbf{q}_1^\top \text{ ---} \\ \vdots \\ \text{--- } \mathbf{q}_p^\top \text{ ---} \end{bmatrix} \\
+&amp;= \begin{bmatrix} | &amp; &amp; | \\ \lambda_1\mathbf{q}_1 &amp; \cdots &amp; \lambda_p\mathbf{q}_p \\ | &amp; &amp; | \end{bmatrix} \begin{bmatrix} \text{--- } \mathbf{q}_1^\top \text{ ---} \\ \vdots \\ \text{--- } \mathbf{q}_p^\top \text{ ---} \end{bmatrix} \\
+&amp;= \lambda_1 (\mathbf{q}_1\mathbf{q}_1^\top) + \lambda_2 (\mathbf{q}_2\mathbf{q}_2^\top) + \dots + \lambda_p (\mathbf{q}_p\mathbf{q}_p^\top) = \sum_{i=1}^p \lambda_i \mathbf{q}_i\mathbf{q}_i^\top
+\end{aligned} \]
+
+<p>This expansion is matrix multiplication done column by row, so it holds for any matrix in place of <span class="math-nowrap">\(\mathbf{Q}\);</span> the orthonormality of the \(\mathbf{q}_i\) is what makes each piece a projection, as we see next. This is the spectral decomposition or outer product expansion of <span class="math-nowrap">\(\mathbf{A}\).</span> It expresses the matrix \(\mathbf{A}\) as a linear combination of simpler matrices, where each matrix is an outer product of an eigenvector with itself, and the weighting is the corresponding eigenvalue.</p>
+
+<h3 id="sec-4-5-1" data-title="The Building Blocks: Rank-1 Eigenvector Matrices"><span class="sec-num" data-ui>4.5.1</span> The Building Blocks: Rank-1 Eigenvector Matrices</h3>
+
+<p>Each term \(\mathbf{q}_i\mathbf{q}_i^\top\) in the sum is a matrix with a special structure.</p>
+
+<ul>
+  <li><em>It is a Rank-1 Matrix:</em> The outer product of any two non-zero vectors creates a rank-1 matrix. Geometrically, consider the effect of this matrix on any vector <span class="math-nowrap">\(\mathbf{x}\):</span>
+\[ (\mathbf{q}_i\mathbf{q}_i^\top)\mathbf{x} = \mathbf{q}_i(\mathbf{q}_i^\top\mathbf{x}) \]
+<p>The term in parentheses, <span class="math-nowrap">\(\mathbf{q}_i^\top\mathbf{x}\),</span> is a scalar: it’s the projection of \(\mathbf{x}\) onto the direction of <span class="math-nowrap">\(\mathbf{q}_i\).</span> Therefore, the entire transformation maps every vector \(\mathbf{x}\) to a scalar multiple of the single eigenvector <span class="math-nowrap">\(\mathbf{q}_i\).</span> The entire output space of this matrix is just the line spanned by <span class="math-nowrap">\(\mathbf{q}_i\),</span> which is a 1-dimensional subspace. Hence, its rank is 1.</p></li>
+  <li><em>It is a Projection Matrix:</em> Since \(\mathbf{q}_i\) is a unit vector, the matrix \(\mathbf{P}_i = \mathbf{q}_i\mathbf{q}_i^\top\) is the orthogonal projection matrix onto the subspace (the line) spanned by <span class="math-nowrap">\(\mathbf{q}_i\).</span> Applying it twice has no further effect: <span class="math-nowrap">\(\mathbf{P}_i^2 = (\mathbf{q}_i\mathbf{q}_i^\top)(\mathbf{q}_i\mathbf{q}_i^\top) = \mathbf{q}_i(\mathbf{q}_i^\top\mathbf{q}_i)\mathbf{q}_i^\top = \mathbf{q}_i(1)\mathbf{q}_i^\top = \mathbf{P}_i\).</span></li>
+</ul>
+
+<h3 id="sec-4-5-2" data-title="Orthogonality of the Building Blocks"><span class="sec-num" data-ui>4.5.2</span> Orthogonality of the Building Blocks</h3>
+
+<p>These rank-1 projection matrices are not just simple; they are also mutually orthogonal in the space of matrices. We can show this using the matrix inner product:</p>
+
+\[ \langle \mathbf{q}_i\mathbf{q}_i^\top, \mathbf{q}_j\mathbf{q}_j^\top \rangle = \text{Tr}\left((\mathbf{q}_i\mathbf{q}_i^\top)^\top (\mathbf{q}_j\mathbf{q}_j^\top)\right) = \text{Tr}\left((\mathbf{q}_i\mathbf{q}_i^\top) (\mathbf{q}_j\mathbf{q}_j^\top)\right) \]
+
+<p>Using the associative property and the fact that the eigenvectors are orthogonal <span class="math-nowrap">(\(\mathbf{q}_i^\top\mathbf{q}_j = 0\)</span> for <span class="math-nowrap">\(i \neq j\)):</span></p>
+
+\[ = \text{Tr}\left(\mathbf{q}_i (\mathbf{q}_i^\top \mathbf{q}_j) \mathbf{q}_j^\top\right) = \text{Tr}\left(\mathbf{q}_i (0) \mathbf{q}_j^\top\right) = \text{Tr}(\mathbf{0}) = 0. \]
+
+<p>This means each matrix \(\mathbf{q}_i\mathbf{q}_i^\top\) represents a unique, independent piece of the total transformation.</p>
+
+<h3 id="sec-4-5-3" data-title="From Rank-1 Sums to Full Rank"><span class="sec-num" data-ui>4.5.3</span> From Rank-1 Sums to Full Rank</h3>
+
+<p>The spectral decomposition expresses the full matrix \(\mathbf{A}\) as a sum of these orthogonal, rank-1 building blocks.</p>
+
+<ul>
+  <li>If all eigenvalues \(\lambda_i\) are non-zero, then we are summing \(p\) independent rank-1 matrices. This constructs a matrix of full rank, i.e., <span class="math-nowrap">\(\text{rank}(\mathbf{A}) = p\).</span></li>
+  <li>This provides a powerful intuition: a full-rank symmetric matrix embodies a transformation that acts non-trivially along \(p\) mutually orthogonal directions.</li>
+</ul>
+
+<div class="book-env book-example" id="ex-4-13" data-env-kind="Example" data-env-num="4.13" data-env-title="Decomposing a 2x2 Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.13</span> (Decomposing a 2x2 Matrix).</strong> Consider the symmetric matrix <span class="math-nowrap">\(\mathbf{A} = \left[\begin{smallmatrix} 2.5 &amp; -1.5 \\ -1.5 &amp; 2.5 \end{smallmatrix}\right]\).</span> Its normalized eigenvectors and eigenvalues are:</p>
+  \[ \lambda_1 = 4, \quad \mathbf{q}_1 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \end{bmatrix} \quad \text{and} \quad \lambda_2 = 1, \quad \mathbf{q}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix} \]
+  <p>Let’s compute the rank-1 outer product matrices:</p>
+  \[ \mathbf{q}_1\mathbf{q}_1^\top = \frac{1}{2}\begin{bmatrix} 1 \\ -1 \end{bmatrix}\begin{bmatrix} 1 &amp; -1 \end{bmatrix} = \begin{bmatrix} 0.5 &amp; -0.5 \\ -0.5 &amp; 0.5 \end{bmatrix} \]
+  \[ \mathbf{q}_2\mathbf{q}_2^\top = \frac{1}{2}\begin{bmatrix} 1 \\ 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \end{bmatrix} = \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix} \]
+  <p>Now, let’s reconstruct \(\mathbf{A}\) using the weighted sum:</p>
+  \[ \begin{aligned}
+\mathbf{A} &amp;= \lambda_1 \mathbf{q}_1\mathbf{q}_1^\top + \lambda_2 \mathbf{q}_2\mathbf{q}_2^\top \\
+&amp;= 4 \begin{bmatrix} 0.5 &amp; -0.5 \\ -0.5 &amp; 0.5 \end{bmatrix} + 1 \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix} \\
+&amp;= \begin{bmatrix} 2 &amp; -2 \\ -2 &amp; 2 \end{bmatrix} + \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix} = \begin{bmatrix} 2.5 &amp; -1.5 \\ -1.5 &amp; 2.5 \end{bmatrix}.
+\end{aligned} \]
+  <p>The original matrix is perfectly reconstructed.</p>
+</div>
+
+<h3 id="sec-4-5-4" data-title="The Impact of Zero Eigenvalues and the Condensed EVD"><span class="sec-num" data-ui>4.5.4</span> The Impact of Zero Eigenvalues and the Condensed EVD</h3>
+
+<p>What happens if one or more eigenvalues are zero? If an eigenvalue <span class="math-nowrap">\(\lambda_k = 0\),</span> its corresponding term \(\lambda_k \mathbf{q}_k\mathbf{q}_k^\top\) in the sum is just the zero matrix. It contributes nothing to the final matrix <span class="math-nowrap">\(\mathbf{A}\).</span></p>
+
+<p>This means that if a symmetric matrix has only \(r &lt; p\) non-zero eigenvalues, its spectral decomposition is a sum of only \(r\) rank-1 matrices:</p>
+
+\[ \mathbf{A} = \sum_{i=1}^r \lambda_i \mathbf{q}_i\mathbf{q}_i^\top \quad (\text{where } \lambda_i \neq 0 \text{ for } i \le r) \]
+
+<p>This directly implies that the rank of \(\mathbf{A}\) is exactly <span class="math-nowrap">\(r\).</span> The transformation represented by \(\mathbf{A}\) collapses any information in the directions of the eigenvectors corresponding to the zero eigenvalues.</p>
+
+<p>This observation allows us to write the eigendecomposition in a more compact and efficient form. We can discard the eigenvectors corresponding to zero eigenvalues.</p>
+
+<div class="book-env book-definition" id="def-4-6" data-env-kind="Definition" data-env-num="4.6" data-env-title="Condensed Eigendecomposition">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 4.6</span> (Condensed Eigendecomposition).</strong> Let \(\mathbf{A}\) be a symmetric matrix of rank <span class="math-nowrap">\(r\).</span> Let \(\mathbf{Q}_r \in \mathbb{R}^{p \times r}\) be the matrix whose columns are the \(r\) orthonormal eigenvectors corresponding to the \(r\) non-zero eigenvalues, and let \(\boldsymbol{\Lambda}_r \in \mathbb{R}^{r \times r}\) be the diagonal matrix of these non-zero eigenvalues. The condensed eigendecomposition is:</p>
+  \[ \mathbf{A} = \mathbf{Q}_r \boldsymbol{\Lambda}_r \mathbf{Q}_r^\top \]
+</div>
+
+<p>This form is computationally more efficient to store and work with, as it discards the irrelevant zero-eigenvalue components. It is the basis for dimensionality reduction techniques like Principal Component Analysis (PCA).</p>
+
+<div class="book-env book-example" id="ex-4-14" data-env-kind="Example" data-env-num="4.14" data-env-title="A Rank-Deficient Matrix">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.14</span> (A Rank-Deficient Matrix).</strong> Consider the matrix <span class="math-nowrap">\(\mathbf{A} = \left[\begin{smallmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{smallmatrix}\right]\).</span> It is symmetric. Its eigenvalues are \(\lambda_1 = 2\) and <span class="math-nowrap">\(\lambda_2 = 0\).</span> The rank is 1. The corresponding orthonormal eigenvectors are \(\mathbf{q}_1 = \frac{1}{\sqrt{2}}\left[\begin{smallmatrix} 1 \\ 1 \end{smallmatrix}\right]\) and <span class="math-nowrap">\(\mathbf{q}_2 = \frac{1}{\sqrt{2}}\left[\begin{smallmatrix} 1 \\ -1 \end{smallmatrix}\right]\).</span></p>
+  <p>The full spectral decomposition is:</p>
+  \[ \mathbf{A} = 2 \left(\frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\right) + 0 \left(\frac{1}{2}\begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}\right) = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} + \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} \]
+  <p>The term for \(\lambda_2=0\) vanishes.</p>
+  <p>The condensed eigendecomposition only uses the non-zero components:</p>
+  <ul>
+  <li>\(\mathbf{Q}_r = \mathbf{Q}_1 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}\) (a \(2 \times 1\) matrix)</li>
+  <li>\(\boldsymbol{\Lambda}_r = \boldsymbol{\Lambda}_1 = [2]\) (a \(1 \times 1\) matrix)</li>
+</ul>
+  \[ \begin{aligned}
+\mathbf{A} &amp;= \mathbf{Q}_1 \boldsymbol{\Lambda}_1 \mathbf{Q}_1^\top = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix} \begin{bmatrix} 2 \end{bmatrix} \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \end{bmatrix} \\ &amp;= \begin{bmatrix} \sqrt{2} \\ \sqrt{2} \end{bmatrix} \begin{bmatrix} \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} \end{bmatrix} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}
+\end{aligned} \]
+  <p>This compact form perfectly reconstructs the rank-1 matrix using only its single essential dimension of transformation.</p>
+</div>
+
+<h2 id="sec-4-6" data-title="Eigendecomposition in Action: PCA"><span class="sec-num" data-ui>4.6</span> Eigendecomposition in Action: PCA</h2>
+
+<p>We now arrive at one of the most fundamental and widely used algorithms in AI and data science: Principal Component Analysis (PCA). PCA is a technique for dimensionality reduction, but it is more than just a way to save memory or computation. At its heart, PCA is a method for finding the most meaningful basis to represent your data. It answers the question: “<em>In which directions does my data vary the most?</em>”</p>
+
+<p>The solution to this question, as we will see, is found directly through the eigendecomposition of a special symmetric matrix derived from the data.</p>
+
+<h3 id="sec-4-6-1" data-title="The Core Idea: Finding the Axes of Maximum Variance"><span class="sec-num" data-ui>4.6.1</span> The Core Idea: Finding the Axes of Maximum Variance</h3>
+
+<p>Imagine a dataset of points plotted in 2D space. If the points form a random, circular cloud, then the standard \(x_1\) and \(x_2\) axes are a perfectly good description of the data’s spread. But what if the data forms a tilted, elliptical cloud?</p>
+
+<figure class="book-figure" id="fig-4-4" data-title="A 2D dataset whose spread is largest along the direction PC1.">
+  <img src="../../assets/figures/ch4/fig-4-4.svg" alt="Figure 4.4: A 2D dataset whose spread is largest along the direction PC1." />
+  <figcaption>
+    <strong data-ui>Figure 4.4:</strong> A 2D dataset whose spread is largest along the direction PC1. The standard axes <span class="math-nowrap">(\(x_1, x_2\))</span> do not capture the primary structure of the data, while the principal components (PC1, PC2), drawn from the mean of the data, provide a more natural coordinate system. PC1 carries \(98.7\%\) of the variance of these 12 points (arrow lengths are not to scale).
+  </figcaption>
+</figure>
+
+<p>As shown in the figure, the data is much more spread out along the red arrow PC1 than along any other direction. The direction PC2, orthogonal to PC1, captures the next largest amount of spread. PCA is the method that finds these “natural” axes of the data, which we call the <em>principal components</em>. (Here <em>variance</em> means the average squared distance from the mean; for numbers whose mean is zero, it is the average of their squares.)</p>
+
+<h3 id="sec-4-6-2" data-title="PCA Formalization"><span class="sec-num" data-ui>4.6.2</span> PCA Formalization</h3>
+
+<p>Let’s formalize this. We want to find a direction, represented by a unit vector <span class="math-nowrap">\(\mathbf{v}\),</span> such that when we project our data onto this direction, the variance of the projected data is maximized (i.e., we capture most of the data’s behavior).</p>
+
+<p><em>The Data:</em> We start with a data matrix <span class="math-nowrap">\(\mathbf{X} \in \mathbb{R}^{n \times p}\),</span> where \(n\) is the number of data points and \(p\) is the number of features. Each row \(\mathbf{x}_i^\top\) is a single data point.</p>
+
+<p><em>Center the Data:</em> First, we must center the data by subtracting the mean of each feature. This ensures we are measuring variance (spread around the center) rather than the location of the data cloud. Let \(\mathbf{X}_c\) be the centered data matrix.</p>
+
+<p><em>Project the Data:</em> The projection of a single centered data point (row \(i\) of <span class="math-nowrap">\(\mathbf{X}_c\))</span> onto the direction \(\mathbf{v}\) is a scalar given by the inner product of that row with <span class="math-nowrap">\(\mathbf{v}\).</span> The collection of all \(n\) projections can be computed in one go with the matrix-vector product <span class="math-nowrap">\(\mathbf{X}_c\mathbf{v}\).</span> This results in an \(n\)-dimensional vector of the projected coordinates.</p>
+
+<p><em>Maximize the Variance:</em> The variance of these projected points is proportional to the sum of their squares (since their mean is zero). This is simply the squared <span class="math-nowrap">\(\ell_2\)-norm</span> of the projected vector. Our objective is to maximize this quantity. This leads us to the formal optimization problem for the first principal component:</p>
+
+\[ \underset{\mathbf{v}}{\text{maximize}} \quad \|\mathbf{X}_c\mathbf{v}\|_2^2 \quad \text{subject to} \quad \|\mathbf{v}\|_2^2 = 1 \]
+
+<p>The constraint \(\|\mathbf{v}\|_2^2 = 1\) is crucial; without it, we could achieve infinite variance simply by making \(\mathbf{v}\) infinitely long. We are interested only in the direction.</p>
+
+<h3 id="sec-4-6-3" data-title="The Solution: Eigendecomposition Emerges"><span class="sec-num" data-ui>4.6.3</span> The Solution: Eigendecomposition Emerges</h3>
+
+<p>Let’s rewrite the objective function using matrix properties:</p>
+
+\[ \|\mathbf{X}_c\mathbf{v}\|_2^2 = (\mathbf{X}_c\mathbf{v})^\top(\mathbf{X}_c\mathbf{v}) = \mathbf{v}^\top\mathbf{X}_c^\top\mathbf{X}_c\mathbf{v} \]
+
+<p>Let’s define the matrix <span class="math-nowrap">\(\mathbf{S} = \mathbf{X}_c^\top\mathbf{X}_c\).</span> This \(p \times p\) matrix is called the scatter matrix. Notice that \(\mathbf{S}\) is symmetric, because <span class="math-nowrap">\(\mathbf{S}^\top = (\mathbf{X}_c^\top\mathbf{X}_c)^\top = \mathbf{X}_c^\top(\mathbf{X}_c^\top)^\top = \mathbf{X}_c^\top\mathbf{X}_c = \mathbf{S}\).</span> Our optimization problem is now:</p>
+
+\[ \underset{\mathbf{v}}{\text{maximize}} \quad \mathbf{v}^\top\mathbf{S}\mathbf{v} \quad \text{subject to} \quad \mathbf{v}^\top\mathbf{v} = 1 \]
+
+<p>This is a classic norm-constrained quadratic optimization. But how do we solve it? The answer lies in viewing the scatter matrix \(\mathbf{S}\) not as a block of numbers, but as a sum of its fundamental components, as revealed by its eigendecomposition.</p>
+
+<h3 id="sec-4-6-4" data-title="The Solution Revealed by Spectral Decomposition"><span class="sec-num" data-ui>4.6.4</span> The Solution Revealed by Spectral Decomposition</h3>
+
+<p>Since the scatter matrix \(\mathbf{S}\) is real and symmetric, the Spectral Theorem guarantees it has an eigendecomposition <span class="math-nowrap">\(\mathbf{S} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top\).</span> As we’ve seen, this can be expanded into a sum of rank-1 outer product matrices:</p>
+
+\[ \mathbf{S} = \sum_{i=1}^p \lambda_i \mathbf{q}_i\mathbf{q}_i^\top \]
+
+<p>where the \(\lambda_i\) are the eigenvalues and the \(\mathbf{q}_i\) are the corresponding orthonormal eigenvectors which form a basis for <span class="math-nowrap">\(\mathbb{R}^p\).</span> Let’s substitute this expansion into our objective function:</p>
+
+\[ \begin{aligned}
+\mathbf{v}^\top\mathbf{S}\mathbf{v} &amp;= \mathbf{v}^\top \left( \sum_{i=1}^p \lambda_i \mathbf{q}_i\mathbf{q}_i^\top \right) \mathbf{v} \\
+&amp;= \sum_{i=1}^p \lambda_i \mathbf{v}^\top (\mathbf{q}_i\mathbf{q}_i^\top) \mathbf{v} \\
+&amp;= \sum_{i=1}^p \lambda_i (\mathbf{v}^\top\mathbf{q}_i)(\mathbf{q}_i^\top\mathbf{v}) \\
+&amp;= \sum_{i=1}^p \lambda_i (\langle \mathbf{v}, \mathbf{q}_i \rangle)^2
+\end{aligned} \]
+
+<p>The term \((\langle \mathbf{v}, \mathbf{q}_i \rangle)^2\) is the squared projection of our chosen direction \(\mathbf{v}\) onto the eigenvector <span class="math-nowrap">\(\mathbf{q}_i\).</span> Let’s call the projection coefficient <span class="math-nowrap">\(\alpha_i = \langle \mathbf{v}, \mathbf{q}_i \rangle\).</span> Our optimization problem is now:</p>
+
+\[ \underset{\alpha_1, \dots, \alpha_p}{\text{maximize}} \quad \sum_{i=1}^p \lambda_i \alpha_i^2 \quad \text{subject to} \quad \sum_{i=1}^p \alpha_i^2 = 1 \]
+
+<p>The constraint \(\sum \alpha_i^2 = 1\) comes from the fact that \(\|\mathbf{v}\|_2^2=1\) and the \(\mathbf{q}_i\) form an orthonormal basis.</p>
+
+<p>The objective is now a weighted average of the eigenvalues, where the weights \(\alpha_i^2\) must sum to 1. To make this sum as large as possible, we should put all of our “weight” on the largest term. By convention, we sort the eigenvalues such that <span class="math-nowrap">\(\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p\).</span> The maximum value is achieved by setting the weight for the largest eigenvalue, <span class="math-nowrap">\(\lambda_1\),</span> to 1, and all other weights to 0.</p>
+
+<ul>
+  <li>Set \(\alpha_1^2 = 1\) (so <span class="math-nowrap">\(\alpha_1 = \pm 1\))</span></li>
+  <li>Set \(\alpha_i^2 = 0\) for all <span class="math-nowrap">\(i &gt; 1\).</span></li>
+</ul>
+
+<p>This choice of coefficients means that our optimal vector \(\mathbf{v}\) must be perfectly aligned with the eigenvector <span class="math-nowrap">\(\mathbf{q}_1\),</span> i.e., \(\mathbf{v} = \mathbf{q}_1\) (or <span class="math-nowrap">\(-\mathbf{q}_1\),</span> which represents the same direction). The maximum value of the objective function is, in fact, that largest eigenvalue itself:</p>
+
+\[ \mathbf{q}_1^\top\mathbf{S}\mathbf{q}_1 = \sum_{i=1}^p \lambda_i (\langle \mathbf{q}_1, \mathbf{q}_i \rangle)^2 = \lambda_1(1)^2 + \lambda_2(0)^2 + \dots = \lambda_1 \]
+
+<div class="book-env book-example" id="ex-4-15" data-env-kind="Example" data-env-num="4.15" data-env-title="The Suboptimality of the Second Eigenvector">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.15</span> (The Suboptimality of the Second Eigenvector).</strong> Let’s illustrate why just picking any direction is a bad idea. Suppose after centering our data, we compute the scatter matrix:</p>
+  \[ \mathbf{S} = \begin{bmatrix} 6.8 &amp; -2.4 \\ -2.4 &amp; 3.2 \end{bmatrix} \]
+  <p>The eigendecomposition yields:</p>
+  <ul>
+  <li><span class="math-nowrap">\(\lambda_1 = 8\),</span> with eigenvector \(\mathbf{q}_1 = \frac{1}{\sqrt{5}}\begin{bmatrix} 2 \\ -1 \end{bmatrix}\)</li>
+  <li><span class="math-nowrap">\(\lambda_2 = 2\),</span> with eigenvector \(\mathbf{q}_2 = \frac{1}{\sqrt{5}}\begin{bmatrix} 1 \\ 2 \end{bmatrix}\)</li>
+</ul>
+  <p>(Check: \(\mathbf{S}\left[\begin{smallmatrix} 2 \\ -1 \end{smallmatrix}\right] = \left[\begin{smallmatrix} 16 \\ -8 \end{smallmatrix}\right] = 8\left[\begin{smallmatrix} 2 \\ -1 \end{smallmatrix}\right]\) and <span class="math-nowrap">\(\mathbf{S}\left[\begin{smallmatrix} 1 \\ 2 \end{smallmatrix}\right] = \left[\begin{smallmatrix} 2 \\ 4 \end{smallmatrix}\right] = 2\left[\begin{smallmatrix} 1 \\ 2 \end{smallmatrix}\right]\).)</span> The total “variance” in the data is the sum of the eigenvalues, <span class="math-nowrap">\(8+2=10\).</span></p>
+  <p>If we choose the first principal component, <span class="math-nowrap">\(\mathbf{v} = \mathbf{q}_1\),</span> the variance we capture is <span class="math-nowrap">\(\lambda_1 = 8\).</span> This single direction explains \(8/10 = 80\%\) of the total variance in the data.</p>
+  <p>If, for some reason, we were to choose the second principal component, <span class="math-nowrap">\(\mathbf{v} = \mathbf{q}_2\),</span> the variance we capture would be only <span class="math-nowrap">\(\lambda_2 = 2\).</span> This direction explains only \(2/10 = 20\%\) of the total variance.</p>
+  <p>Projecting the data onto \(\mathbf{q}_2\) would create a 1D representation that throws away the primary axis of variation, losing the majority of the information about how the data points differ from each other.</p>
+</div>
+
+<h3 id="sec-4-6-5" data-title="The Betting Game Analogy"><span class="sec-num" data-ui>4.6.5</span> The Betting Game Analogy</h3>
+
+<p>Imagine you are playing a game where your goal is to “capture” as much information about a dataset as possible.</p>
+
+<ul>
+  <li><em>The Game:</em> Represent a \(p\)-dimensional dataset using a single line.</li>
+  <li><em>Your Bet:</em> You get to choose one direction (one unit vector <span class="math-nowrap">\(\mathbf{v}\))</span> to define that line.</li>
+  <li><em>The Payoff:</em> Your score is the variance of the data projected onto your chosen line. A high score means you’ve captured the data’s main spread; a low score means the data looks like a compressed blob on your line.</li>
+</ul>
+
+<p>The PCA optimization problem, <span class="math-nowrap">\(\text{maximize } \mathbf{v}^\top\mathbf{S}\mathbf{v}\),</span> is exactly this game. The eigendecomposition of \(\mathbf{S}\) gives you the perfect strategy guide. The eigenvalues are the potential payoffs, and the eigenvectors are the directions you can bet on.</p>
+
+<p>Why is the leading eigenvector the best bet? The proof shows that the maximum possible payoff is <span class="math-nowrap">\(\lambda_1\),</span> and you can only achieve this payoff by betting on the direction <span class="math-nowrap">\(\mathbf{q}_1\).</span> Placing your bet on any other direction \(\mathbf{v}\) is equivalent to spreading your bet across multiple eigenvectors, and the payoff will be a weighted average of the eigenvalues, which will always be less than the maximum, <span class="math-nowrap">\(\lambda_1\).</span></p>
+
+<p><em>Why not bet on two directions?</em> If the rules change and you’re allowed to pick two orthogonal directions to form a plane, the game becomes maximizing the total variance captured by that plane. The optimal strategy is to choose the two directions with the highest individual payoffs: \(\mathbf{q}_1\) and <span class="math-nowrap">\(\mathbf{q}_2\).</span> Your total score would be <span class="math-nowrap">\(\lambda_1 + \lambda_2\).</span> PCA provides the optimal strategy for any number of “bets” you are allowed to make; that is, for any target dimensionality <span class="math-nowrap">\(k\).</span> You always choose the top \(k\) eigenvectors to capture the maximum possible information.</p>
+
+<h3 id="sec-4-6-6" data-title="Finding Subsequent Components"><span class="sec-num" data-ui>4.6.6</span> Finding Subsequent Components</h3>
+
+<p>To find the second principal component, we seek the direction \(\mathbf{v}_2\) that maximizes the variance, with the additional constraint that it must be orthogonal to the first component <span class="math-nowrap">\(\mathbf{v}_1\).</span> This ensures we are capturing new, uncorrelated information. The problem becomes:</p>
+
+\[ \underset{\mathbf{v}_2}{\text{maximize}} \quad \mathbf{v}_2^\top\mathbf{S}\mathbf{v}_2 \quad \text{subject to} \quad \mathbf{v}_2^\top\mathbf{v}_2 = 1 \quad \text{and} \quad \mathbf{v}_2^\top\mathbf{v}_1 = 0. \]
+
+<p>The solution to this is the eigenvector of \(\mathbf{S}\) corresponding to the second-largest eigenvalue.</p>
+
+<p>This pattern continues: the <span class="math-nowrap">\(k\)-th</span> principal component is the eigenvector of the scatter matrix \(\mathbf{S}\) corresponding to the <span class="math-nowrap">\(k\)-th</span> largest eigenvalue. The principal components are the orthonormal eigenvectors of <span class="math-nowrap">\(\mathbf{X}_c^\top\mathbf{X}_c\),</span> sorted by the magnitude of their corresponding eigenvalues.</p>
+
+<h3 id="sec-4-6-7" data-title="The PCA “meta”-algorithm: A Step-by-Step Implementation"><span class="sec-num" data-ui>4.6.7</span> The PCA “meta”-algorithm: A Step-by-Step Implementation</h3>
+
+<p>We described the following procedure:</p>
+
+<ul>
+  <li>Start with your data matrix <span class="math-nowrap">\(\mathbf{X} \in \mathbb{R}^{n \times p}\).</span></li>
+  <li><em>Center the data:</em> For each feature (column), compute its mean and subtract it from all entries in that column. This yields the centered matrix <span class="math-nowrap">\(\mathbf{X}_c\).</span></li>
+  <li><em>Form the scatter matrix:</em> Compute the symmetric matrix <span class="math-nowrap">\(\mathbf{S} = \mathbf{X}_c^\top\mathbf{X}_c\).</span></li>
+  <li><em>Perform eigendecomposition:</em> Find the eigenvalues and orthonormal eigenvectors of <span class="math-nowrap">\(\mathbf{S}\).</span> This gives <span class="math-nowrap">\(\mathbf{S} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top\),</span> where the columns of \(\mathbf{Q}\) are the eigenvectors and the diagonal of \(\boldsymbol{\Lambda}\) contains the eigenvalues. By convention, sort the columns of \(\mathbf{Q}\) and the entries of \(\boldsymbol{\Lambda}\) in descending order of eigenvalue magnitude.</li>
+  <li><em>Identify Principal Components:</em> The sorted eigenvectors (the columns of <span class="math-nowrap">\(\mathbf{Q}\))</span> are the principal components. The corresponding eigenvalues in \(\boldsymbol{\Lambda}\) represent the variance captured by each component.</li>
+  <li><em>Reduce Dimensionality (Optional):</em> To reduce the data from \(p\) dimensions to \(k\) dimensions <span class="math-nowrap">(\(k &lt; p\)),</span> select the first \(k\) columns of \(\mathbf{Q}\) to form a matrix <span class="math-nowrap">\(\mathbf{Q}_k \in \mathbb{R}^{p \times k}\).</span></li>
+  <li><em>Project the Data:</em> The new, lower-dimensional representation of the data is obtained by projecting the centered data onto these components:
+\[ \mathbf{Z} = \mathbf{X}_c \mathbf{Q}_k \]
+<p>The resulting matrix \(\mathbf{Z} \in \mathbb{R}^{n \times k}\) contains the new coordinates for each of the \(n\) data points in the \(k\)-dimensional space of principal components.</p></li>
+</ul>
+
+<div class="book-env book-example" id="ex-4-16" data-env-kind="Example" data-env-num="4.16" data-env-title="A Hand-Calculated PCA">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.16</span> (A Hand-Calculated PCA).</strong> Let’s find the first principal component for a simple dataset:</p>
+  \[ \mathbf{X} = \begin{bmatrix} 1 &amp; 1 \\ 3 &amp; 2 \\ 5 &amp; 3 \end{bmatrix} \]
+  <p>1.  Center the data: Per column, the mean is <span class="math-nowrap">\(\boldsymbol{\mu} =[3, 2]^\top\).</span></p>
+  \[ \mathbf{X}_c = \begin{bmatrix} 1-3 &amp; 1-2 \\ 3-3 &amp; 2-2 \\ 5-3 &amp; 3-2 \end{bmatrix} = \begin{bmatrix} -2 &amp; -1 \\ 0 &amp; 0 \\ 2 &amp; 1 \end{bmatrix} \]
+  <p>2.  Form the scatter matrix:</p>
+  \[ \mathbf{S} = \mathbf{X}_c^\top\mathbf{X}_c = \begin{bmatrix} -2 &amp; 0 &amp; 2 \\ -1 &amp; 0 &amp; 1 \end{bmatrix} \begin{bmatrix} -2 &amp; -1 \\ 0 &amp; 0 \\ 2 &amp; 1 \end{bmatrix} = \begin{bmatrix} 8 &amp; 4 \\ 4 &amp; 2 \end{bmatrix} \]
+  <p>3.  Perform Eigendecomposition: 	The eigenvalues are \(\lambda_1 = 10\) and <span class="math-nowrap">\(\lambda_2 = 0\).</span> The normalized eigenvector is <span class="math-nowrap">\(\mathbf{q}_1 = \frac{1}{\sqrt{5}}\left[\begin{smallmatrix} 2 \\ 1 \end{smallmatrix}\right]\).</span></p>
+  <p>The first principal component (the direction of maximum variance) is <span class="math-nowrap">\(\mathbf{q}_1 = \frac{1}{\sqrt{5}}\left[\begin{smallmatrix} 2 \\ 1 \end{smallmatrix}\right]\).</span> The second eigenvalue is 0, which means all the centered data points lie perfectly on the line defined by <span class="math-nowrap">\(\mathbf{q}_1\).</span> The intrinsic dimensionality of this dataset is only 1.</p>
+</div>
+</div>
+
+<section id="session-pca-by-hand" class="code-session" style="--cs-row: 11" data-code-session="pca-by-hand" data-ui aria-labelledby="cs-pca-by-hand-title">
+  <div class="cs-inner">
+    <div class="cs-header">
+      <div class="cs-header-top">
+        <span class="cs-eyebrow">Code session · Example 4.16</span>
+        <a class="cs-skip-link" href="#sec-4-6-8">Skip to Section 4.6.8</a>
+      </div>
+      <h3 id="cs-pca-by-hand-title" class="cs-title">Principal components: Example 4.16, then a cloud</h3>
+      <p class="cs-intro">Example 4.16's three points, then 200 random points from a stretched cloud: center the data, form the scatter matrix, and take its eigenvectors.</p>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-code-pane">
+        <div class="cs-pane-bar">
+          <details class="cb-setup">
+            <summary>show setup</summary>
+            <pre class="cb-setup-code" data-code-setup="pca-by-hand"><code>import numpy as np</code></pre>
+          </details>
+          <button type="button" class="cb-btn" data-copy-code="pca-by-hand" aria-label="Copy PCA session code">Copy code</button>
+        </div>
+        <pre class="cb-pre cs-pre" data-code="pca-by-hand"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>X = np.array([[1.0, 1.0], [3.0, 2.0], [5.0, 3.0]])        # Example 4.16</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>Xc = X - X.mean(axis=0)</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>lam, Q = np.linalg.eigh(Xc.T @ Xc)                        # ascending eigenvalues</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>q1 = Q[:, -1] * np.sign(Q[0, -1])                         # sign chosen as in the example</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>print("eigenvalues:", np.round(lam, 6) + 0.0, " first component:", q1.round(4))</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>rng = np.random.default_rng(0)</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>cloud = rng.normal(size=(200, 2)) @ np.array([[3.0, 1.0], [0.0, 0.5]])</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>C = cloud - cloud.mean(axis=0)</span>
+<span class="cb-code-line" data-line="9"><span class="cb-ln" data-ln>9</span>lamC, QC = np.linalg.eigh(C.T @ C)</span>
+<span class="cb-code-line" data-line="10"><span class="cb-ln" data-ln>10</span>q1C = QC[:, -1] * np.sign(QC[0, -1])</span>
+<span class="cb-code-line" data-line="11"><span class="cb-ln" data-ln>11</span>print("cloud of 200: eigenvalues", lamC.round(1), " first component", q1C.round(3))</span></code></pre>
+      </div>
+
+      <div class="cs-output-box">
+        <span class="cs-pane-label">Recorded output</span>
+        <pre class="cs-stdout" data-code-output="pca-by-hand">eigenvalues: [ 0. 10.]  first component: [0.8944 0.4472]
+cloud of 200: eigenvalues [  45.1 1934.3]  first component [0.943 0.332]</pre>
+      </div>
+
+      <div class="cs-chart-pane">
+        <div class="cs-pca-panels" data-chart="pca-by-hand" role="group" aria-label="Two panels showing Example 4.16&#x27;s three collinear points along q1 and a 200-point cloud with principal axes along q1 and q2 scaled by the square roots of their eigenvalues">
+<svg class="cs-chart cs-pca-panel" data-pca-panel="example" viewBox="0 0 256 236" role="img" aria-label="Example 4.16: three points and first principal component line">
+  <defs>
+    <marker id="pca-arr-ex-q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" class="lm-arrow-ax" />
+    </marker>
+  </defs>
+  <text x="142.0" y="18" text-anchor="middle" class="cs-axis-title">Example 4.16 (3 points)</text>
+  <rect x="40.0" y="28.0" width="204.0" height="163.2" class="cs-plot-bg" />
+  <line x1="40.0" y1="177.6" x2="244.0" y2="177.6" class="cs-gridline" />
+  <text x="33.0" y="181.1" text-anchor="end" class="cs-tick">0</text>
+  <line x1="40.0" y1="143.6" x2="244.0" y2="143.6" class="cs-gridline" />
+  <text x="33.0" y="147.1" text-anchor="end" class="cs-tick">1</text>
+  <line x1="40.0" y1="109.6" x2="244.0" y2="109.6" class="cs-gridline" />
+  <text x="33.0" y="113.1" text-anchor="end" class="cs-tick">2</text>
+  <line x1="40.0" y1="75.6" x2="244.0" y2="75.6" class="cs-gridline" />
+  <text x="33.0" y="79.1" text-anchor="end" class="cs-tick">3</text>
+  <line x1="40.0" y1="41.6" x2="244.0" y2="41.6" class="cs-gridline" />
+  <text x="33.0" y="45.1" text-anchor="end" class="cs-tick">4</text>
+  <line x1="40.0" y1="28.0" x2="40.0" y2="191.2" class="cs-axis" />
+  <text x="40.0" y="208.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="108.0" y1="28.0" x2="108.0" y2="191.2" class="cs-gridline" />
+  <text x="108.0" y="208.0" text-anchor="middle" class="cs-tick">2</text>
+  <line x1="176.0" y1="28.0" x2="176.0" y2="191.2" class="cs-gridline" />
+  <text x="176.0" y="208.0" text-anchor="middle" class="cs-tick">4</text>
+  <line x1="244.0" y1="28.0" x2="244.0" y2="191.2" class="cs-axis" />
+  <text x="244.0" y="208.0" text-anchor="middle" class="cs-tick">6</text>
+  <line x1="40.0" y1="28.0" x2="244.0" y2="28.0" class="cs-axis" />
+  <line x1="40.0" y1="191.2" x2="244.0" y2="191.2" class="cs-axis" />
+  <text x="13" y="109.6" text-anchor="middle" transform="rotate(-90 13 109.6)" class="cs-axis-title">x₂</text>
+  <text x="142.0" y="228" text-anchor="middle" class="cs-axis-title">x₁</text>
+  <line x1="40.0" y1="160.6" x2="244.0" y2="58.6" class="cs-pca-line" />
+  <line x1="142.0" y1="109.6" x2="187.6" y2="86.8" class="cs-pca-axis1" marker-end="url(#pca-arr-ex-q1)" />
+  <text x="160.0" y="82.0" text-anchor="end" class="cs-series-label cs-series-loop">q₁</text>
+  <circle cx="74.0" cy="143.6" r="4.2" class="cs-dot-numpy" />
+  <text x="80.0" y="158.6" text-anchor="start" class="cs-tick">(1, 1)</text>
+  <circle cx="142.0" cy="109.6" r="4.2" class="cs-dot-numpy" />
+  <text x="148.0" y="124.6" text-anchor="start" class="cs-tick">(3, 2)</text>
+  <circle cx="210.0" cy="75.6" r="4.2" class="cs-dot-numpy" />
+  <text x="205.0" y="63.6" text-anchor="end" class="cs-tick">(5, 3)</text>
+</svg>
+<svg class="cs-chart cs-pca-panel" data-pca-panel="cloud" viewBox="0 0 256 236" role="img" aria-label="200-point cloud with principal axes along q1 and q2 scaled by the square roots of their eigenvalues">
+  <defs>
+    <marker id="pca-arr-cl-q1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" class="lm-arrow-ax" />
+    </marker>
+    <marker id="pca-arr-cl-q2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" class="lm-arrow-a2" />
+    </marker>
+  </defs>
+  <text x="142.0" y="18" text-anchor="middle" class="cs-axis-title">Cloud (200 points)</text>
+  <rect x="40.0" y="28.0" width="204.0" height="163.2" class="cs-plot-bg" />
+  <line x1="40.0" y1="191.2" x2="244.0" y2="191.2" class="cs-axis" />
+  <text x="33.0" y="194.7" text-anchor="end" class="cs-tick">-8</text>
+  <line x1="40.0" y1="150.4" x2="244.0" y2="150.4" class="cs-gridline" />
+  <text x="33.0" y="153.9" text-anchor="end" class="cs-tick">-4</text>
+  <line x1="40.0" y1="109.6" x2="244.0" y2="109.6" class="cs-gridline" />
+  <text x="33.0" y="113.1" text-anchor="end" class="cs-tick">0</text>
+  <line x1="40.0" y1="68.8" x2="244.0" y2="68.8" class="cs-gridline" />
+  <text x="33.0" y="72.3" text-anchor="end" class="cs-tick">4</text>
+  <line x1="40.0" y1="28.0" x2="244.0" y2="28.0" class="cs-axis" />
+  <text x="33.0" y="31.5" text-anchor="end" class="cs-tick">8</text>
+  <line x1="40.0" y1="28.0" x2="40.0" y2="191.2" class="cs-axis" />
+  <text x="40.0" y="208.0" text-anchor="middle" class="cs-tick">-10</text>
+  <line x1="91.0" y1="28.0" x2="91.0" y2="191.2" class="cs-gridline" />
+  <text x="91.0" y="208.0" text-anchor="middle" class="cs-tick">-5</text>
+  <line x1="142.0" y1="28.0" x2="142.0" y2="191.2" class="cs-gridline" />
+  <text x="142.0" y="208.0" text-anchor="middle" class="cs-tick">0</text>
+  <line x1="193.0" y1="28.0" x2="193.0" y2="191.2" class="cs-gridline" />
+  <text x="193.0" y="208.0" text-anchor="middle" class="cs-tick">5</text>
+  <line x1="244.0" y1="28.0" x2="244.0" y2="191.2" class="cs-axis" />
+  <text x="244.0" y="208.0" text-anchor="middle" class="cs-tick">10</text>
+  <text x="13" y="109.6" text-anchor="middle" transform="rotate(-90 13 109.6)" class="cs-axis-title">x₂</text>
+  <text x="142.0" y="228" text-anchor="middle" class="cs-axis-title">x₁</text>
+  <circle cx="145.8" cy="109.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="161.6" cy="102.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="125.6" cy="113.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="181.9" cy="91.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="120.5" cy="123.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="122.9" cy="115.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="70.9" cy="134.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="103.9" cy="126.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="125.3" cy="116.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="154.6" cy="100.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="138.1" cy="103.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="121.6" cy="114.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="169.6" cy="99.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="119.2" cy="121.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="128.0" cy="113.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="111.1" cy="121.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="137.1" cy="108.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="148.6" cy="105.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="122.0" cy="116.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.0" cy="94.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="103.5" cy="114.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="183.2" cy="91.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="150.1" cy="108.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="186.6" cy="84.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="197.1" cy="84.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.9" cy="112.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.9" cy="106.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="102.6" cy="120.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="155.2" cy="101.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="105.8" cy="125.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="128.6" cy="120.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="195.2" cy="94.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.1" cy="107.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="190.5" cy="86.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="161.4" cy="114.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="143.6" cy="105.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="172.7" cy="102.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="197.8" cy="97.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="121.8" cy="111.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="143.5" cy="98.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="147.8" cy="110.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="130.4" cy="119.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="102.9" cy="119.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="159.8" cy="97.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="118.9" cy="108.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.2" cy="104.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="128.8" cy="117.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="149.6" cy="101.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="146.9" cy="110.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="101.0" cy="130.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="157.4" cy="99.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="137.0" cy="116.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="168.7" cy="107.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="120.2" cy="113.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="73.1" cy="130.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="124.2" cy="115.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="139.7" cy="109.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="163.2" cy="106.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="185.5" cy="91.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="167.8" cy="95.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.1" cy="97.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="144.3" cy="116.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="137.9" cy="114.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="98.5" cy="122.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="124.6" cy="120.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="110.1" cy="118.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.0" cy="99.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.6" cy="104.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="184.9" cy="89.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="69.6" cy="127.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.4" cy="104.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.4" cy="103.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="151.8" cy="108.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="83.8" cy="129.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="117.4" cy="112.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.2" cy="112.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="116.0" cy="120.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.6" cy="117.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="151.2" cy="107.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="105.7" cy="133.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="157.7" cy="105.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="125.8" cy="116.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="197.6" cy="91.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="144.7" cy="116.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="192.4" cy="88.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="174.6" cy="98.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="170.0" cy="98.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="160.8" cy="104.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="96.9" cy="119.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="82.8" cy="130.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="135.7" cy="117.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="160.8" cy="104.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="128.6" cy="111.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="127.4" cy="107.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.8" cy="108.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="82.5" cy="136.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="175.3" cy="98.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.3" cy="104.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="102.8" cy="125.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="127.5" cy="111.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="121.7" cy="119.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="92.9" cy="122.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.7" cy="103.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="147.0" cy="114.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="127.6" cy="107.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="146.2" cy="96.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="117.9" cy="114.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="136.0" cy="108.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.8" cy="112.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="115.5" cy="102.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="139.6" cy="120.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="122.2" cy="112.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="126.7" cy="107.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="172.7" cy="100.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="127.6" cy="119.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="120.6" cy="124.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="178.9" cy="89.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="103.6" cy="128.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="87.9" cy="132.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="46.9" cy="147.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="181.7" cy="98.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="168.2" cy="103.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="195.9" cy="90.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="130.3" cy="100.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="132.1" cy="119.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="148.2" cy="107.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="174.6" cy="103.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.6" cy="97.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="121.6" cy="115.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="116.6" cy="106.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="120.5" cy="119.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="109.4" cy="122.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="141.8" cy="105.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="123.3" cy="116.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="98.7" cy="128.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="226.3" cy="76.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="118.1" cy="124.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="112.1" cy="119.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="143.1" cy="113.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="102.6" cy="115.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="155.8" cy="106.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="135.2" cy="114.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="52.2" cy="139.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="109.2" cy="125.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="122.4" cy="112.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="106.2" cy="128.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="161.6" cy="99.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="112.7" cy="116.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.1" cy="111.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="103.4" cy="118.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="178.8" cy="94.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="159.1" cy="123.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="150.0" cy="107.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="137.5" cy="114.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="143.7" cy="106.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="133.9" cy="114.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="179.6" cy="102.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="173.5" cy="98.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="117.4" cy="119.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="113.8" cy="115.5" r="1.9" class="cs-pca-dot" />
+  <circle cx="152.6" cy="108.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="108.3" cy="119.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="171.3" cy="100.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="154.8" cy="107.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="144.1" cy="110.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="151.0" cy="114.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="161.7" cy="104.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.0" cy="107.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="151.8" cy="111.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="178.4" cy="106.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="110.2" cy="119.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="186.8" cy="93.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="134.4" cy="119.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="136.1" cy="111.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="193.7" cy="89.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="95.2" cy="114.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="129.9" cy="118.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="187.1" cy="94.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="130.8" cy="112.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="167.9" cy="95.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="99.9" cy="113.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="171.0" cy="101.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="116.9" cy="122.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="145.8" cy="111.6" r="1.9" class="cs-pca-dot" />
+  <circle cx="118.6" cy="113.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.2" cy="107.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="164.5" cy="95.1" r="1.9" class="cs-pca-dot" />
+  <circle cx="108.5" cy="123.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="170.8" cy="96.3" r="1.9" class="cs-pca-dot" />
+  <circle cx="148.9" cy="101.4" r="1.9" class="cs-pca-dot" />
+  <circle cx="108.7" cy="128.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="115.5" cy="117.8" r="1.9" class="cs-pca-dot" />
+  <circle cx="117.6" cy="120.2" r="1.9" class="cs-pca-dot" />
+  <circle cx="112.2" cy="122.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="111.3" cy="118.0" r="1.9" class="cs-pca-dot" />
+  <circle cx="166.3" cy="103.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="135.7" cy="114.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="158.3" cy="103.7" r="1.9" class="cs-pca-dot" />
+  <circle cx="190.8" cy="98.9" r="1.9" class="cs-pca-dot" />
+  <circle cx="153.1" cy="103.6" r="1.9" class="cs-pca-dot" />
+  <line x1="77.6" y1="132.1" x2="200.4" y2="88.9" class="cs-pca-axis1" marker-end="url(#pca-arr-cl-q1)" />
+  <line x1="135.7" y1="101.1" x2="142.3" y2="119.8" class="cs-pca-axis2" marker-end="url(#pca-arr-cl-q2)" />
+  <circle cx="139.0" cy="110.5" r="2.8" class="cs-pca-mean" />
+  <line x1="200.4" y1="85.9" x2="198.0" y2="66.0" class="cs-pca-leader" />
+  <text x="198.0" y="62.0" text-anchor="middle" class="cs-series-label cs-series-loop">q₁</text>
+  <line x1="143.3" y1="122.3" x2="154.5" y2="149.0" class="cs-pca-leader" />
+  <text x="156.0" y="154.0" text-anchor="start" class="cs-gap-label">q₂</text>
+</svg>
+</div>
+      </div>
+
+      <div class="cs-notes-pane">
+        <p class="cs-caption">In the first panel, Example 4.16's three points lie on one line, so the second eigenvalue is 0 and the first component, (2, 1)/√5 ≈ (0.894, 0.447), describes them exactly. The second panel shows the cloud with its two principal axes. The first eigenvalue is about 43 times the second, so the first component carries 98% of the variance.</p>
+        <p class="cs-provenance">Recorded on an Apple M1 Max laptop, macOS 26.6.2, Python 3.13.7, NumPy 2.4.6, 2026-11-30.</p>
+      </div>
+    </div>
+
+    <div class="cs-footer">
+      <a class="cs-continue-link" href="#sec-4-6-8">Continue reading: 4.6.8 Computational Complexity of PCA</a>
+    </div>
+  </div>
+</section>
+
+<div class="flow-prose flow-prose-after-session" style="--prose-row: 12">
+<h3 id="sec-4-6-8" data-title="Computational Complexity of PCA"><span class="sec-num" data-ui>4.6.8</span> Computational Complexity of PCA</h3>
+
+<p>The PCA algorithm involves several steps, each with its own computational cost. For a data matrix <span class="math-nowrap">\(\mathbf{X} \in \mathbb{R}^{n \times p}\):</span></p>
+
+<ol>
+  <li><strong>Centering the data:</strong> Requires computing the mean of each of the \(p\) columns <span class="math-nowrap">(\(O(np)\))</span> and then subtracting it <span class="math-nowrap">(\(O(np)\)).</span> Total: <span class="math-nowrap">\(O(np)\).</span></li>
+  <li><strong>Forming the scatter matrix <span class="math-nowrap">\(\mathbf{S} = \mathbf{X}_c^\top\mathbf{X}_c\):</span></strong> This is a matrix multiplication of a \(p \times n\) matrix with an \(n \times p\) matrix, resulting in a \(p \times p\) matrix. The cost is <span class="math-nowrap">\(O(p^2n)\).</span></li>
+  <li><strong>Eigendecomposition of <span class="math-nowrap">\(\mathbf{S}\):</span></strong> As we’ve seen, this costs <span class="math-nowrap">\(O(p^3)\).</span></li>
+</ol>
+
+<p>The overall complexity is therefore <span class="math-nowrap">\(O(p^2n + p^3)\).</span></p>
+
+<ul>
+  <li>If we have many data points but few features <span class="math-nowrap">(\(n \gg p\)),</span> the cost is dominated by forming the scatter matrix, <span class="math-nowrap">\(O(p^2n)\).</span></li>
+  <li>If we have many features but few data points <span class="math-nowrap">(\(p \gg n\)),</span> the cost is dominated by the eigendecomposition, <span class="math-nowrap">\(O(p^3)\).</span></li>
+</ul>
+
+<h2 id="sec-4-7" data-title="Eigendecomposition in Action: Linear Systems"><span class="sec-num" data-ui>4.7</span> Eigendecomposition in Action: Linear Systems</h2>
+
+<p>Eigendecomposition provides a powerful theoretical tool for understanding the solution to a linear system \(\mathbf{A}\mathbf{x} = \mathbf{b}\) when \(\mathbf{A}\) is a symmetric matrix. More than just a formula, it offers a “change of perspective” that simplifies a complex problem into a sequence of trivial ones.</p>
+
+<p>In this eigenvector basis, “undoing” the transformation (inversion) is as simple as “undoing” the scaling (taking the reciprocal of each scaling factor). The eigendecomposition formula for the inverse, <span class="math-nowrap">\(\mathbf{A}^{-1} = \mathbf{Q}\boldsymbol{\Lambda}^{-1}\mathbf{Q}^\top\),</span> is the recipe for this process:</p>
+
+<ul>
+  <li><em>Go into the special basis <span class="math-nowrap">(\(\mathbf{Q}^\top\)):</span></em> First, project the problem from the standard coordinate system into the eigenvector coordinate system.</li>
+  <li><em>Perform the simple inverse <span class="math-nowrap">(\(\boldsymbol{\Lambda}^{-1}\)):</span></em> In this new basis, invert the simple scaling operation. This is easy, as it just involves taking the reciprocal of each eigenvalue.</li>
+  <li><em>Go back to the original basis <span class="math-nowrap">(\(\mathbf{Q}\)):</span></em> Convert the solution from the eigenvector basis back to the standard coordinate system.</li>
+</ul>
+
+<p>Let’s walk through this process with a concrete example.</p>
+</div>
+
+<div class="flow-prose" style="--prose-row: 13">
+<div class="book-env station-anchor book-example" id="ex-4-17" data-env-kind="Example" data-env-num="4.17" data-env-title="Solving a Linear System with EVD">
+  <p><strong class="ex-label env-label"><span data-ui>Example 4.17</span> (Solving a Linear System with EVD).</strong> Suppose we want to solve the linear system \(\mathbf{A}\mathbf{x} = \mathbf{b}\) where:</p>
+  \[ \mathbf{A} = \begin{bmatrix} 5 &amp; -3 \\ -3 &amp; 5 \end{bmatrix} \quad \text{and} \quad \mathbf{b} = \begin{bmatrix} 6 \\ 2 \end{bmatrix} \]
+  <p>We will solve this by changing to the natural coordinate system of <span class="math-nowrap">\(\mathbf{A}\).</span></p>
+  <p>First, find the eigendecomposition of <span class="math-nowrap">\(\mathbf{A}\);</span> this is a step that we have not discussed in detail, but we will use optimization in the next chapter to show a way to do that: The matrix is symmetric. Its eigenvalues and orthonormal eigenvectors are:</p>
+  \[ \lambda_1 = 8 \quad \text{with} \quad \mathbf{q}_1 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \end{bmatrix} \]
+  \[ \lambda_2 = 2 \quad \text{with} \quad \mathbf{q}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix} \]
+  <p>This gives us the matrices for the decomposition <span class="math-nowrap">\(\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top\):</span></p>
+  \[ \mathbf{Q} = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \\ -1 &amp; 1 \end{bmatrix}, \quad \boldsymbol{\Lambda} = \begin{bmatrix} 8 &amp; 0 \\ 0 &amp; 2 \end{bmatrix} \]
+  <p>Now, we solve for \(\mathbf{x}\) using the three-step process: <br /> <em>Step 1.</em> We compute the coordinates of \(\mathbf{b}\) in the new system defined by \(\mathbf{q}_1\) and <span class="math-nowrap">\(\mathbf{q}_2\).</span> This is done by multiplying with <span class="math-nowrap">\(\mathbf{Q}^\top\).</span></p>
+  \[ \mathbf{c} = \mathbf{Q}^\top\mathbf{b} = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{bmatrix} \begin{bmatrix} 6 \\ 2 \end{bmatrix} = \frac{1}{\sqrt{2}}\begin{bmatrix} 4 \\ 8 \end{bmatrix} = \begin{bmatrix} 2\sqrt{2} \\ 4\sqrt{2} \end{bmatrix} \]
+  <p>This vector \(\mathbf{c}\) tells us that to form <span class="math-nowrap">\(\mathbf{b}\),</span> we need to take \(2\sqrt{2}\) units of \(\mathbf{q}_1\) and \(4\sqrt{2}\) units of <span class="math-nowrap">\(\mathbf{q}_2\).</span> <br /> <em>Step 2.</em> In the eigenvector basis, the equation is effectively <span class="math-nowrap">\(\boldsymbol{\Lambda}\mathbf{c}_x = \mathbf{c}\),</span> where \(\mathbf{c}_x = \mathbf{Q}^\top\mathbf{x}\) are the unknown coordinates of <span class="math-nowrap">\(\mathbf{x}\).</span> The solution is simply <span class="math-nowrap">\(\mathbf{c}_x = \boldsymbol{\Lambda}^{-1}\mathbf{c}\).</span> The inverse of the diagonal matrix \(\boldsymbol{\Lambda}\) is trivial:</p>
+  \[ \boldsymbol{\Lambda}^{-1} = \begin{bmatrix} 1/8 &amp; 0 \\ 0 &amp; 1/2 \end{bmatrix} \]
+  <p>Now we solve for the coordinates of our solution:</p>
+  \[ \mathbf{c}_x = \boldsymbol{\Lambda}^{-1}\mathbf{c} = \begin{bmatrix} 1/8 &amp; 0 \\ 0 &amp; 1/2 \end{bmatrix} \begin{bmatrix} 2\sqrt{2} \\ 4\sqrt{2} \end{bmatrix} = \begin{bmatrix} \frac{\sqrt{2}}{4} \\ 2\sqrt{2} \end{bmatrix} \]
+  <p><br /> <em>Step 3.</em> We now have the solution in the eigenvector basis. To get the final answer <span class="math-nowrap">\(\mathbf{x}\),</span> we convert these coordinates back to the standard basis using the matrix <span class="math-nowrap">\(\mathbf{Q}\).</span></p>
+  \[ \begin{aligned}
+\mathbf{x} = \mathbf{Q}\mathbf{c}_x &amp;= \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \\ -1 &amp; 1 \end{bmatrix} \begin{bmatrix} \frac{\sqrt{2}}{4} \\ 2\sqrt{2} \end{bmatrix} \\
+&amp;= \frac{1}{\sqrt{2}}\begin{bmatrix} \frac{\sqrt{2}}{4} + 2\sqrt{2} \\ -\frac{\sqrt{2}}{4} + 2\sqrt{2} \end{bmatrix} = \frac{1}{\sqrt{2}}\begin{bmatrix} \frac{9\sqrt{2}}{4} \\ \frac{7\sqrt{2}}{4} \end{bmatrix} = \begin{bmatrix} 9/4 \\ 7/4 \end{bmatrix} = \begin{bmatrix} 2.25 \\ 1.75 \end{bmatrix}
+\end{aligned} \]
+  <p>Let’s check our solution:</p>
+  \[ \mathbf{A}\mathbf{x} = \begin{bmatrix} 5 &amp; -3 \\ -3 &amp; 5 \end{bmatrix} \begin{bmatrix} 2.25 \\ 1.75 \end{bmatrix} = \begin{bmatrix} 11.25 - 5.25 \\ -6.75 + 8.75 \end{bmatrix} = \begin{bmatrix} 6 \\ 2 \end{bmatrix} = \mathbf{b} \]
+  <p>The solution is correct. This example demonstrates how eigendecomposition transforms a coupled linear system into a decoupled one that can be solved element by element, providing both a practical solution method and a deep geometric understanding of matrix inversion.</p>
+</div>
+</div>
+
+<aside id="station-solve-evd" class="wb-station" style="--wb-row: 13 / 15" data-station data-anchor="ex-4-17" data-station-label="Example 4.17" data-station-title="the three steps of Example 4.17" data-ui aria-label="Workbench · Example 4.17: solve linear system with EVD">
+  <div class="wb-station-panel">
+    <div class="wb-station-head">
+      <span class="wb-station-pin" aria-hidden="true"></span>
+      <span class="wb-station-id">Workbench</span>
+      <a class="wb-station-anchor-link" href="#ex-4-17">Example 4.17</a>
+    </div>
+    <div data-codebox data-snippet-id="solve-evd" aria-label="Solving Ax = b via eigendecomposition code box">
+  <div class="cb-shell">
+    <div class="cb-topbar">
+      <div class="cb-heading">
+        <span class="cb-lang">the three steps of Example 4.17</span>
+        <details class="cb-setup">
+          <summary>show setup</summary>
+          <pre class="cb-setup-code" data-code-setup="solve-evd"><code>import numpy as np</code></pre>
+        </details>
+      </div>
+      <div class="cb-actions">
+  <button type="button" class="cb-btn" data-copy-code="solve-evd" aria-label="Copy EVD linear system code">Copy code</button>
+</div>
+    </div>
+    <pre class="cb-pre" data-code="solve-evd"><code><span class="cb-code-line" data-line="1"><span class="cb-ln" data-ln>1</span>A = np.array([[5.0, -3.0], [-3.0, 5.0]])</span>
+<span class="cb-code-line" data-line="2"><span class="cb-ln" data-ln>2</span>b = np.array([6.0, 2.0])</span>
+<span class="cb-code-line" data-line="3"><span class="cb-ln" data-ln>3</span>lam, Q = np.linalg.eigh(A)   # A = Q Lam Q^T</span>
+<span class="cb-code-line" data-line="4"><span class="cb-ln" data-ln>4</span>c = Q.T @ b       # step 1: b in the q-basis</span>
+<span class="cb-code-line" data-line="5"><span class="cb-ln" data-ln>5</span>cx = c / lam      # step 2: divide by lambdas</span>
+<span class="cb-code-line" data-line="6"><span class="cb-ln" data-ln>6</span>x = Q @ cx        # step 3: back to x</span>
+<span class="cb-code-line" data-line="7"><span class="cb-ln" data-ln>7</span>print(lam, x)</span>
+<span class="cb-code-line" data-line="8"><span class="cb-ln" data-ln>8</span>print(np.allclose(A @ x, b))</span></code></pre>
+        <div class="cb-output-row">
+      <span class="cb-output-label">Output</span>
+      <output class="cb-output-val" data-code-output="solve-evd">[2. 8.] [2.25 1.75]
+True</output>
+    </div>
+  </div>
+</div>
+  </div>
+</aside>
+
+<div class="flow-prose" style="--prose-row: 14">
+<div class="book-inftybar" role="separator" aria-hidden="true" data-ui><span class="inftybar-rule"></span><span class="inftybar-sym">&infin;</span><span class="inftybar-rule"></span></div>
+</div>
+
+<div class="flow-prose flow-prose-last" style="--prose-row: 15">
+<h3 id="sec-4-7-1" data-title="The Moore-Penrose Pseudoinverse: A General Solution"><span class="sec-num" data-ui>4.7.1</span> The Moore-Penrose Pseudoinverse: A General Solution</h3>
+
+<p>We’ve seen that non-square or singular matrices do not have a true inverse. However, we often still need a way to find a “best” solution to <span class="math-nowrap">\(\mathbf{A}\mathbf{x} = \mathbf{b}\).</span> The Moore-Penrose Pseudoinverse, denoted <span class="math-nowrap">\(\mathbf{A}^\dagger\),</span> provides this generalized capability.</p>
+
+<div class="book-env book-definition" id="def-4-7" data-env-kind="Definition" data-env-num="4.7" data-env-title="Moore-Penrose Pseudoinverse">
+  <p><strong class="ex-label env-label"><span data-ui>Definition 4.7</span> (Moore-Penrose Pseudoinverse).</strong> For any matrix <span class="math-nowrap">\(\mathbf{A} \in \mathbb{R}^{m \times p}\),</span> its pseudoinverse \(\mathbf{A}^\dagger \in \mathbb{R}^{p \times m}\) is a unique matrix that provides a “best-fit” solution to \(\mathbf{A}\mathbf{x} = \mathbf{b}\) in the form <span class="math-nowrap">\(\mathbf{x}^\star = \mathbf{A}^\dagger\mathbf{b}\).</span> When \(\mathbf{A}\) has full column rank, <span class="math-nowrap">\(\mathbf{A}^\dagger = (\mathbf{A}^\top\mathbf{A})^{-1}\mathbf{A}^\top\).</span> When \(\mathbf{A}\) does not have full column rank (dependent columns, or more columns than rows), this formula breaks down and the general definition requires the Singular Value Decomposition (Chapter 5, &sect; From Eigendecomposition to the Singular Value Decomposition).</p>
+</div>
+
+<p>The pseudoinverse provides a powerful theoretical tool that unifies the concept of solving linear systems, handling all cases with a single operator. It is often computed via the Singular Value Decomposition (SVD), the topic that opens the next chapter (Chapter 5, &sect; From Eigendecomposition to the Singular Value Decomposition).</p>
+
+<h2 id="sec-4-exercises" class="sec-unnumbered" data-title="Exercises">Exercises</h2>
+
+<p>Below is a set of exercises related to the content of Chapter 4. The exercises are partitioned by difficulty. Programming questions should be completed in Python using the NumPy library.</p>
+
+<p><strong>EASY EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E1.</strong></span><div class="book-item-body"><strong>2x2 Matrix Inverse.</strong> Using the closed-form formula, compute the inverse of the matrix <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 3 &amp; 1 \\ 4 &amp; 2 \end{bmatrix}\).</span> Verify your result by computing <span class="math-nowrap">\(\mathbf{A}\mathbf{A}^{-1}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E2.</strong></span><div class="book-item-body"><strong>Identifying Invertibility.</strong> For each of the following matrices, determine whether it is invertible or singular without computing the inverse. Explain your reasoning.
+\[ \mathbf{M}_1 = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 4 &amp; 5 \\ 0 &amp; 0 &amp; 6 \end{bmatrix}, \,\, \mathbf{M}_2 = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}, \,\, \mathbf{M}_3 = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}. \]</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E3.</strong></span><div class="book-item-body"><strong>Eigenvalue-Eigenvector Verification.</strong> Verify that \(\mathbf{v} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}\) is an eigenvector of the matrix \(\mathbf{A} = \begin{bmatrix} 3 &amp; 1 \\ 2 &amp; 2 \end{bmatrix}\) and find the corresponding eigenvalue.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E4.</strong></span><div class="book-item-body"><strong>Properties of Orthogonal Matrices.</strong> Given that \(\mathbf{Q}\) is an orthogonal matrix, what is its inverse, <span class="math-nowrap">\(\mathbf{Q}^{-1}\)?</span> If <span class="math-nowrap">\(\mathbf{x} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}\),</span> what is the <span class="math-nowrap">\(\ell_2\)-norm</span> of the vector <span class="math-nowrap">\(\mathbf{y} = \mathbf{Qx}\)?</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E5.</strong></span><div class="book-item-body"><strong>Rank of a Matrix.</strong> What is the rank of the matrix <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 4 &amp; 6 \end{bmatrix}\)?</span> Explain your reasoning.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E6.</strong></span><div class="book-item-body"><strong>Geometric Interpretation of Eigenvalues.</strong> A 2x2 symmetric matrix \(\mathbf{A}\) has eigenvalues \(\lambda_1 = 3\) and <span class="math-nowrap">\(\lambda_2 = 0.5\).</span> Describe geometrically what this transformation does to the unit circle in <span class="math-nowrap">\(\mathbb{R}^2\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E7.</strong></span><div class="book-item-body"><strong>Underdetermined System.</strong> Write down a simple \(1 \times 2\) linear system of equations that has infinite solutions. Provide two distinct solutions.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E8.</strong></span><div class="book-item-body"><strong>Overdetermined System.</strong> Write down a simple \(3 \times 1\) linear system of equations that has no solution.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E9.</strong></span><div class="book-item-body"><strong>Python: Inverse and Eigenvalues.</strong> Using NumPy, create the matrix <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 5 &amp; 1 \\ 1 &amp; 3 \end{bmatrix}\).</span> Compute its:
+<ul class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">inverse using <code>numpy.linalg.inv()</code>.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">eigenvalues and eigenvectors using <code>numpy.linalg.eig()</code>.</div></li>
+</ul></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>E10.</strong></span><div class="book-item-body"><strong>Determinant and Invertibility.</strong> A matrix has eigenvalues <span class="math-nowrap">\(\lambda_1 = 4, \lambda_2 = -2, \lambda_3 = 0\).</span> What is its determinant? Is the matrix invertible?</div></li>
+</ol>
+
+<p><strong>MEDIUM EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M1.</strong></span><div class="book-item-body"><strong>Finding Eigenvalues and Eigenvectors.</strong> Find all eigenvalues and the corresponding normalized eigenvectors for the matrix <span class="math-nowrap">\(\mathbf{A} = \begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 2 \end{bmatrix}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M2.</strong></span><div class="book-item-body"><strong>Properties of Inverses.</strong> Prove that for any two invertible \(p \times p\) matrices \(\mathbf{A}\) and <span class="math-nowrap">\(\mathbf{B}\),</span> the following property holds: <span class="math-nowrap">\((\mathbf{A}\mathbf{B})^{-1} = \mathbf{B}^{-1}\mathbf{A}^{-1}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M3.</strong></span><div class="book-item-body"><strong>Eigenvalues of the Inverse.</strong> If an invertible matrix \(\mathbf{A}\) has an eigenvalue \(\lambda\) with corresponding eigenvector <span class="math-nowrap">\(\mathbf{v}\),</span> show that its inverse \(\mathbf{A}^{-1}\) has an eigenvalue of \(1/\lambda\) with the same eigenvector <span class="math-nowrap">\(\mathbf{v}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M4.</strong></span><div class="book-item-body"><strong>Spectral Decomposition.</strong> For the matrix \(\mathbf{A}\) from exercise M1, write its spectral decomposition as the weighted sum of outer products, <span class="math-nowrap">\(\mathbf{A} = \sum \lambda_i \mathbf{q}_i\mathbf{q}_i^\top\).</span> Verify that the sum correctly reconstructs the original matrix <span class="math-nowrap">\(\mathbf{A}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M5.</strong></span><div class="book-item-body"><strong>Orthogonality Check.</strong> Is the matrix \(\mathbf{Q} = \begin{bmatrix} \cos\theta &amp; \sin\theta \\ -\sin\theta &amp; \cos\theta \end{bmatrix}\) orthogonal? Justify your answer by computing <span class="math-nowrap">\(\mathbf{Q}^\top\mathbf{Q}\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M6.</strong></span><div class="book-item-body"><strong>Solving a System with EVD.</strong> Using the eigendecomposition of the matrix \(\mathbf{A} = \begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 2 \end{bmatrix}\) (from exercise M1), solve the linear system \(\mathbf{A}\mathbf{x} = \mathbf{b}\) for <span class="math-nowrap">\(\mathbf{b} = \begin{bmatrix} 1 \\ 5 \end{bmatrix}\).</span> Follow the three-step process described in the chapter.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M7.</strong></span><div class="book-item-body"><strong>PCA: Scatter Matrix.</strong> Given the following centered data matrix <span class="math-nowrap">\(\mathbf{X}_c\):</span>
+\[ \mathbf{X}_c = \begin{bmatrix} 1 &amp; -1 \\ -2 &amp; 2 \\ 1 &amp; -1 \end{bmatrix} \]
+<ul class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">Compute the scatter matrix <span class="math-nowrap">\(\mathbf{S} = \mathbf{X}_c^\top\mathbf{X}_c\).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Without computing the eigenvalues, what can you say about the rank of <span class="math-nowrap">\(\mathbf{S}\)?</span></div></li>
+</ul></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M8.</strong></span><div class="book-item-body"><strong>Condition Number and Eigenvalues.</strong> A symmetric matrix \(\mathbf{A}\) has eigenvalues \(\lambda_1=1000\) and <span class="math-nowrap">\(\lambda_2=0.01\).</span> Another symmetric matrix \(\mathbf{B}\) has eigenvalues \(\lambda_1=5\) and <span class="math-nowrap">\(\lambda_2=4\).</span> Which matrix is better conditioned? Explain your reasoning.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>M9.</strong></span><div class="book-item-body"><strong>Python: Verifying Orthogonality.</strong> Write a Python function <code>is_orthogonal(matrix, tol=1e-8)</code> that takes a square NumPy array and returns <code>True</code> if it is an orthogonal matrix and <code>False</code> otherwise. Use a small tolerance <code>tol</code> for floating-point comparisons.</div></li>
+</ol>
+
+<p><strong>HARD EXERCISES</strong></p>
+
+<ol class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H1.</strong></span><div class="book-item-body"><strong>Proof of Orthogonal Eigenvectors.</strong> Prove that for any real symmetric matrix <span class="math-nowrap">\(\mathbf{A}\),</span> eigenvectors corresponding to distinct eigenvalues are orthogonal.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H2.</strong></span><div class="book-item-body"><strong>Rank of the Scatter Matrix.</strong> Prove that for any centered data matrix <span class="math-nowrap">\(\mathbf{X}_c \in \mathbb{R}^{n \times p}\),</span> the rank of the scatter matrix \(\mathbf{S} = \mathbf{X}_c^\top\mathbf{X}_c\) is the same as the rank of <span class="math-nowrap">\(\mathbf{X}_c\).</span> (Hint: prove that \(\mathbf{X}_c\mathbf{v} = \mathbf{0}\) if and only if <span class="math-nowrap">\(\mathbf{X}_c^\top\mathbf{X}_c\mathbf{v} = \mathbf{0}\)).</span></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H3.</strong></span><div class="book-item-body"><strong>Eigenvalues of Projection Matrices.</strong> Let \(\mathbf{q}\) be a unit vector in <span class="math-nowrap">\(\mathbb{R}^p\).</span> The matrix \(\mathbf{P} = \mathbf{q}\mathbf{q}^\top\) is the orthogonal projection matrix onto the line spanned by <span class="math-nowrap">\(\mathbf{q}\).</span>
+<ul class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">Show that \(\mathbf{q}\) is an eigenvector of <span class="math-nowrap">\(\mathbf{P}\).</span> What is its eigenvalue?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Now consider any non-zero vector \(\mathbf{v}\) that is orthogonal to <span class="math-nowrap">\(\mathbf{q}\).</span> Show that \(\mathbf{v}\) is also an eigenvector of <span class="math-nowrap">\(\mathbf{P}\).</span> What is its eigenvalue?</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">c)</span><div class="book-item-body">Based on this, what are the \(p\) eigenvalues of the matrix <span class="math-nowrap">\(\mathbf{P}\)?</span></div></li>
+</ul></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H4.</strong></span><div class="book-item-body"><strong>Python: PCA Implementation.</strong> Write a Python function <code>pca(X, k)</code> that implements the Principal Component Analysis algorithm. The function should:
+<ul class="book-custom-list">
+  <li class="book-custom-item"><span class="book-item-marker">a)</span><div class="book-item-body">Take a data matrix \(\mathbf{X}\) (rows are data points) and a target dimension <code>k</code> as input.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">b)</span><div class="book-item-body">Center the data.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">c)</span><div class="book-item-body">Compute the scatter matrix.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">d)</span><div class="book-item-body">Compute the eigendecomposition of the scatter matrix.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">e)</span><div class="book-item-body">Sort the eigenvalues and eigenvectors.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">f)</span><div class="book-item-body">Select the top <code>k</code> eigenvectors.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">g)</span><div class="book-item-body">Project the centered data onto these <code>k</code> eigenvectors.</div></li>
+  <li class="book-custom-item"><span class="book-item-marker">h)</span><div class="book-item-body">Return the projected data, the top <code>k</code> eigenvectors, and the corresponding eigenvalues.</div></li>
+</ul></div></li>
+  <li class="book-custom-item"><span class="book-item-marker"><strong>H5.</strong></span><div class="book-item-body"><strong>Invariance of the Trace.</strong> The trace of a matrix is the sum of its diagonal elements, <span class="math-nowrap">\(\text{Tr}(\mathbf{A}) = \sum_i A_{ii}\).</span> Show that the trace of a diagonalizable matrix is also equal to the sum of its eigenvalues. (Hint: Use the property that the trace is invariant under cyclic permutations, <span class="math-nowrap">\(\text{Tr}(\mathbf{A}\mathbf{B}) = \text{Tr}(\mathbf{B}\mathbf{A})\),</span> and the eigendecomposition <span class="math-nowrap">\(\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}\)).</span></div></li>
+</ol>
+
+<nav class="book-chap-nav" aria-label="Chapter navigation" data-ui>
+  <a class="chap-nav-card chap-nav-prev" href="chapter-3.html">
+    <span class="chap-nav-dir">Previous chapter</span>
+    <span class="chap-nav-title">Chapter 3: Matrices: operations, norms, and geometry</span>
+  </a>
+  <a class="chap-nav-card chap-nav-next" href="chapter-5.html">
+    <span class="chap-nav-dir">Next chapter</span>
+    <span class="chap-nav-title">Chapter 5: The power method</span>
+  </a>
+</nav>
+</div>
+      </article>
+    </main>
+  </div>
+
+  <script type="module" src="../../assets/app.mjs"></script>
+</body>
+</html>
